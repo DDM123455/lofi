@@ -64,6 +64,9 @@ const CSP = [
 
 const nextConfig: NextConfig = {
   images: {
+    // Cloudflare Workers has no built-in optimizer without a paid Images binding; the only
+    // next/image sources are small YouTube thumbnails, so serve them as-is.
+    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: 'img.youtube.com' },
     ],

@@ -55,3 +55,8 @@ next-env.d.ts
 /SEO_PROGRESS.md
 /seo-audit-focusworkspace.md
 ai-frames/
+
+# cloudflare (opennext)
+.open-next
+.wrangler
+.dev.vars

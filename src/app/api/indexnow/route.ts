@@ -1,12 +1,12 @@
 import sitemap from '@/app/sitemap'
 
 /**
- * Daily IndexNow ping (Vercel Cron, see vercel.json). Submits sitemap URLs changed in the last
+ * Daily IndexNow ping (Cloudflare cron trigger in wrangler.jsonc → worker.ts). Submits sitemap URLs changed in the last
  * few days to IndexNow, which shares them with Bing, Yandex, Naver, Seznam and others. Bing's
  * index also feeds ChatGPT search, so new pages surface there faster too.
  *
- * Auth: Vercel sends `Authorization: Bearer $CRON_SECRET` when CRON_SECRET is set. Without a
- * secret, only Vercel's cron user agent is accepted.
+ * Auth: the cron sends `Authorization: Bearer $CRON_SECRET` when CRON_SECRET is set. Without a
+ * secret, only the cron user agents are accepted.
  */
 const HOST = 'www.focusworkspace.app'
 const KEY = 'c9573634f5f446a04dde2a4d38b1d4bb' // public by design: also served at /<key>.txt
@@ -16,7 +16,7 @@ export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET
   const auth = req.headers.get('authorization')
   const ua = req.headers.get('user-agent') ?? ''
-  if (secret ? auth !== `Bearer ${secret}` : !ua.startsWith('vercel-cron')) {
+  if (secret ? auth !== `Bearer ${secret}` : !/^(cf-cron|vercel-cron)/.test(ua)) {
     return new Response('Unauthorized', { status: 401 })
   }
 

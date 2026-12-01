@@ -11,6 +11,11 @@
   "services": [
     { "binding": "WORKER_SELF_REFERENCE", "service": "focusworkspace" }
   ],
+  "routes": [
+    { "pattern": "www.focusworkspace.app", "custom_domain": true },
+    { "pattern": "focusworkspace.app", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": true }
 }

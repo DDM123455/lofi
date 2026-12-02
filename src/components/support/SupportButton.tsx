@@ -16,7 +16,7 @@ export function SupportButton() {
     <>
       <button
         onClick={handleClick}
-        className="text-xs text-white/30 transition-colors hover:text-violet-400"
+        className="inline-flex min-h-9 items-center px-1 text-xs text-white/30 transition-colors hover:text-violet-400"
       >
         ☕ Support Future Development
       </button>

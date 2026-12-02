@@ -202,7 +202,7 @@ const de: Translations = {
     { emoji: '⭐', title: 'XP & Erfolge', desc: 'Steig mit jedem Pomodoro auf. Schalte Erfolge frei und halte Serien.' },
     { emoji: '🌤️', title: 'Wetter-Widget', desc: 'Live-Wetter für deine Stadt. Die Szene passt sich an.' },
     { emoji: '🎭', title: '15+ Lernszenen', desc: 'Regnerisches Café in Tokio, Coding um Mitternacht, gemütliche Hütte und mehr — per Klick.' },
-    { emoji: '🐱', title: 'Begleitkatze', desc: 'Ein animierter Begleiter, der mit dir lernt. Verschieb- und skalierbar.' },
+    { emoji: '🌙', title: 'Come-Home-Modus', desc: 'Ein Abendmodus zum Abschalten nach der Arbeit: Gedanken loslassen, atmen, ausruhen.' },
   ],
 
   home_steps_h2: 'In 30 Sekunden startklar',

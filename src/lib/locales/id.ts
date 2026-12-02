@@ -202,7 +202,7 @@ const id: Translations = {
     { emoji: '⭐', title: 'XP & pencapaian', desc: 'Naik level di setiap Pomodoro. Buka pencapaian dan jaga streak.' },
     { emoji: '🌤️', title: 'Widget cuaca', desc: 'Cuaca langsung di kotamu. Suasana menyesuaikan kondisi.' },
     { emoji: '🎭', title: '15+ suasana belajar', desc: 'Kafe hujan di Tokyo, coding tengah malam, kabin hangat, dan lainnya — sekali klik.' },
-    { emoji: '🐱', title: 'Kucing teman coding', desc: 'Teman animasi yang belajar bersamamu. Bisa digeser & diubah ukurannya.' },
+    { emoji: '🌙', title: 'Mode Come Home', desc: 'Mode malam untuk santai setelah kerja: lepaskan pikiran, bernapas, dan istirahat.' },
   ],
 
   home_steps_h2: 'Mulai dalam 30 detik',

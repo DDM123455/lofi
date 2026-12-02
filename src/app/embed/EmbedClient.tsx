@@ -1166,7 +1166,7 @@ export function EmbedClient() {
       try{
         const title=toFocus?t.notif_focus_title:(pom.phase==='long'?t.notif_long_title:t.notif_break_title)
         const body=toFocus?t.notif_focus_body:t.notif_break_body
-        new Notification(title,{body,icon:'/logo.png',tag:'lofispace-pomodoro',silent:true})
+        new Notification(title,{body,icon:'/logo-192.png',tag:'lofispace-pomodoro',silent:true})
       }catch{/* ignore */}
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1306,6 +1306,9 @@ export function EmbedClient() {
     background:active?accent:'var(--input)',color:active?'#16121f':'var(--dim)',
   })
   const mob=vw<640
+  // Below ~780px the full dock (742px) no longer fits, so Calendar / Dashboard / Zen / Fullscreen
+  // move into the More sheet instead of hiding behind an invisible horizontal scroll.
+  const compactDock=vw<780
   const dbSz=mob?32:40
   const divider:React.CSSProperties={width:1,height:26,background:'var(--border)',margin:'0 2px',flexShrink:0}
   // Nudge a focused input above the mobile keyboard — panels are absolutely positioned inside
@@ -1935,6 +1938,28 @@ export function EmbedClient() {
         const ic={width:17,height:17,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round' as const,strokeLinejoin:'round' as const,style:{flexShrink:0,color:'var(--dim)'}}
         return(
         <div onClick={e=>e.stopPropagation()} style={{position:'fixed',left:'50%',bottom:mob?72:108,transform:'translateX(-50%)',zIndex:9,width:'min(300px,calc(100vw - 24px))',padding:8,...glassPanel,borderRadius:18,boxShadow:'0 22px 60px rgba(0,0,0,.42)'}}>
+          {compactDock&&<>
+            <button onClick={()=>{setOpenPopover(null);setShowCal(v=>!v)}} style={row}>
+              <svg {...ic}><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+              <span style={{flex:1}}>{t.dock_calendar}</span>
+              {showCal&&<span style={{fontSize:11,color:accent}}>●</span>}
+            </button>
+            <button onClick={()=>{setOpenPopover(null);setZen(true)}} style={row}>
+              <svg {...ic}><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              <span style={{flex:1}}>{t.zen_label}</span>
+            </button>
+            {typeof document!=='undefined'&&document.fullscreenEnabled&&(
+              <button onClick={()=>{setOpenPopover(null);toggleFullscreen()}} style={row}>
+                <svg {...ic}><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                <span style={{flex:1}}>{(isFullscreen?t.tip_fullscreen_exit:t.tip_fullscreen).replace(/\s*\(F\)$/,'')}</span>
+              </button>
+            )}
+            <a href="/dashboard" target="_blank" rel="noopener noreferrer" style={row}>
+              <svg {...ic}><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+              <span style={{flex:1}}>Dashboard</span><span style={{fontSize:11,color:'var(--dim2)'}}>↗</span>
+            </a>
+            <div style={{height:1,background:'var(--border)',margin:'4px 8px'}}/>
+          </>}
           <button onClick={handleShare} style={row}>
             <svg {...ic}><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
             <span style={{flex:1}}>{copied?t.share_copied:t.share_copy}</span>
@@ -1963,11 +1988,11 @@ export function EmbedClient() {
             <svg {...ic}><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v3l2 1.2"/></svg>
             <span style={{flex:1}}>{t.more_reminder}</span>
           </button>
-          <button onClick={()=>{setOpenPopover(null);setShowShortcuts(true)}} style={row}>
+          {!mob&&<button onClick={()=>{setOpenPopover(null);setShowShortcuts(true)}} style={row}>
             <svg {...ic}><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
             <span style={{flex:1}}>{t.shortcuts_title}</span>
             <kbd style={{fontSize:10,color:'var(--dim2)'}}>?</kbd>
-          </button>
+          </button>}
           <a href="/blog" target="_blank" rel="noopener noreferrer" style={row}>
             <svg {...ic}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <span style={{flex:1}}>Blog</span><span style={{fontSize:11,color:'var(--dim2)'}}>↗</span>
@@ -2142,9 +2167,9 @@ export function EmbedClient() {
       {/* ── Calendar Modal ── */}
       {showCal&&(
         <div onClick={()=>setShowCal(false)} style={{position:'fixed',inset:0,zIndex:20,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,.42)',backdropFilter:'blur(3px)',WebkitBackdropFilter:'blur(3px)'}}>
-          <div onClick={e=>e.stopPropagation()} style={{display:'flex',width:'min(660px,92vw)',maxHeight:'90vh',...glassPanel,borderRadius:24,boxShadow:'0 30px 80px rgba(0,0,0,.5)',overflow:'hidden'}}>
+          <div onClick={e=>e.stopPropagation()} style={{display:'flex',flexDirection:mob?'column':'row',width:mob?'calc(100vw - 24px)':'min(660px,92vw)',maxHeight:mob?'calc(100dvh - 24px)':'90vh',...glassPanel,borderRadius:24,boxShadow:'0 30px 80px rgba(0,0,0,.5)',overflow:'hidden'}}>
             {/* Calendar grid */}
-            <div style={{flex:1,padding:'22px 24px',overflowY:'auto'}}>
+            <div style={{flex:mob?'0 0 auto':1,padding:mob?'16px 16px 12px':'22px 24px',overflowY:'auto'}}>
               {(()=>{
                 const monthNames=t.cal_months
                 const {y,m}=calMonth
@@ -2163,7 +2188,7 @@ export function EmbedClient() {
                   else if(isToday){bd=`1px solid ${accent}`;col=accent;fw='700'}
                   cells.push(
                     <button key={key} onClick={()=>setCalSelected(key)}
-                      style={{position:'relative',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',height:38,border:bd,borderRadius:10,background:bg,color:col,fontSize:13,fontWeight:fw as any,cursor:'pointer',transition:'all .14s ease'}}>
+                      style={{position:'relative',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',height:mob?34:38,border:bd,borderRadius:10,background:bg,color:col,fontSize:13,fontWeight:fw as any,cursor:'pointer',transition:'all .14s ease'}}>
                       <span>{dd}</span>
                       {has&&<span style={{position:'absolute',bottom:4,width:4,height:4,borderRadius:'50%',background:isSel?'#16121f':accent2}}/>}
                     </button>
@@ -2172,7 +2197,7 @@ export function EmbedClient() {
                 return(
                   <>
                     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:18}}>
-                      <span style={{fontFamily:"'Space Grotesk',sans-serif",fontWeight:700,fontSize:19}}>{monthNames[m]}, {y}</span>
+                      <span style={{fontFamily:"'Space Grotesk',sans-serif",fontWeight:700,fontSize:mob?17:19}}>{monthNames[m]}, {y}</span>
                       <div style={{display:'flex',gap:6}}>
                         <button aria-label={t.a11y_prev_month} onClick={()=>setCalMonth(cm=>{const nm=cm.m-1;return nm<0?{y:cm.y-1,m:11}:{y:cm.y,m:nm}})}
                           style={{display:'flex',width:32,height:32,alignItems:'center',justifyContent:'center',border:'1px solid var(--border)',borderRadius:9,background:'var(--input)',color:'var(--text)',cursor:'pointer'}}>
@@ -2195,7 +2220,7 @@ export function EmbedClient() {
               })()}
             </div>
             {/* Day notes side */}
-            <div style={{width:266,flexShrink:0,display:'flex',flexDirection:'column',borderLeft:'1px solid var(--border)',background:'var(--panel2)'}}>
+            <div style={{width:mob?'auto':266,flex:mob?'1 1 auto':undefined,minHeight:mob?0:undefined,flexShrink:mob?1:0,display:'flex',flexDirection:'column',borderLeft:mob?'none':'1px solid var(--border)',borderTop:mob?'1px solid var(--border)':'none',background:'var(--panel2)'}}>
               <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'18px 18px 14px'}}>
                 <div>
                   <div style={{fontSize:10,fontWeight:600,letterSpacing:1.2,textTransform:'uppercase',color:'var(--dim2)'}}>{t.cal_day_notes}</div>
@@ -2207,8 +2232,8 @@ export function EmbedClient() {
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </button>
               </div>
-              <div style={{flex:1,maxHeight:300,overflowY:'auto',padding:'0 12px'}}>
-                {(calNotes[calSelected]||[]).length===0&&<div style={{padding:'30px 14px',textAlign:'center',fontSize:12.5,color:'var(--dim2)'}}>{t.cal_empty}</div>}
+              <div style={{flex:1,maxHeight:mob?160:300,overflowY:'auto',padding:'0 12px'}}>
+                {(calNotes[calSelected]||[]).length===0&&<div style={{padding:mob?'14px':'30px 14px',textAlign:'center',fontSize:12.5,color:'var(--dim2)'}}>{t.cal_empty}</div>}
                 {(calNotes[calSelected]||[]).map(dn=>(
                   <div key={dn.id} style={{display:'flex',alignItems:'flex-start',gap:9,padding:'9px 10px',marginBottom:6,borderRadius:11,background:'var(--input)',border:'1px solid var(--border)'}}>
                     <span style={{flexShrink:0,width:6,height:6,marginTop:6,borderRadius:'50%',background:accent}}/>
@@ -2257,7 +2282,7 @@ export function EmbedClient() {
         </Tip>
 
         {/* Ambient icons preview */}
-        {ambCount>0&&(
+        {ambCount>0&&!compactDock&&(
           <div style={{display:'flex',gap:2,fontSize:14,padding:'0 2px'}}>
             {Object.keys(ambVols).slice(0,3).map(id=>{const s=AMBIENT_SOUNDS.find(s=>s.id===id);return<span key={id}>{s?.icon}</span>})}
             {ambCount>3&&<span style={{fontSize:10,color:'var(--dim)',lineHeight:'28px'}}>+{ambCount-3}</span>}
@@ -2295,15 +2320,16 @@ export function EmbedClient() {
             {todos.length>0&&<span style={{position:'absolute',top:-2,right:-2,width:14,height:14,borderRadius:'50%',background:'#f0563e',fontSize:8,display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,color:'#fff'}}>{todos.length}</span>}
           </button>
 
-          <button onClick={()=>setShowCal(v=>!v)} style={chip(showCal)} title={t.cal_day_notes}>
+          {!compactDock&&<button onClick={()=>setShowCal(v=>!v)} style={chip(showCal)} title={t.cal_day_notes}>
             <svg width={mob?16:18} height={mob?16:18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
             <span style={{fontSize:mob?9.5:11,fontWeight:600,whiteSpace:'nowrap'}}>{t.dock_calendar}</span>
-          </button>
+          </button>}
         </div>
 
         <div style={divider}/>
 
         {/* Explore cluster */}
+        {!compactDock&&<>
         <a href="/dashboard" target="_blank" rel="noopener noreferrer" style={{...chip(false),position:'relative',textDecoration:'none'}} title="Focus Dashboard">
           <svg width={mob?16:18} height={mob?16:18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
           <span style={{fontSize:mob?9.5:11,fontWeight:600,whiteSpace:'nowrap'}}>Dashboard</span>
@@ -2311,9 +2337,11 @@ export function EmbedClient() {
         </a>
 
         <div style={divider}/>
+        </>}
 
         {/* Utility cluster */}
         <div style={{display:'flex',alignItems:'center',gap:1}}>
+          {!compactDock&&<>
           <Tip label={zen?t.zen_hint:`${t.zen_label} (Z)`}>
           <button onClick={()=>setZen(v=>!v)} style={{...dockBtn(zen),flexShrink:0}} title={zen?t.zen_hint:`${t.zen_label} (Z)`}>
             {/* leaf — "hide everything but the timer" */}
@@ -2328,6 +2356,7 @@ export function EmbedClient() {
               :<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>}
           </button>
           </Tip>
+          </>}
 
           <Tip label={t.more}>
           <button onClick={()=>setOpenPopover(v=>v==='more'?null:'more')} aria-expanded={openPopover==='more'} style={{...dockBtn(openPopover==='more'),flexShrink:0}} title={t.more}>

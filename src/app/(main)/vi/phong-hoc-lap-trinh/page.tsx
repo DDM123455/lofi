@@ -7,21 +7,21 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 export const metadata: Metadata = {
   title: 'Phòng Học Lập Trình — Nhạc Focus & Âm Thanh Cho Dev',
   description:
-    'Phòng làm việc dành riêng cho lập trình viên với nhạc synthwave, âm thanh thành phố về đêm, giao diện tối và mèo đồng hành. Không gian tập trung code, miễn phí.',
+    'Phòng làm việc dành riêng cho lập trình viên với nhạc synthwave, âm thanh thành phố về đêm, giao diện tối và đồng hồ Pomodoro. Không gian tập trung code, miễn phí.',
   keywords: [
     'phòng học lập trình', 'nhạc code', 'nhạc tập trung lập trình', 'phòng làm việc dev',
     'synthwave coding', 'nhạc synthwave lập trình', 'code cùng nhau', 'âm thanh nền lập trình',
   ],
   openGraph: {
     title: 'Phòng Học Lập Trình — LofiSpace',
-    description: 'Nhạc synthwave, giao diện tối, mèo đồng hành. Không gian tập trung dành cho lập trình viên.',
+    description: 'Nhạc synthwave, giao diện tối, đồng hồ Pomodoro. Không gian tập trung dành cho lập trình viên.',
     type: 'website',
     url: 'https://www.focusworkspace.app/vi/phong-hoc-lap-trinh',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Phòng Học Lập Trình — LofiSpace',
-    description: 'Nhạc synthwave, giao diện tối, mèo đồng hành. Không gian tập trung dành cho lập trình viên.',
+    description: 'Nhạc synthwave, giao diện tối, đồng hồ Pomodoro. Không gian tập trung dành cho lập trình viên.',
   },
   alternates: {
     canonical: 'https://www.focusworkspace.app/vi/phong-hoc-lap-trinh',
@@ -39,8 +39,8 @@ const FAQ = [
     a: 'Nhạc không lời — như synthwave, lofi hip hop hoặc ambient electronic — là lựa chọn tốt nhất khi code. Loại nhạc này tạo kích thích vừa đủ để giữ tỉnh táo mà không kích hoạt vùng xử lý ngôn ngữ trong não, tránh xung đột với việc đọc và viết code.',
   },
   {
-    q: 'Mèo lập trình là gì?',
-    a: 'Đó là một nhân vật mèo hoạt hình SVG ngồi gõ phím cùng bạn trên màn hình. Nó sẽ có phản ứng khi bạn hoàn thành một phiên Pomodoro, và bạn có thể kéo, đổi kích thước hoặc ẩn nó đi.',
+    q: 'Mình có mở playlist code riêng được không?',
+    a: 'Được. Bấm YouTube ở thanh dưới rồi dán link video hoặc livestream YouTube bất kỳ. Âm thanh nền bạn đã chọn vẫn phát bên dưới.',
   },
   {
     q: 'Có dùng được cho phiên code dài không?',
@@ -64,7 +64,7 @@ const PRESET_FEATURES = [
   { emoji: '🌃', label: 'Hình nền thành phố về đêm' },
   { emoji: '🎹', label: 'Nhạc synthwave & lofi tối giản' },
   { emoji: '🌆', label: 'Âm thanh mưa thành phố' },
-  { emoji: '🐱', label: 'Mèo lập trình đồng hành' },
+  { emoji: '🎧', label: 'Mở playlist YouTube tuỳ thích' },
   { emoji: '🍅', label: 'Đồng hồ Pomodoro kèm XP' },
   { emoji: '🕐', label: 'Đồng hồ & theo dõi phiên làm việc' },
 ]
@@ -85,7 +85,7 @@ export default function PhongHocLapTrinhPage() {
       <JsonLd
         type="WebApplication"
         name="LofiSpace Phòng Học Lập Trình"
-        description="Phòng làm việc online cho lập trình viên với nhạc synthwave, âm thanh thành phố và mèo đồng hành."
+        description="Phòng làm việc online cho lập trình viên với nhạc synthwave, âm thanh thành phố và đồng hồ Pomodoro."
         url="https://www.focusworkspace.app/vi/phong-hoc-lap-trinh"
         applicationCategory="DeveloperApplication"
         keywords={['phòng học lập trình', 'nhạc code', 'tập trung dev', 'synthwave coding']}
@@ -101,14 +101,14 @@ export default function PhongHocLapTrinhPage() {
         {/* Hero */}
         <div className="mb-16 text-center">
           <span className="mb-4 inline-block rounded-full bg-cyan-900/30 px-4 py-1 text-sm text-cyan-300 ring-1 ring-cyan-500/20">
-            💻 Synthwave · Giao diện tối · Mèo lập trình
+            💻 Synthwave · Giao diện tối · Pomodoro
           </span>
           <h1 className="mb-5 text-4xl font-bold text-white sm:text-5xl leading-tight">
             Phòng Học <span className="text-cyan-400">Lập Trình</span>
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
             Không gian làm việc tối giản, tối màu, được thiết kế riêng cho lập trình viên.
-            Nhạc synthwave, âm thanh mưa thành phố, mèo đồng hành và đồng hồ Pomodoro —
+            Nhạc synthwave, âm thanh mưa thành phố, playlist YouTube tuỳ thích và đồng hồ Pomodoro —
             mọi thứ bạn cần cho một phiên code hiệu quả.
           </p>
           <div className="flex flex-wrap justify-center gap-3">

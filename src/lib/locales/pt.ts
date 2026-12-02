@@ -202,7 +202,7 @@ const pt: Translations = {
     { emoji: '⭐', title: 'XP e conquistas', desc: 'Suba de nível a cada Pomodoro. Desbloqueie conquistas e mantenha sequências.' },
     { emoji: '🌤️', title: 'Widget do clima', desc: 'Clima ao vivo da sua cidade. A cena se adapta às condições.' },
     { emoji: '🎭', title: '+15 cenas de estudo', desc: 'Café chuvoso em Tóquio, programação à meia-noite, cabana aconchegante e mais — com um clique.' },
-    { emoji: '🐱', title: 'Gato companheiro', desc: 'Um companheiro animado que estuda com você. Pode arrastar e redimensionar.' },
+    { emoji: '🌙', title: 'Modo Come Home', desc: 'Um modo noturno para relaxar depois do trabalho: solte os pensamentos, respire e descanse.' },
   ],
 
   home_steps_h2: 'Comece em 30 segundos',

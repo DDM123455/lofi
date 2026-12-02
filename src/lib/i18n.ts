@@ -479,7 +479,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
       { emoji: '⭐', title: 'XP & Achievements', desc: 'Level up with every Pomodoro. Unlock achievements and build streaks.' },
       { emoji: '🌤️', title: 'Weather Widget', desc: 'Live weather for your city. Scene adapts to current conditions.' },
       { emoji: '🎭', title: '15+ Study Scenes', desc: 'Tokyo Café Rain, Midnight Coding, Cozy Cabin and more — one click.' },
-      { emoji: '🐱', title: 'Coding Cat Companion', desc: 'An animated companion that studies with you. Draggable & resizable.' },
+      { emoji: '🌙', title: 'Come Home Mode', desc: 'An evening mode to unwind after work: let thoughts go, breathe and rest.' },
     ],
 
     home_steps_h2: 'Start in 30 Seconds',
@@ -715,7 +715,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
       { emoji: '⭐', title: 'XP & Thành Tích', desc: 'Lên cấp với mỗi Pomodoro. Mở khóa thành tích và duy trì chuỗi ngày.' },
       { emoji: '🌤️', title: 'Widget Thời Tiết', desc: 'Thời tiết trực tiếp theo thành phố. Cảnh nền thích nghi theo điều kiện thực tế.' },
       { emoji: '🎭', title: '15+ Scene Học Tập', desc: 'Tokyo Café Rain, Midnight Coding, Cozy Cabin và nhiều hơn — một click.' },
-      { emoji: '🐱', title: 'Mèo Đồng Hành', desc: 'Người bạn hoạt hình học cùng bạn. Có thể kéo và thay đổi kích thước.' },
+      { emoji: '🌙', title: 'Chế độ Come Home', desc: 'Chế độ buổi tối để thả lỏng sau giờ làm: buông suy nghĩ, hít thở và nghỉ ngơi.' },
     ],
 
     home_steps_h2: 'Bắt Đầu Trong 30 Giây',

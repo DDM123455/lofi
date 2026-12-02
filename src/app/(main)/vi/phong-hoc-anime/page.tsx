@@ -65,7 +65,7 @@ const PRESET_FEATURES = [
   { emoji: '🎵', label: 'Nhạc lofi city-pop Nhật Bản' },
   { emoji: '🌧️', label: 'Tiếng mưa nhẹ + âm thanh quán cà phê' },
   { emoji: '🍅', label: 'Đồng hồ Pomodoro kèm thưởng XP' },
-  { emoji: '🐱', label: 'Bạn đồng hành mèo lập trình' },
+  { emoji: '🌙', label: 'Chế độ Come Home thư giãn buổi tối' },
   { emoji: '✅', label: 'To-do list & lịch hàng ngày' },
 ]
 

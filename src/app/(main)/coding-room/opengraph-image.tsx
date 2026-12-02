@@ -19,7 +19,7 @@ export default function Image() {
         <span style={{ fontSize: 64, fontWeight: 800, color: '#fff', letterSpacing: '-2px', lineHeight: 1, display: 'flex' }}>Coding Room</span>
         <span style={{ fontSize: 26, color: '#22d3ee', fontWeight: 600, marginTop: 14, display: 'flex' }}>Synthwave · City Rain · Developer Focus</span>
         <div style={{ fontSize: 19, color: 'rgba(255,255,255,0.45)', marginTop: 22, maxWidth: 660, textAlign: 'center', display: 'flex', lineHeight: 1.5 }}>
-          Synthwave music, dark UI, city rain ambience and a coding cat companion. Built for developers. Free.
+          Synthwave music, dark UI, city rain ambience and a Pomodoro timer. Built for developers. Free.
         </div>
         <div style={{ marginTop: 28, display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(8,145,178,0.15)', border: '1px solid rgba(8,145,178,0.3)', borderRadius: 100, padding: '8px 20px' }}>
           <span style={{ color: '#67e8f9', fontSize: 17, display: 'flex' }}>focusworkspace.app/coding-room</span>

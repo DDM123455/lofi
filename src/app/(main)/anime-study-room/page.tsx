@@ -57,7 +57,7 @@ const PRESET_FEATURES = [
   { emoji: '🎵', label: 'Japanese city-pop lofi soundtrack' },
   { emoji: '🌧️', label: 'Soft rain + café ambient sounds' },
   { emoji: '🍅', label: 'Pomodoro timer with XP rewards' },
-  { emoji: '🐱', label: 'Coding cat study companion' },
+  { emoji: '🌙', label: 'Come Home evening wind-down mode' },
   { emoji: '✅', label: 'To-do list & daily calendar' },
 ]
 

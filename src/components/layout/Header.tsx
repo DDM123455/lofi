@@ -56,7 +56,7 @@ export function Header() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 font-semibold text-white" onClick={() => setMobileOpen(false)}>
-            <Image src="/logo.png" width={36} height={36} alt="LofiSpace" className="rounded-md" />
+            <Image src="/logo-mark.png" width={36} height={36} alt="LofiSpace" className="rounded-md" />
             <span>LofiSpace</span>
           </Link>
 
@@ -137,7 +137,7 @@ export function Header() {
           {/* Header bar inside overlay */}
           <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
             <Link href="/" className="flex items-center gap-2 font-semibold text-white" onClick={() => setMobileOpen(false)}>
-              <Image src="/logo.png" width={28} height={28} alt="LofiSpace" className="rounded-md" />
+              <Image src="/logo-mark.png" width={28} height={28} alt="LofiSpace" className="rounded-md" />
               <span>LofiSpace</span>
             </Link>
             <button

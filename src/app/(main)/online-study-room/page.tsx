@@ -61,7 +61,7 @@ const FEATURES = [
   { emoji: '📅', title: 'Daily Calendar', desc: 'Track what you accomplished each day. Completed tasks appear automatically.' },
   { emoji: '⭐', title: 'XP & Achievements', desc: 'Earn XP for every Pomodoro. Level up and unlock achievements.' },
   { emoji: '🌤️', title: 'Weather Widget', desc: 'Live weather for your city. Background auto-adapts to current conditions.' },
-  { emoji: '🐱', title: 'Coding Cat Companion', desc: 'An animated cat sits beside you while you study. Draggable and resizable.' },
+  { emoji: '🌙', title: 'Come Home Mode', desc: 'When the study session ends, switch to a calm evening mode to unwind before bed.' },
 ]
 
 export default function OnlineStudyRoomPage() {

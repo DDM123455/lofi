@@ -10,7 +10,7 @@ interface RelatedPage {
 const ALL_STUDY_ROOMS: RelatedPage[] = [
   { href: '/online-study-room',    emoji: '📚', title: 'Online Study Room',    description: 'Virtual study space with lofi & Pomodoro' },
   { href: '/anime-study-room',     emoji: '🌸', title: 'Anime Study Room',     description: 'Japanese aesthetic + rain + lofi beats' },
-  { href: '/coding-room',          emoji: '💻', title: 'Coding Room',          description: 'Synthwave, dark UI & coding cat companion' },
+  { href: '/coding-room',          emoji: '💻', title: 'Coding Room',          description: 'Synthwave, dark UI & city rain ambience' },
   { href: '/focus-room',           emoji: '🎯', title: 'Focus Room',           description: 'Deep work preset, minimal distractions' },
   { href: '/deep-work-room',       emoji: '🧠', title: 'Deep Work Room',       description: 'Flow state environment for hard problems' },
   { href: '/adhd-focus-room',      emoji: '⚡', title: 'ADHD Focus Room',      description: 'Structured focus for ADHD & neurodivergent' },

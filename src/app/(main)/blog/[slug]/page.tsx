@@ -108,6 +108,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* Title */}
       <h1 className="mb-6 text-3xl font-bold leading-tight text-white">{post.title}</h1>
 
+      {post.playNow && (
+        <Link
+          href={post.playNow.href}
+          className="mb-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-900/40 transition hover:bg-violet-500"
+        >
+          <span aria-hidden>▶</span> {post.playNow.label}
+        </Link>
+      )}
+
       {/* AdSense — top of article */}
       <div className="mb-8">
         <AdBanner slot={process.env.NEXT_PUBLIC_AD_SLOT_POST_TOP || process.env.NEXT_PUBLIC_AD_SLOT_BLOG_TOP || ''} format="horizontal" style={{ minHeight: 72 }} />

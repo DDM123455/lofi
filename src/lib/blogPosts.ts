@@ -20,6 +20,8 @@ export interface BlogPost {
   faq?: { q: string; a: string }[]
   /** Which end-of-post CTA to show. Defaults to the focus workspace. */
   cta?: 'workspace' | 'come-home'
+  /** A "play it now" button right under the H1, for posts people reach wanting the sound itself. */
+  playNow?: { label: string; href: string }
 }
 
 /** The fields a listing card needs — pass these (not full posts) into client components so
@@ -89,6 +91,8 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'best-lofi-music-for-studying',
     title: 'Best Lofi Music for Studying — 8 Genres Ranked by Focus Effect',
+    seoTitle: 'Best Lofi Music for Studying: 8 Genres Ranked (BPM + Free Player)',
+    playNow: { label: 'Play lofi music now — free, no sign-up', href: '/workspace' },
     excerpt: 'Not all lofi is equal when it comes to studying. Here are 8 lofi music genres ranked by their focus effect, BPM, and best use case — plus the science behind why it works.',
     author: 'Alex Chen',
     category: 'Music',
@@ -667,6 +671,8 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'rain-sounds-for-studying',
     title: 'Do Rain Sounds Actually Help You Study? The Science Explained',
+    seoTitle: 'Do Rain Sounds Help You Study? Science + Free Rain Player',
+    playNow: { label: 'Play rain sounds now — free, no ads, no sign-up', href: '/workspace?at=rain:70&pom=1&clk=1' },
     excerpt: "Millions of students loop rain sounds during study sessions, but is it just a placebo? Here's what's actually happening in your brain when rain plays in the background.",
     author: 'Alex Chen',
     category: 'Study Tips',

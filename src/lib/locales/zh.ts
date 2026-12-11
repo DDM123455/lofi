@@ -195,14 +195,14 @@ const zh: Translations = {
   home_feat_h2: '专注所需，一应俱全',
   home_feat_desc: '一个浏览器标签页，就是完整的效率空间。',
   home_feat_items: [
-    { emoji: '🎵', title: 'Lofi 音乐播放器', desc: '精选 Lofi 直播 — 爵士嘻哈、合成波、轻松节拍。无广告。' },
+    { emoji: '🎵', title: 'Lofi 音乐播放器', desc: '精选 Lofi 直播 — 爵士嘻哈、合成波、轻松节拍。也可粘贴任意 YouTube 链接。' },
     { emoji: '🌧️', title: '环境音混音器', desc: '叠加雨声、咖啡馆、篝火、风声，打造你的理想声景。' },
     { emoji: '🍅', title: '番茄钟', desc: '内置 25/5 番茄钟。每完成一轮即可获得经验。' },
     { emoji: '✅', title: '待办清单', desc: '添加任务并勾选完成，完成记录自动写入日历。' },
     { emoji: '⭐', title: '经验与成就', desc: '每个番茄钟都能升级。解锁成就，保持连续打卡。' },
     { emoji: '🌤️', title: '天气小组件', desc: '你所在城市的实时天气，场景随天气变化。' },
     { emoji: '🎭', title: '15+ 学习场景', desc: '雨中的东京咖啡馆、午夜编程、温馨小屋等 — 一键切换。' },
-    { emoji: '🐱', title: '编程猫咪伙伴', desc: '陪你一起学习的动画伙伴，可拖动、可缩放。' },
+    { emoji: '🌙', title: 'Come Home 模式', desc: '下班后放松的夜间模式：放下思绪、深呼吸、好好休息。' },
   ],
 
   home_steps_h2: '30 秒即可开始',

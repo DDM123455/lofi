@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 
 export const metadata: Metadata = {
   title: 'Deep Work Room — Online Workspace for Maximum Concentration',
@@ -114,6 +115,7 @@ export default function DeepWorkRoomPage() {
               All Scenes
             </Link>
           </div>
+          <WorkspacePreview name="deep-work" href={workspaceUrl} alt="Deep work room: quiet study corner scene with a Pomodoro timer and to-do list" label="Enter the deep work room" priority />
         </div>
 
         {/* Principles */}

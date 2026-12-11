@@ -195,14 +195,14 @@ const pt: Translations = {
   home_feat_h2: 'Tudo o que você precisa para focar',
   home_feat_desc: 'Um espaço de produtividade completo numa única aba.',
   home_feat_items: [
-    { emoji: '🎵', title: 'Player de música lofi', desc: 'Transmissões lofi selecionadas — jazz hop, synthwave, batidas chill. Sem anúncios.' },
+    { emoji: '🎵', title: 'Player de música lofi', desc: 'Transmissões lofi selecionadas — jazz hop, synthwave, batidas chill — ou cole qualquer link do YouTube.' },
     { emoji: '🌧️', title: 'Mixer de sons ambientes', desc: 'Combine chuva, café, fogo e vento. Monte sua paisagem sonora perfeita.' },
     { emoji: '🍅', title: 'Timer Pomodoro', desc: 'Pomodoro 25/5 integrado. Ganhe XP a cada sessão concluída.' },
     { emoji: '✅', title: 'Lista de tarefas', desc: 'Adicione tarefas e marque como feitas. Tudo vai para o seu calendário.' },
     { emoji: '⭐', title: 'XP e conquistas', desc: 'Suba de nível a cada Pomodoro. Desbloqueie conquistas e mantenha sequências.' },
     { emoji: '🌤️', title: 'Widget do clima', desc: 'Clima ao vivo da sua cidade. A cena se adapta às condições.' },
     { emoji: '🎭', title: '+15 cenas de estudo', desc: 'Café chuvoso em Tóquio, programação à meia-noite, cabana aconchegante e mais — com um clique.' },
-    { emoji: '🐱', title: 'Gato companheiro', desc: 'Um companheiro animado que estuda com você. Pode arrastar e redimensionar.' },
+    { emoji: '🌙', title: 'Modo Come Home', desc: 'Um modo noturno para relaxar depois do trabalho: solte os pensamentos, respire e descanse.' },
   ],
 
   home_steps_h2: 'Comece em 30 segundos',

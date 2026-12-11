@@ -14,8 +14,8 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ['productivity', 'music', 'education', 'lifestyle'],
     icons: [
       { src: '/logo-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-      { src: '/logo.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-      { src: '/logo.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
     shortcuts: [
       { name: 'Start a focus session', short_name: 'Focus', url: '/workspace?pom=1&utm_source=pwa' },

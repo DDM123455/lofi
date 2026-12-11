@@ -34,7 +34,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                 {item.name}
               </span>
             ) : (
-              <Link href={toPath(item.url)} className="hover:text-violet-300 transition-colors">
+              <Link href={toPath(item.url)} className="inline-flex min-h-8 items-center hover:text-violet-300 transition-colors">
                 {item.name}
               </Link>
             )}

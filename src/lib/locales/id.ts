@@ -195,14 +195,14 @@ const id: Translations = {
   home_feat_h2: 'Semua yang kamu perlukan untuk fokus',
   home_feat_desc: 'Ruang kerja produktivitas lengkap dalam satu tab browser.',
   home_feat_items: [
-    { emoji: '🎵', title: 'Pemutar musik lofi', desc: 'Siaran lofi pilihan — jazz hop, synthwave, chill beats. Tanpa iklan.' },
+    { emoji: '🎵', title: 'Pemutar musik lofi', desc: 'Siaran lofi pilihan — jazz hop, synthwave, chill beats — atau tempel tautan YouTube apa pun.' },
     { emoji: '🌧️', title: 'Mixer suara latar', desc: 'Padukan hujan, kafe, api, angin. Ciptakan suasana suara idealmu.' },
     { emoji: '🍅', title: 'Timer Pomodoro', desc: 'Pomodoro 25/5 bawaan. Dapatkan XP di setiap sesi yang selesai.' },
     { emoji: '✅', title: 'Daftar tugas', desc: 'Tambah tugas, centang saat selesai. Semua tercatat di kalender.' },
     { emoji: '⭐', title: 'XP & pencapaian', desc: 'Naik level di setiap Pomodoro. Buka pencapaian dan jaga streak.' },
     { emoji: '🌤️', title: 'Widget cuaca', desc: 'Cuaca langsung di kotamu. Suasana menyesuaikan kondisi.' },
     { emoji: '🎭', title: '15+ suasana belajar', desc: 'Kafe hujan di Tokyo, coding tengah malam, kabin hangat, dan lainnya — sekali klik.' },
-    { emoji: '🐱', title: 'Kucing teman coding', desc: 'Teman animasi yang belajar bersamamu. Bisa digeser & diubah ukurannya.' },
+    { emoji: '🌙', title: 'Mode Come Home', desc: 'Mode malam untuk santai setelah kerja: lepaskan pikiran, bernapas, dan istirahat.' },
   ],
 
   home_steps_h2: 'Mulai dalam 30 detik',

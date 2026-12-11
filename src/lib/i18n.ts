@@ -472,14 +472,14 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
     home_feat_h2: 'Everything You Need to Focus',
     home_feat_desc: 'A complete productivity workspace in one browser tab.',
     home_feat_items: [
-      { emoji: '🎵', title: 'Lofi Music Player', desc: 'Curated lofi streams — jazz hop, synthwave, chill beats. Ad-free.' },
+      { emoji: '🎵', title: 'Lofi Music Player', desc: 'Curated lofi streams — jazz hop, synthwave, chill beats — or paste any YouTube link.' },
       { emoji: '🌧️', title: 'Ambient Sound Mixer', desc: 'Layer rain, café, fire, wind. Build your perfect soundscape.' },
       { emoji: '🍅', title: 'Pomodoro Timer', desc: 'Built-in 25/5 Pomodoro timer. Earn XP on every completed session.' },
       { emoji: '✅', title: 'To-Do List', desc: 'Add tasks, tick them off. Completions auto-log to your calendar.' },
       { emoji: '⭐', title: 'XP & Achievements', desc: 'Level up with every Pomodoro. Unlock achievements and build streaks.' },
       { emoji: '🌤️', title: 'Weather Widget', desc: 'Live weather for your city. Scene adapts to current conditions.' },
       { emoji: '🎭', title: '15+ Study Scenes', desc: 'Tokyo Café Rain, Midnight Coding, Cozy Cabin and more — one click.' },
-      { emoji: '🐱', title: 'Coding Cat Companion', desc: 'An animated companion that studies with you. Draggable & resizable.' },
+      { emoji: '🌙', title: 'Come Home Mode', desc: 'An evening mode to unwind after work: let thoughts go, breathe and rest.' },
     ],
 
     home_steps_h2: 'Start in 30 Seconds',
@@ -708,14 +708,14 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
     home_feat_h2: 'Mọi Thứ Bạn Cần Để Tập Trung',
     home_feat_desc: 'Workspace năng suất đầy đủ trong một tab trình duyệt.',
     home_feat_items: [
-      { emoji: '🎵', title: 'Trình Phát Nhạc Lofi', desc: 'Stream lofi được tuyển chọn — jazz hop, synthwave, chill beats. Không quảng cáo.' },
+      { emoji: '🎵', title: 'Trình Phát Nhạc Lofi', desc: 'Stream lofi được tuyển chọn — jazz hop, synthwave, chill beats — hoặc dán link YouTube bất kỳ.' },
       { emoji: '🌧️', title: 'Bộ Trộn Âm Thanh Nền', desc: 'Kết hợp mưa, quán cafe, lửa trại, gió. Tạo không gian âm thanh hoàn hảo.' },
       { emoji: '🍅', title: 'Hẹn Giờ Pomodoro', desc: 'Hẹn giờ 25/5 tích hợp sẵn. Kiếm XP sau mỗi phiên hoàn thành.' },
       { emoji: '✅', title: 'Danh Sách Việc Cần Làm', desc: 'Thêm nhiệm vụ, đánh dấu hoàn thành. Tự động ghi vào lịch.' },
       { emoji: '⭐', title: 'XP & Thành Tích', desc: 'Lên cấp với mỗi Pomodoro. Mở khóa thành tích và duy trì chuỗi ngày.' },
       { emoji: '🌤️', title: 'Widget Thời Tiết', desc: 'Thời tiết trực tiếp theo thành phố. Cảnh nền thích nghi theo điều kiện thực tế.' },
       { emoji: '🎭', title: '15+ Scene Học Tập', desc: 'Tokyo Café Rain, Midnight Coding, Cozy Cabin và nhiều hơn — một click.' },
-      { emoji: '🐱', title: 'Mèo Đồng Hành', desc: 'Người bạn hoạt hình học cùng bạn. Có thể kéo và thay đổi kích thước.' },
+      { emoji: '🌙', title: 'Chế độ Come Home', desc: 'Chế độ buổi tối để thả lỏng sau giờ làm: buông suy nghĩ, hít thở và nghỉ ngơi.' },
     ],
 
     home_steps_h2: 'Bắt Đầu Trong 30 Giây',

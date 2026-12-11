@@ -93,13 +93,13 @@ export function Footer() {
             <span className="mx-2 text-white/10">·</span>
             <Link href="/terms" className="hover:text-white/40 transition-colors">Terms</Link>
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
             <SupportButton />
             <a
               href="https://twitter.com/lofispace_app"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-white/20 hover:text-white/50 transition-colors"
+              className="inline-flex min-h-9 min-w-9 items-center justify-center text-sm text-white/30 hover:text-white/60 transition-colors"
               aria-label="LofiSpace on Twitter / X"
             >
               𝕏
@@ -108,7 +108,7 @@ export function Footer() {
               href="https://www.reddit.com/r/lofispace"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-white/20 hover:text-white/50 transition-colors"
+              className="inline-flex min-h-9 items-center px-1 text-xs text-white/30 hover:text-white/60 transition-colors"
               aria-label="LofiSpace on Reddit"
             >
               Reddit

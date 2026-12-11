@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { OrganizationJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { AUTHOR_NAME, AUTHOR_TITLE } from '@/components/seo/AuthorBio'
 
 export const metadata: Metadata = {
   title: { absolute: 'About LofiSpace — Free Focus Workspace' },
@@ -72,15 +71,22 @@ export default function AboutPage() {
 
         <h2>Who&apos;s behind it</h2>
         <p>
-          LofiSpace is written and maintained by {AUTHOR_NAME} ({AUTHOR_TITLE}), who also writes the study and
-          productivity guides on the <Link href="/blog">LofiSpace blog</Link>. It&apos;s an independent project, not
-          backed by an agency or ad network beyond what keeps the lights on.
+          LofiSpace is an independent project. The people who build the app also write the study and
+          productivity guides on the <Link href="/blog">LofiSpace blog</Link>, so those posts are signed
+          &quot;LofiSpace Team&quot;. When a post compares LofiSpace with other tools, keep in mind that it&apos;s our
+          own product; we try to say plainly where another tool is the better fit.
+        </p>
+
+        <h2>Where the music comes from</h2>
+        <p>
+          The ambient sounds (rain, café, fire and so on) are built into LofiSpace. The lofi music streams come from
+          YouTube, shown in a small player while they play, and you can paste any YouTube link of your own. Because
+          those streams are YouTube&apos;s, YouTube may occasionally show an ad in them.
         </p>
 
         <h2>Get in touch</h2>
         <p>
           Found a bug, have a feature request, or just want to share your setup? Reach out on{' '}
-          <a href="https://twitter.com/lofispace_app" target="_blank" rel="noopener noreferrer">X / Twitter</a> or{' '}
           <a href="https://www.reddit.com/r/lofispace" target="_blank" rel="noopener noreferrer">Reddit</a>.
         </p>
       </div>

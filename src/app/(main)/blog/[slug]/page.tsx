@@ -5,7 +5,7 @@ import { BLOG_POSTS, getPostBySlug, categorySlug } from '@/lib/blogPosts'
 import { BlogPostingJsonLd, BreadcrumbJsonLd, FaqJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { AdBanner } from '@/components/ads/AdBanner'
-import { AuthorBio, AUTHOR_TITLE, AUTHOR_URL } from '@/components/seo/AuthorBio'
+import { AuthorBio, AUTHOR_URL } from '@/components/seo/AuthorBio'
 
 export function generateStaticParams() {
   return BLOG_POSTS.map(p => ({ slug: p.slug }))
@@ -69,7 +69,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         dateModified={post.dateModified}
         imageUrl={`${postUrl}/opengraph-image`}
         authorName={post.author}
-        authorTitle={AUTHOR_TITLE}
         authorUrl={AUTHOR_URL}
         articleSection={post.category}
         wordCount={post.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length}

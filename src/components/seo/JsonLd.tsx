@@ -147,7 +147,6 @@ interface BlogPostingProps {
   dateModified?: string
   imageUrl?: string
   authorName?: string
-  authorTitle?: string
   authorUrl?: string
   wordCount?: number
   articleSection?: string
@@ -161,7 +160,6 @@ export function BlogPostingJsonLd({
   dateModified,
   imageUrl,
   authorName = 'LofiSpace',
-  authorTitle,
   authorUrl,
   wordCount,
   articleSection,
@@ -175,9 +173,9 @@ export function BlogPostingJsonLd({
     datePublished: publishedAt,
     dateModified: dateModified || publishedAt,
     author: {
-      '@type': 'Person',
+      // Posts are written by the team, so the author is the organization, not a named person.
+      '@type': 'Organization',
       name: authorName,
-      ...(authorTitle && { jobTitle: authorTitle }),
       ...(authorUrl && { url: authorUrl }),
     },
     publisher: {
@@ -209,7 +207,6 @@ export function OrganizationJsonLd() {
     logo: { '@type': 'ImageObject', url: `${BASE}/logo.png` },
     description: 'Free online study room and focus workspace with lofi music, ambient sounds, Pomodoro timer and XP system.',
     sameAs: [
-      'https://twitter.com/lofispace_app',
       'https://www.reddit.com/r/lofispace',
     ],
   }

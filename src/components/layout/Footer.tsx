@@ -96,15 +96,6 @@ export function Footer() {
           <div className="flex items-center gap-2">
             <SupportButton />
             <a
-              href="https://twitter.com/lofispace_app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-9 min-w-9 items-center justify-center text-sm text-white/30 hover:text-white/60 transition-colors"
-              aria-label="LofiSpace on Twitter / X"
-            >
-              𝕏
-            </a>
-            <a
               href="https://www.reddit.com/r/lofispace"
               target="_blank"
               rel="noopener noreferrer"

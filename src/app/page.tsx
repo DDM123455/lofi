@@ -52,7 +52,8 @@ export default function HomePage() {
         keywords={['online study room', 'focus workspace', 'lofi music', 'pomodoro timer', 'ambient sounds']}
       />
       <FaqJsonLd items={FAQ_EN} />
-      <HomeContent latestPosts={BLOG_POSTS.slice(0, 3).map(toBlogCard)} />
+      {/* Really the latest three: new posts get a link from the homepage the day they ship. */}
+      <HomeContent latestPosts={[...BLOG_POSTS].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3).map(toBlogCard)} />
     </>
   )
 }

@@ -1,4 +1,4 @@
-import { useGameStore, localDate, type FocusSession } from '@/lib/gameStore'
+import { useGameStore, localDate, daysAgo, type FocusSession } from '@/lib/gameStore'
 
 export function getTodayFocusSeconds(): number {
   const { dailyStats } = useGameStore.getState()
@@ -14,7 +14,7 @@ export function getCurrentStreak(): number {
   const { streak, lastActiveDate } = useGameStore.getState()
   if (!lastActiveDate) return 0
   const today = localDate()
-  const yesterday = localDate(new Date(Date.now() - 86400000))
+  const yesterday = localDate(daysAgo(1))
   if (lastActiveDate !== today && lastActiveDate !== yesterday) return 0
   return streak
 }
@@ -27,7 +27,7 @@ export function getWeeklyPomodoroStats(): { date: string; label: string; count: 
   const { dailyStats } = useGameStore.getState()
   const days: { date: string; label: string; count: number; focusSeconds: number }[] = []
   for (let i = 6; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 86400000)
+    const d = daysAgo(i)
     const date = localDate(d)
     const stat = dailyStats[date]
     days.push({
@@ -44,7 +44,7 @@ export function getHeatmapData(days = 90): { date: string; count: number; focusS
   const { dailyStats } = useGameStore.getState()
   const out: { date: string; count: number; focusSeconds: number }[] = []
   for (let i = days - 1; i >= 0; i--) {
-    const date = localDate(new Date(Date.now() - i * 86400000))
+    const date = localDate(daysAgo(i))
     const stat = dailyStats[date]
     out.push({ date, count: stat?.pomodoros ?? 0, focusSeconds: stat?.focusSeconds ?? 0 })
   }

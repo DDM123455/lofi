@@ -31,6 +31,8 @@ const ComeHome = dynamic(()=>import('@/components/comehome/ComeHome').then(m=>m.
 const HOME_MIX:Record<string,number>={rain:30}
 const HOME_BG='/video/lofi-bedroom.mp4'
 const HOME_MASTER=70
+// How long the YouTube "now playing" card stays up before it fades out (0 = keep it pinned).
+const YT_PEEK_MS=4500, YT_FADE_MS=1400
 
 type ClockStyle = 'digital'|'minimal'|'bold'|'analog'
 type BgType = 'gif'|'youtube'|'video'
@@ -608,7 +610,7 @@ export function EmbedClient() {
       setTodos(prev=>{
         const next=prev.map(x=>x.id===activeTodoId?{...x,actual:(x.actual??0)+1}:x)
         if(noteTimer.current)clearTimeout(noteTimer.current)
-        localStorage.setItem('lofispace-todos',JSON.stringify(next))
+        try{localStorage.setItem('lofispace-todos',JSON.stringify(next))}catch{/* storage blocked */}
         return next
       })
     }
@@ -637,9 +639,11 @@ export function EmbedClient() {
   },[lang])
   // Show onboarding tip on first visit, auto-dismiss after 6s
   useEffect(()=>{
-    if(localStorage.getItem('lofispace-onboarded'))return
+    // Storage can throw (blocked in a cross-site iframe, e.g. a Notion embed in a private
+    // window); an uncaught throw here would take the whole workspace down.
+    try{ if(localStorage.getItem('lofispace-onboarded'))return }catch{ return }
     const show=setTimeout(()=>setShowOnboard(true),1800)
-    const hide=setTimeout(()=>{setShowOnboard(false);localStorage.setItem('lofispace-onboarded','1')},7800)
+    const hide=setTimeout(()=>{setShowOnboard(false);try{localStorage.setItem('lofispace-onboarded','1')}catch{/* storage blocked */}},7800)
     return()=>{clearTimeout(show);clearTimeout(hide)}
   },[])
 
@@ -884,12 +888,14 @@ export function EmbedClient() {
       ctxRef.current?.resume();playYt(activeYtId)
       const ctx=ctxRef.current
       if(ctx)Object.entries(synthRef.current).forEach(([id,n])=>n.gain.gain.setTargetAtTime((ambVols[id]??50)/100*0.6,ctx.currentTime,0.1))
+      // Layers switched on while paused (or restored paused from Come Home) have no graph yet.
+      Object.entries(ambVols).forEach(([id,v])=>{ if(!synthRef.current[id])startAmbient(id,v) })
     }else{
       pauseYt()
       const ctx=ctxRef.current
       if(ctx)Object.values(synthRef.current).forEach(n=>n.gain.gain.setTargetAtTime(0,ctx.currentTime,0.1))
     }
-  },[started,playing,doStart,ambVols,playYt,pauseYt,activeYtId])
+  },[started,playing,doStart,ambVols,playYt,pauseYt,activeYtId,startAmbient])
 
   const handleLofiVol=(v:number)=>{setLofiVol(v);if(started)try{ytPlayer.current?.setVolume(effYt(v))}catch(_){}}
   const handleLofiChange=(id:string)=>{
@@ -909,7 +915,7 @@ export function EmbedClient() {
   },[started,playYt,activeYtId])
   const dismissOnboard=()=>{
     setShowOnboard(false)
-    localStorage.setItem('lofispace-onboarded','1')
+    try{localStorage.setItem('lofispace-onboarded','1')}catch{/* storage blocked */}
   }
   const toggleAmbient=(id:string)=>{
     if(ambVols[id]!==undefined){if(started)stopAmbient(id);setAmbVols(prev=>{const n={...prev};delete n[id];return n})}
@@ -1026,7 +1032,7 @@ export function EmbedClient() {
   const saveTodos=(list:Todo[])=>{
     setTodos(list)
     if(noteTimer.current)clearTimeout(noteTimer.current)
-    noteTimer.current=setTimeout(()=>localStorage.setItem('lofispace-todos',JSON.stringify(list)),500)
+    noteTimer.current=setTimeout(()=>{try{localStorage.setItem('lofispace-todos',JSON.stringify(list))}catch{/* storage blocked */}},500)
   }
   // Come Home "save for tomorrow": lines the person explicitly pinned become ordinary todos.
   // Functional update + immediate write, since Come Home may exit (and re-render) right after.
@@ -1127,9 +1133,12 @@ export function EmbedClient() {
       if(home)return // Come Home has its own (Esc-only) handling and no productivity shortcuts
       if(e.metaKey||e.ctrlKey||e.altKey)return
       const el=e.target as HTMLElement|null
-      if(el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isContentEditable))return
+      if(el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isContentEditable)&&e.key!=='Escape')return
       switch(e.key){
-        case ' ': e.preventDefault(); togglePlay(); break
+        case ' ':
+          // A focused button, link or slider handles Space itself — don't steal it.
+          if(el?.closest?.('button,a,select,summary,[role="button"],[role="radio"],[role="switch"],[role="slider"],[role="checkbox"]'))break
+          e.preventDefault(); togglePlay(); break
         case 'f': case 'F': toggleFullscreen(); break
         case 'p': case 'P': setShowPom(v=>!v); break
         case 'n': case 'N': setShowNote(v=>!v); break
@@ -1331,8 +1340,23 @@ export function EmbedClient() {
   // YouTube's API terms require the embedded player to stay visible (viewport >= 200x200) while it
   // plays, so a live stream shows as a small "now playing" card instead of hiding off-screen.
   // Phones put it at the top (over the clock/progress) so it never covers the Pomodoro timer.
-  const ytShow = !ytNeedsTap&&started&&playing&&ytStatus==='ready'
+  // Come Home pauses the stream, so the card has nothing to show there (a paused player may hide).
+  const ytShow = !ytNeedsTap&&started&&playing&&ytStatus==='ready'&&!home
   const YT_W = 356, YT_H = 200
+  // The card only peeks in when a stream starts or changes, then fades away and parks off-screen
+  // so the scene stays calm. Owner's call (2026-12): YouTube's terms want the player kept visible
+  // while it plays; set YT_PEEK_MS to 0 to pin the card again if that ever becomes a problem.
+  const [ytPeek,setYtPeek]=useState<'show'|'fade'|'gone'>('gone')
+  const [ytHover,setYtHover]=useState(false)
+  useEffect(()=>{
+    if(!ytShow){setYtPeek('gone');return}
+    setYtPeek('show')
+    if(!YT_PEEK_MS||ytHover)return // pinned, or the pointer is on it: keep it up
+    const a=setTimeout(()=>setYtPeek('fade'),YT_PEEK_MS)
+    const b=setTimeout(()=>setYtPeek('gone'),YT_PEEK_MS+YT_FADE_MS)
+    return()=>{clearTimeout(a);clearTimeout(b)}
+  },[ytShow,ytHover])
+  const ytCard = ytShow&&ytPeek!=='gone'
   const bgGradient=getBgPresetByUrl(bgUrl)?.gradient ?? ['#0d0d14','#1a1a24']
   const bgPoster0=getBgPresetByUrl(bgUrl)?.poster
   const bgPoster=bgPoster0?mediaUrl(bgPoster0):undefined
@@ -1404,10 +1428,10 @@ export function EmbedClient() {
           a tap on OUR page isn't enough — the gesture has to land inside YouTube's cross-origin
           iframe. So in that state the same player node is brought on-screen to be tapped
           (only its style changes; moving the node would reload the iframe). ── */}
-      <div aria-label={ytShow?t.music_now_playing:undefined} style={ytNeedsTap
+      <div aria-label={ytCard?t.music_now_playing:undefined} onMouseEnter={()=>setYtHover(true)} onMouseLeave={()=>setYtHover(false)} style={ytNeedsTap
         ?{position:'fixed',left:'50%',bottom:YT_TAP_BOTTOM,transform:'translateX(-50%)',width:`min(${YT_W}px, calc(100vw - 24px))`,height:YT_H,zIndex:13,borderRadius:14,overflow:'hidden',boxShadow:'0 14px 40px rgba(0,0,0,.55)',outline:`2px solid ${accent}`}
-        :ytShow
-        ?{position:'fixed',zIndex:9,...(mob?{top:64,left:'50%',transform:'translateX(-50%)'}:{bottom:zen||home?16:YT_TAP_BOTTOM,left:16}),width:`min(${YT_W}px, calc(100vw - 24px))`,height:YT_H,borderRadius:14,overflow:'hidden',background:'#000',border:'1px solid var(--border)',boxShadow:'0 14px 40px rgba(0,0,0,.45)'}
+        :ytCard
+        ?{opacity:ytPeek==='fade'?0.02:1,transition:`opacity ${YT_FADE_MS}ms ease`,pointerEvents:ytPeek==='fade'?'none':undefined,position:'fixed',zIndex:9,...(mob?{top:64,left:'50%',transform:'translateX(-50%)'}:{bottom:zen?16:YT_TAP_BOTTOM,left:16}),width:`min(${YT_W}px, calc(100vw - 24px))`,height:YT_H,borderRadius:14,overflow:'hidden',background:'#000',border:'1px solid var(--border)',boxShadow:'0 14px 40px rgba(0,0,0,.45)'}
         :{position:'fixed',left:-(YT_W+40),top:0,width:YT_W,height:YT_H,pointerEvents:'none'}}><div ref={ytRef} style={{width:'100%',height:'100%'}}/></div>
 
       {/* Focus-mode UI. `display:contents` keeps the existing absolute layout untouched; in Come

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { analytics } from '@/lib/analytics'
 import type { Lang } from '@/lib/i18n'
-import { EXP_EMOJI, HOME_COPY, HUB, loadHomeCopy, MOOD_EMOJI, MOOD_SUGGEST, NEED_MIX, RITUAL_MIX, type CheckResult, type Exp, type HomeCopy, type Mood, type Ritual } from './copy'
+import { EXP_EMOJI, HOME_COPY, HUB, isExp, loadHomeCopy, MOOD_EMOJI, NEED_MIX, RITUAL_MIX, suggestFor, type CheckResult, type Exp, type HomeCopy, type Mood, type Ritual } from './copy'
 import { HEAVY_STREAK_MIN, heavyNoteHidden, heavyStreak, hideHeavyNote, loadSky, recordEveningMood, useFocusOnMount, useReducedMotion } from './hooks'
 import { SUPPORT_URL } from './support'
 import { BrainDump, CheckInAsk, MemorySky, OneThing, StarField, type CheckIn, type Exits } from './Release'
@@ -69,9 +69,9 @@ export function ComeHome(props: Props) {
 
 function ComeHomeView({ audio, lang, onExit, setBackdrop, addTodos, c }: Props & { c: HomeCopy }) {
   const reduced = useReducedMotion()
-  // ?exp=good deep-links straight in (blog + landing CTAs)
+  // ?exp=<any experience> deep-links straight in (blog + landing CTAs, or a reload mid-evening)
   const [screen, setScreen] = useState<Screen>(() => (
-    (e => (e === 'good' || e === 'step' ? { kind: 'exp', exp: e } : { kind: 'welcome' }))(new URLSearchParams(window.location.search).get('exp'))
+    (e => (isExp(e) ? { kind: 'exp', exp: e } : { kind: 'welcome' }))(new URLSearchParams(window.location.search).get('exp'))
   ))
   const [mood, setMood] = useState<Mood | null>(null)
   const [leaving, setLeaving] = useState(false)
@@ -107,14 +107,43 @@ function ComeHomeView({ audio, lang, onExit, setBackdrop, addTodos, c }: Props &
     setTimeout(onExit, reduced ? 0 : 700)
   }, [onExit, reduced])
 
+  /** Sound + backdrop an experience asks for (the mix only plays if sound is already on). */
+  const dressFor = useCallback((exp: Exp) => {
+    if (exp !== 'quiet' && exp !== 'sky' && exp !== 'one' && exp !== 'good' && exp !== 'step') audio.setMix(NEED_MIX[exp])
+    setBackdrop(exp === 'calm' ? 'beach-night' : 'lofi-bedroom')
+  }, [audio, setBackdrop])
+
   const openExp = useCallback((exp: Exp) => {
     setScreen({ kind: 'exp', exp })
     setCheckResult(null)
     const ev = START_EVENT[exp]
     if (ev) track(ev, mood ? { mood } : undefined)
-    if (exp !== 'quiet' && exp !== 'sky' && exp !== 'one' && exp !== 'good' && exp !== 'step') audio.setMix(NEED_MIX[exp])
-    setBackdrop(exp === 'calm' ? 'beach-night' : 'lofi-bedroom')
-  }, [audio, mood, setBackdrop, track])
+    dressFor(exp)
+  }, [dressFor, mood, track])
+
+  // Arrived through a deep link: the experience is already on screen, so give it the same
+  // backdrop/mix/start event a tap on its hub card would have.
+  const deepLinked = useRef(screen.kind === 'exp' ? screen.exp : null)
+  useEffect(() => {
+    const exp = deepLinked.current
+    if (!exp) return
+    deepLinked.current = null
+    const ev = START_EVENT[exp]
+    if (ev) track(ev, { deep_link: true })
+    dressFor(exp)
+  }, [dressFor, track])
+
+  // Keep ?exp= in step with the screen, so a reload (or a shared link) lands in the same room
+  // and leaving a room doesn't leave a stale deep link behind.
+  const urlExp = screen.kind === 'exp' ? screen.exp : null
+  useEffect(() => {
+    try {
+      const u = new URL(window.location.href)
+      if ((u.searchParams.get('exp') ?? null) === urlExp) return
+      if (urlExp) u.searchParams.set('exp', urlExp); else u.searchParams.delete('exp')
+      window.history.replaceState(window.history.state, '', u)
+    } catch { /* ignore */ }
+  }, [urlExp])
 
   const toHub = useCallback(() => setScreen({ kind: 'hub' }), [])
 
@@ -307,7 +336,9 @@ function Welcome({ c, onMood, onSkip }: { c: HomeCopy; onMood: (m: Mood) => void
 
 function Hub({ c, mood, skyCount, onPick }: { c: HomeCopy; mood: Mood | null; skyCount: number; onPick: (e: Exp) => void }) {
   const h = useFocusOnMount<HTMLHeadingElement>()
-  const suggest = mood ? MOOD_SUGGEST[mood] : null
+  // Worked out once per hub visit, so the badge and "pick for me" always agree.
+  const [gentle] = useState(() => suggestFor(mood, new Date().getHours()))
+  const suggest = mood ? gentle : null
   return (
     <div className="ch-screen ch-center ch-hub">
       <StarField count={20} />
@@ -315,6 +346,10 @@ function Hub({ c, mood, skyCount, onPick }: { c: HomeCopy; mood: Mood | null; sk
         {mood && <p className="ch-sub ch-reply">{c.mood_reply[mood]}</p>}
         {mood === 'heavy' && <SupportLine c={c} strong />}
         <h2 ref={h} tabIndex={-1} className="ch-h2">{c.need_q}</h2>
+        {/* Ten doors is a lot on a tired evening — one tap that chooses for you. */}
+        <button className="ch-link ch-pickme" onClick={() => onPick(gentle)}>
+          <span aria-hidden>{EXP_EMOJI[gentle]}</span> {c.pick_for_me} →
+        </button>
         {HUB.map(({ group, items }) => (
           <section key={group} className="ch-group" aria-labelledby={`ch-g-${group}`}>
             <h3 id={`ch-g-${group}`} className="ch-group-title">{c.hub_groups[group]}</h3>

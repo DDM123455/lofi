@@ -48,20 +48,20 @@ const sceneVideos = BG_PRESETS.map(p => ({
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE,                                  lastModified: D('2026-06-30'), changeFrequency: 'weekly',  priority: 1.0 },
+    { url: BASE,                                  lastModified: D('2026-12-11'), changeFrequency: 'weekly',  priority: 1.0 },
     // /workspace is noindexed (robots: {index:false}) — SEO value lives on landing pages, kept out of sitemap
     { url: `${BASE}/scenes`,                      lastModified: D('2026-06-29'), changeFrequency: 'weekly',  priority: 0.85, videos: sceneVideos },
-    { url: `${BASE}/about`,                       lastModified: D('2026-07-30'), changeFrequency: 'yearly',  priority: 0.5 },
+    { url: `${BASE}/about`,                       lastModified: D('2026-12-11'), changeFrequency: 'yearly',  priority: 0.5 },
     { url: `${BASE}/privacy`,                     lastModified: D('2026-09-01'), changeFrequency: 'yearly',  priority: 0.3 },
     { url: `${BASE}/terms`,                       lastModified: D('2026-09-01'), changeFrequency: 'yearly',  priority: 0.3 },
     // Core SEO landing pages
-    { url: `${BASE}/online-study-room`,           lastModified: D('2026-06-29'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE}/online-study-room`,           lastModified: D('2026-12-11'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/anime-study-room`,            lastModified: D('2026-06-29'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/coding-room`,                 lastModified: D('2026-06-29'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/focus-room`,                  lastModified: D('2026-06-29'), changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE}/deep-work-room`,              lastModified: D('2026-06-30'), changeFrequency: 'monthly', priority: 0.85 },
     // New high-value landing pages
-    { url: `${BASE}/pomodoro-timer`,              lastModified: D('2026-06-30'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE}/pomodoro-timer`,              lastModified: D('2026-11-23'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/rain-sounds`,                 lastModified: D('2026-06-30'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/ambient-sounds`,              lastModified: D('2026-06-30'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/study-with-me`,               lastModified: D('2026-06-30'), changeFrequency: 'monthly', priority: 0.9 },
@@ -120,12 +120,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/vi/dong-ho-lofi-hoc-bai`,         lastModified: D('2026-07-22'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/vi/gioi-thieu-bang-thong-ke`,     lastModified: D('2026-07-22'), changeFrequency: 'monthly', priority: 0.8 },
     // Come Home (evening mode) landing
-    { url: `${BASE}/come-home`,                   lastModified: D('2026-09-25'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/come-home`,                   lastModified: D('2026-12-11'), changeFrequency: 'monthly', priority: 0.8 },
     // Localized "online study room" pages (one hreflang cluster with /online-study-room)
     ...STUDY_ROOM_LOCALES.map(l => ({ url: `${BASE}${l.path}`, lastModified: D('2026-11-11'), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${BASE}/good-things`,                 lastModified: D('2026-11-01'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/vi/dieu-tot-van-den`,         lastModified: D('2026-11-01'), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/vi/ve-nha`,                   lastModified: D('2026-09-25'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/vi/ve-nha`,                   lastModified: D('2026-12-11'), changeFrequency: 'monthly', priority: 0.8 },
     // "N minute timer" cluster (2026-11-17): hub + one prerendered page per length
     { url: `${BASE}/timers`,                      lastModified: D('2026-11-17'), changeFrequency: 'monthly', priority: 0.85 },
     ...TIMER_MINUTES.map(m => ({ url: timerUrl(m), lastModified: D('2026-11-17'), changeFrequency: 'monthly' as const, priority: POPULAR_TIMERS.includes(m) ? 0.8 : 0.7 })),

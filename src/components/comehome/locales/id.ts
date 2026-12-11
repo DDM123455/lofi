@@ -40,6 +40,7 @@ const id: HomeCopy = {
   },
   exp_titles: { step: "Langkah kecil", good: "Hal baik", mind: 'Jernihkan pikiran', one: 'Satu hal', rest: 'Istirahat', calm: 'Tenang', quiet: 'Hening', company: 'Ditemani', sleep: 'Tidur', sky: 'Langitmu' },
   suggested: 'untuk malam ini',
+  pick_for_me: "Bingung memilih? Biar kupilihkan yang lembut",
 
   steps: { write: 'Tulis', choose: 'Pilih', release: 'Lepaskan' },
   ctrl_enter: 'Ctrl + Enter untuk lanjut',
@@ -90,6 +91,11 @@ const id: HomeCopy = {
   sky_add_placeholder: 'Momen baik untuk disimpan…',
   sky_add: 'Tambah bintang',
   sky_added: 'Ada bintang baru di langitmu.',
+  sky_export: "Simpan salinan",
+  sky_import: "Pulihkan dari salinan",
+  sky_backup_note: "Bintang-bintangmu hanya ada di browser ini. Salinan akan menjaganya tetap aman.",
+  sky_imported: "{n} bintang kembali ke langitmu.",
+  sky_import_none: "Tidak ada bintang baru di berkas itu.",
 
   good: {
     title: "Hal baik terjadi.",

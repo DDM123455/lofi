@@ -494,7 +494,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
       { q: 'Can I embed the workspace in Notion?', a: 'Yes. Customise your workspace, copy the URL, and paste it into a Notion /embed block. Your exact settings — music, sounds, background — are encoded in the URL.' },
       { q: 'What devices does it work on?', a: 'LofiSpace works on desktop, tablet and mobile browsers. All widgets are touch-friendly and the layout adapts to screen size.' },
       { q: 'How does the XP system work?', a: 'You earn XP by completing Pomodoro sessions (25 XP each). XP fills your level bar — reach the threshold to level up. Achievements unlock for milestones like streaks and session counts.' },
-      { q: 'Can I share my workspace settings with a friend?', a: 'Yes. The workspace URL encodes all your settings. Copy the link from the address bar and anyone can open your exact configuration.' },
+      { q: 'Can I share my workspace settings with a friend?', a: 'Yes. Open the ⋯ More menu in the workspace and choose Share to copy a link that carries your scene, music, sounds and timer settings. Anyone who opens it gets your exact setup.' },
       { q: 'What is the best sound combination for studying?', a: 'A classic: Lofi music at 60% volume + Rain at 40% + Café murmur at 25%. Experiment in the ambient sound mixer to find your ideal mix.' },
     ],
 
@@ -728,7 +728,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
       { q: 'Tôi có thể nhúng workspace vào Notion không?', a: 'Có. Tùy chỉnh workspace, sao chép URL và dán vào block /embed của Notion. Toàn bộ cài đặt — nhạc, âm thanh, hình nền — được mã hóa trong URL.' },
       { q: 'Hoạt động trên thiết bị nào?', a: 'LofiSpace hoạt động trên trình duyệt máy tính, tablet và điện thoại. Tất cả widget đều hỗ trợ cảm ứng và bố cục thích nghi theo màn hình.' },
       { q: 'Hệ thống XP hoạt động như thế nào?', a: 'Bạn kiếm XP bằng cách hoàn thành phiên Pomodoro (25 XP mỗi phiên). XP lấp đầy thanh cấp độ — đạt ngưỡng để lên cấp. Thành tích mở khóa theo mốc chuỗi ngày và số phiên.' },
-      { q: 'Tôi có thể chia sẻ cài đặt workspace không?', a: 'Có. URL workspace mã hóa tất cả cài đặt. Sao chép link từ thanh địa chỉ và bất kỳ ai cũng mở được đúng cấu hình của bạn.' },
+      { q: 'Tôi có thể chia sẻ cài đặt workspace không?', a: 'Có. Mở menu ⋯ (Thêm) trong workspace và chọn Chia sẻ để sao chép liên kết mang theo cảnh nền, nhạc, âm thanh và cài đặt đồng hồ. Ai mở liên kết cũng thấy đúng thiết lập của bạn.' },
       { q: 'Tổ hợp âm thanh nào tốt nhất để học?', a: 'Cổ điển: Nhạc Lofi ở 60% + Mưa ở 40% + Tiếng quán cafe ở 25%. Thử nghiệm trong bộ trộn âm thanh để tìm ra mix lý tưởng.' },
     ],
 

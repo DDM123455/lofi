@@ -45,6 +45,8 @@ export interface HomeCopy {
   /** Short name shown in the top bar while inside an experience. */
   exp_titles: Record<Exp, string>
   suggested: string
+  /** One-tap "choose for me" on the hub. */
+  pick_for_me: string
 
   steps: { write: string; choose: string; release: string }
   ctrl_enter: string
@@ -90,6 +92,12 @@ export interface HomeCopy {
   sky_add_placeholder: string
   sky_add: string
   sky_added: string
+  sky_export: string
+  sky_import: string
+  sky_backup_note: string
+  /** `{n}` is replaced with the number of stars restored. */
+  sky_imported: string
+  sky_import_none: string
 
   good: {
     title: string
@@ -224,6 +232,7 @@ const en: HomeCopy = {
   },
   exp_titles: { step: "Small step", good: "Good things", mind: 'Clear my mind', one: 'One thing', rest: 'Rest', calm: 'Calm', quiet: 'Quiet', company: 'Company', sleep: 'Sleep', sky: 'Your sky' },
   suggested: 'for tonight',
+  pick_for_me: "Not sure? I'll pick something gentle",
 
   steps: { write: 'Write', choose: 'Choose', release: 'Let go' },
   ctrl_enter: 'Ctrl + Enter to continue',
@@ -274,6 +283,11 @@ const en: HomeCopy = {
   sky_add_placeholder: 'A good moment to keep…',
   sky_add: 'Add a star',
   sky_added: 'A new star is in your sky.',
+  sky_export: "Save a copy",
+  sky_import: "Bring a copy back",
+  sky_backup_note: "Your stars live only in this browser. A saved copy keeps them safe.",
+  sky_imported: "{n} stars came back to your sky.",
+  sky_import_none: "No new stars in that file.",
 
   good: {
     title: "Good things happen.",
@@ -429,6 +443,7 @@ const vi: HomeCopy = {
   },
   exp_titles: { step: "Bước nhỏ", good: "Điều tốt", mind: 'Gỡ rối', one: 'Một điều', rest: 'Nghỉ ngơi', calm: 'Bình tĩnh', quiet: 'Yên tĩnh', company: 'Bầu bạn', sleep: 'Đi ngủ', sky: 'Bầu trời' },
   suggested: 'hợp với tối nay',
+  pick_for_me: "Chưa biết chọn gì? Để mình chọn giúp",
 
   steps: { write: 'Viết', choose: 'Chọn', release: 'Buông' },
   ctrl_enter: 'Ctrl + Enter để tiếp tục',
@@ -479,6 +494,11 @@ const vi: HomeCopy = {
   sky_add_placeholder: 'Một khoảnh khắc đẹp muốn giữ…',
   sky_add: 'Thêm sao',
   sky_added: 'Một ngôi sao mới đã sáng trên bầu trời.',
+  sky_export: "Lưu một bản sao",
+  sky_import: "Khôi phục từ bản sao",
+  sky_backup_note: "Những ngôi sao chỉ nằm trong trình duyệt này. Một bản sao sẽ giữ chúng an toàn.",
+  sky_imported: "{n} ngôi sao đã trở lại bầu trời của bạn.",
+  sky_import_none: "Tệp này không có ngôi sao mới nào.",
 
   good: {
     title: "Điều tốt vẫn đến.",
@@ -627,6 +647,22 @@ export const HUB: { group: HubGroup; items: Exp[] }[] = [
 ]
 /** Gentle suggestion per mood — highlighted on the hub, never forced. */
 export const MOOD_SUGGEST: Record<Mood, Exp> = { heavy: 'mind', okay: 'rest', good: 'good', lovely: 'good' }
+
+/**
+ * The one door to suggest right now (hub badge + "pick for me"). Late at night the kind thing
+ * is usually bed, except after a heavy day, when a full head has to be emptied first.
+ */
+export function suggestFor(mood: Mood | null, hour: number): Exp {
+  const late = hour >= 23 || hour < 4
+  if (late && mood !== 'heavy') return 'sleep'
+  return mood ? MOOD_SUGGEST[mood] : 'rest'
+}
+
+const EXPS: readonly Exp[] = ['mind', 'one', 'step', 'good', 'sky', 'rest', 'calm', 'quiet', 'company', 'sleep']
+/** Narrows a `?exp=` value to a real experience. */
+export function isExp(v: string | null | undefined): v is Exp {
+  return !!v && (EXPS as readonly string[]).includes(v)
+}
 
 /** Gentle ambient mix each experience suggests (ids from AMBIENT_SOUNDS, 0-100). */
 export const NEED_MIX: Record<Need | 'welcome', Record<string, number>> = {

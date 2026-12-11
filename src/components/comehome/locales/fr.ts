@@ -40,6 +40,7 @@ const fr: HomeCopy = {
   },
   exp_titles: { step: "Petit pas", good: "Belles choses", mind: 'Vider sa tête', one: 'Une chose', rest: 'Repos', calm: 'Calme', quiet: 'Silence', company: 'Compagnie', sleep: 'Sommeil', sky: 'Votre ciel' },
   suggested: 'pour ce soir',
+  pick_for_me: "Vous hésitez ? Je choisis quelque chose de doux",
 
   steps: { write: 'Écrire', choose: 'Choisir', release: 'Lâcher prise' },
   ctrl_enter: 'Ctrl + Entrée pour continuer',
@@ -90,6 +91,11 @@ const fr: HomeCopy = {
   sky_add_placeholder: 'Un beau moment à garder…',
   sky_add: 'Ajouter une étoile',
   sky_added: 'Une nouvelle étoile brille dans votre ciel.',
+  sky_export: "Enregistrer une copie",
+  sky_import: "Restaurer une copie",
+  sky_backup_note: "Vos étoiles ne vivent que dans ce navigateur. Une copie les garde en sécurité.",
+  sky_imported: "{n} étoiles sont revenues dans votre ciel.",
+  sky_import_none: "Aucune nouvelle étoile dans ce fichier.",
 
   good: {
     title: "De belles choses arrivent.",

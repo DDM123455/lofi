@@ -40,6 +40,7 @@ const ko: HomeCopy = {
   },
   exp_titles: { step: "작은 한 걸음", good: "좋은 일", mind: '머릿속 비우기', one: '한 가지', rest: '쉬기', calm: '차분히', quiet: '고요', company: '곁에', sleep: '잠', sky: '나의 하늘' },
   suggested: '오늘 밤 추천',
+  pick_for_me: "고르기 어렵다면, 부드러운 걸로 골라 드릴게요",
 
   steps: { write: '쓰기', choose: '고르기', release: '놓아주기' },
   ctrl_enter: 'Ctrl + Enter로 계속',
@@ -90,6 +91,11 @@ const ko: HomeCopy = {
   sky_add_placeholder: '간직하고 싶은 좋은 순간…',
   sky_add: '별 추가',
   sky_added: '당신의 하늘에 새 별이 떴어요.',
+  sky_export: "사본 저장",
+  sky_import: "사본에서 되돌리기",
+  sky_backup_note: "별은 이 브라우저에만 있어요. 사본을 저장해 두면 안전해요.",
+  sky_imported: "별 {n}개가 하늘로 돌아왔어요.",
+  sky_import_none: "이 파일에는 새로운 별이 없어요.",
 
   good: {
     title: "좋은 일은 일어나요.",

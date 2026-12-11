@@ -80,6 +80,41 @@ export function saveSky(stars: SkyStar[]) {
   try { localStorage.setItem(SKY_KEY, JSON.stringify(stars.slice(-SKY_MAX))) } catch { /* storage full / blocked */ }
 }
 
+// ── Sky backup (a file the person keeps; nothing is uploaded) ──────────────
+/** The sky as a small JSON file. Stars exist only in this browser, so this is their one backup. */
+export function skyBackup(stars: SkyStar[]): string {
+  return JSON.stringify({ app: 'lofispace-sky', version: 1, exported: new Date().toISOString(), stars }, null, 2)
+}
+
+/**
+ * Stars from a backup file that aren't in `current` yet (matched by id, then by same text + day,
+ * so restoring the same file twice adds nothing). Anything malformed is skipped, never thrown.
+ */
+export function starsFromBackup(json: string, current: SkyStar[]): SkyStar[] {
+  let raw: unknown
+  try { raw = JSON.parse(json) } catch { return [] }
+  const list = Array.isArray(raw) ? raw : (raw as { stars?: unknown } | null)?.stars
+  if (!Array.isArray(list)) return []
+  const day = (s: SkyStar) => `${s.at.slice(0, 10)}|${s.text}`
+  const ids = new Set(current.map(s => s.id))
+  const days = new Set(current.map(day))
+  const out: SkyStar[] = []
+  for (const x of list as Partial<SkyStar>[]) {
+    if (!x || typeof x.text !== 'string' || !x.text.trim()) continue
+    const at = typeof x.at === 'string' && !isNaN(new Date(x.at).getTime()) ? new Date(x.at).toISOString() : new Date().toISOString()
+    const star: SkyStar = {
+      id: typeof x.id === 'string' && /^[a-z0-9]{4,24}$/i.test(x.id) ? x.id : newStar('').id,
+      text: x.text.trim().slice(0, 280),
+      at,
+    }
+    if (typeof x.why === 'string' && x.why.trim()) star.why = x.why.trim().slice(0, 140)
+    if (ids.has(star.id) || days.has(day(star))) continue
+    ids.add(star.id); days.add(day(star))
+    out.push(star)
+  }
+  return out
+}
+
 /** Stable pseudo-random position for a star, so the sky looks the same on every visit. */
 export function starPos(id: string): { x: number; y: number; s: number } {
   let h = 2166136261

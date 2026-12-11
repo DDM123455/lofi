@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Music2 } from 'lucide-react'
 import { SupportButton } from '@/components/support/SupportButton'
+import { FooterLanguages } from './FooterLanguages'
 
 export function Footer() {
   return (
@@ -84,6 +85,8 @@ export function Footer() {
           </div>
 
         </div>
+
+        <FooterLanguages />
 
         <div className="border-t border-white/5 pt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
           <p className="text-xs text-white/20">

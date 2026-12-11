@@ -78,7 +78,6 @@ const ko: Translations = {
 
   more_widgets: '🧩 위젯',
   more_weather: '🌤️ 날씨',
-  more_pet: '🐱 고양이',
   more_xp: '🏆 XP',
   more_share: '🔗 공유',
   more_reminder: '매일 알림',
@@ -113,7 +112,6 @@ const ko: Translations = {
 
   pet_focused: '⌨️ 집중 중',
   pet_break: '☕ 휴식 중',
-  pet_choose: '함께할 고양이 고르기',
   pet_show: '+ 화면에 고양이 표시',
   pet_hide: '✕ 화면에서 고양이 숨기기',
   pet_hide_btn: '고양이 숨기기',

@@ -1098,6 +1098,97 @@ const CORE_POSTS: BlogPost[] = [
 <h2>Where LofiSpace Specifically Fits</h2>
 <p>LofiSpace sits in the ambient/focus category, but bundles more of a full workspace into it than a pure sound mixer does: a <a href="/pomodoro-timer">Pomodoro timer</a>, a task list tied to sessions, and a free XP/streak system that most tools in this category don't include at all, without requiring the account or webcam that the co-working and dashboard categories do. It's not trying to replace LifeAt's calendar integration or Study Together's live video rooms — it's aimed specifically at "I want music, sound, a timer, and light gamification, right now, with no setup," which is a real and common use case none of the other categories serve directly.</p>`,
   },
+  {
+    slug: 'lofi-co-alternatives',
+    title: 'The Best lofi.co Alternatives in 2026 (Free, No Sign-Up)',
+    seoTitle: 'Best lofi.co Alternatives in 2026 — Free Lofi Study Rooms',
+    excerpt: 'lofi.co is gone. Here are the free sites that still give you what it did — lofi music, cosy animated scenes, ambient sounds and a timer — and how they differ.',
+    author: 'Alex Chen',
+    category: 'Study Tips',
+    readTime: 6,
+    publishedAt: '2026-12-11',
+    coverGradient: ['#1b1530', '#2c1f4a'],
+    emoji: '🎧',
+    playNow: { label: 'Try LofiSpace now — free, no sign-up', href: '/workspace' },
+    content: `<p>For a few years, lofi.co was the place to study: pick an animated scene, layer rain over lofi beats, start a timer and disappear into work. The site went offline in 2024, and a lot of people are still searching for something that feels the same. Nothing is an exact clone, but several free tools cover most of what made it good. Full disclosure up front: LofiSpace is our own product, so we list it first and say plainly where it falls short.</p>
+
+<h2>What People Actually Miss About lofi.co</h2>
+<p>When you strip it back, lofi.co did four things at once: <strong>animated cosy scenes</strong>, <strong>curated lofi music</strong>, <strong>an ambient sound mixer</strong> (rain, café, fire) and <strong>a simple focus timer</strong>, all in one tab with very little setup. Most alternatives nail one or two of those. The list below is ordered by how many of the four they cover.</p>
+
+<h2>Alternatives That Cover All Four</h2>
+<ul>
+<li><strong>LofiSpace</strong> (this site) — animated scenes, lofi streams (or any YouTube link you paste), a rain/café/fire mixer, a <a href="/pomodoro-timer">Pomodoro timer</a>, a to-do list and a streak tracker, with no account at all. It also embeds in Notion. Where it falls short: no live video co-working and no chat with other people.</li>
+<li><strong>Flocus</strong> — a polished focus dashboard with themes, ambient sounds, curated playlists, a timer and tasks. The free plan is generous for a quick session; deeper stats, more themes and unlimited tasks sit in its paid Plus plan. See our <a href="/blog/flocus-alternatives">Flocus alternatives</a> post if you want something fully free.</li>
+<li><strong>LifeAt</strong> — immersive "spaces" plus a planner, notes and calendar. The most feature-heavy option here; some spaces and features are part of its Pro plan.</li>
+</ul>
+
+<h2>Closest in Mood, Lighter on Tools</h2>
+<ul>
+<li><strong>Lofi Cafe</strong> — channel-surf curated lofi streams with a retro-TV feel. Great vibe, minimal tooling.</li>
+<li><strong>lofi.town</strong> — a cosy virtual hangout where people drop in to work together. Good if what you missed was the company rather than the mixer.</li>
+<li><strong>I Miss My Cafe</strong> — a café ambience mixer. Excellent for background noise, but no scenes or timer.</li>
+</ul>
+
+<h2>If You Only Need One Piece</h2>
+<ul>
+<li><strong>Just the timer:</strong> Pomofocus is a clean, reliable Pomodoro timer with tasks.</li>
+<li><strong>Just the sounds:</strong> A Soft Murmur and Noisli are long-running ambient mixers.</li>
+<li><strong>Just the music:</strong> the Lofi Girl livestream on YouTube is still the default lofi soundtrack for millions of people.</li>
+</ul>
+
+<h2>Recreating Your Old lofi.co Setup in LofiSpace</h2>
+<p>If you had a favourite combination, it takes about 30 seconds to rebuild: open the <a href="/workspace">workspace</a>, pick a scene from the Scene menu (the <a href="/anime-study-room">anime bedroom</a> and the rainy <a href="/focus-room">study corner</a> are the closest in feel), turn on rain and café in the sound mixer, then start the Pomodoro timer. Your settings are saved in the page link, so you can bookmark that exact setup or <a href="/notion-widget">embed it in Notion</a>.</p>
+
+<h2>The Short Version</h2>
+<p>If you want the whole lofi.co experience back with zero sign-up, try LofiSpace. If you want a richer dashboard and don't mind a paid tier, look at Flocus or LifeAt. If you mostly missed studying alongside other people, lofi.town is the closest thing.</p>`,
+    faq: [
+      { q: 'Is lofi.co still working?', a: 'No. lofi.co went offline in 2024. Its scenes and mixer are no longer available on the original site.' },
+      { q: 'What is the closest free alternative to lofi.co?', a: 'LofiSpace covers the same four pieces — animated scenes, lofi music, an ambient sound mixer and a focus timer — for free and without an account. Flocus and LifeAt are also close but keep some features in paid plans.' },
+      { q: 'Can I use a lofi.co alternative inside Notion?', a: 'Yes. LofiSpace has a Notion widget: set up your scene and sounds, copy the link, and paste it into a Notion /embed block.' },
+    ],
+  },
+  {
+    slug: 'flocus-alternatives',
+    title: 'Flocus Alternatives: Free Aesthetic Focus Dashboards Compared (2026)',
+    seoTitle: 'Flocus Alternatives (2026): Free Aesthetic Focus Dashboards',
+    excerpt: 'Like Flocus but want everything free, a Notion embed, or a different vibe? An honest comparison of the aesthetic focus dashboards worth trying in 2026.',
+    author: 'Alex Chen',
+    category: 'Productivity',
+    readTime: 6,
+    publishedAt: '2026-12-11',
+    coverGradient: ['#10202a', '#1d3b4a'],
+    emoji: '🪴',
+    playNow: { label: 'Open a free focus room — no sign-up', href: '/workspace' },
+    content: `<p>Flocus is one of the best-looking focus dashboards around: themes, ambient sounds, curated playlists, a timer, tasks and focus stats in a calm, minimal layout. It deserves its popularity. People still look for alternatives for a few common reasons — they hit the limits of the free plan, they want to embed their setup in Notion, or they simply want a different aesthetic. Disclosure: LofiSpace is our own product; we've tried to be fair to everyone here, including Flocus.</p>
+
+<h2>Where Flocus's Free Plan Stops</h2>
+<p>At the time of writing, Flocus's free plan includes the focus timer, a small number of active tasks, a single day of focus stats, a limited set of themes and ambient sounds, and its curated playlists. Its paid Plus plan unlocks unlimited tasks, longer-term stats, all themes and sounds, soundscapes and custom uploads. Pricing changes, so check Flocus's own pricing page for current numbers. If the free plan covers you, there's no strong reason to switch.</p>
+
+<h2>Alternatives Worth Trying</h2>
+<ul>
+<li><strong>LofiSpace</strong> (this site) — animated scenes, lofi streams (or any YouTube link), a rain/café/fire mixer, a <a href="/pomodoro-timer">Pomodoro timer</a> linked to a to-do list, a calendar, a <a href="/dashboard">streak dashboard</a> and an evening wind-down mode. Everything is free with no account, and the whole setup lives in one link you can bookmark or <a href="/notion-widget">embed in Notion</a>. Weaknesses: your stats live in your browser (no cross-device sync), and there's no custom theme upload.</li>
+<li><strong>LifeAt</strong> — immersive scenes plus a planner, notes and calendars. More of an all-in-one productivity suite than Flocus; some spaces and features require its Pro plan.</li>
+<li><strong>StudyWithMe.io</strong> — a good-looking Pomodoro timer with a set of themed backgrounds. Simpler than Flocus, with a free account to sync settings.</li>
+<li><strong>Pomofocus</strong> — no scenes or sounds, but a very solid timer with tasks. Good if Flocus felt like more than you needed.</li>
+<li><strong>Lofi Cafe</strong> — all vibe: curated lofi stations with a retro-TV look and a timer. Pick it for atmosphere, not task management.</li>
+</ul>
+
+<h2>Quick Comparison</h2>
+<ul>
+<li><strong>Completely free, no account:</strong> LofiSpace, Pomofocus, Lofi Cafe.</li>
+<li><strong>Best stats and polish:</strong> Flocus (Plus), LifeAt (Pro).</li>
+<li><strong>Embed in Notion:</strong> LofiSpace.</li>
+<li><strong>Study with other people:</strong> none of these — look at Study Together or StudyStream for video co-working.</li>
+</ul>
+
+<h2>How to Choose</h2>
+<p>If you love Flocus and only miss one paid feature, paying for Plus is probably the simplest answer. If you want the same calm, aesthetic focus session with every feature free and nothing to sign up for, open a <a href="/online-study-room">LofiSpace study room</a> and see whether it fits your routine — it takes about ten seconds to try.</p>`,
+    faq: [
+      { q: 'Is there a free alternative to Flocus?', a: 'Yes. LofiSpace offers scenes, lofi music, an ambient sound mixer, a Pomodoro timer, tasks and a streak dashboard for free, with no account. Pomofocus is a free option if you only need the timer.' },
+      { q: 'Does Flocus have a free plan?', a: 'Yes. Flocus has a free plan with a timer, a few tasks, limited themes and sounds and one day of stats. More features are in its paid Plus plan. Check the Flocus pricing page for current details.' },
+      { q: 'Which focus dashboard can I embed in Notion?', a: 'LofiSpace can be embedded in Notion: configure your workspace, copy the link and paste it into a Notion /embed block.' },
+    ],
+  },
 ]
 
 // Evening Reset and Product Updates posts go after the core posts so the homepage's

@@ -7,7 +7,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 export const metadata: Metadata = {
   title: 'Free Lofi Music Online — Study, Focus & Chill',
   description:
-    'Stream free lofi music online. Lofi hip hop, chillhop, synthwave, and ambient beats for studying, working, and relaxing. No ads, no sign-up.',
+    'Stream free lofi music online. Lofi hip hop, chillhop, synthwave, and ambient beats for studying, working, and relaxing. Free, no sign-up.',
   keywords: [
     'lofi music', 'lofi hip hop', 'lofi music for studying', 'lofi beats', 'chill lofi',
     'lofi study music', 'chillhop', 'lo-fi music', 'lofi music free', 'lofi music online',
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Free Lofi Music for Studying & Focus | LofiSpace',
-    description: 'Stream free lofi hip hop, chillhop and synthwave with ambient sounds. No ads. No sign-up.',
+    description: 'Stream free lofi hip hop, chillhop and synthwave with ambient sounds. Free, no sign-up.',
     url: 'https://www.focusworkspace.app/lofi-music',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Lofi Music Online | LofiSpace',
-    description: 'Free lofi music for studying — lofi hip hop, chillhop, synthwave. No ads. No sign-up.',
+    description: 'Free lofi music for studying — lofi hip hop, chillhop, synthwave. Free, no sign-up.',
   },
 }
 
@@ -92,7 +92,7 @@ const FAQ = [
   },
   {
     q: 'Is the lofi music on LofiSpace free?',
-    a: 'Yes, completely free. No account, no subscription, no ads. Stream lofi hip hop, chillhop, synthwave, and ambient music directly in your browser with no interruptions.',
+    a: 'Yes, completely free. No account and no subscription. Stream lofi hip hop, chillhop, synthwave, and ambient music directly in your browser. The music comes from public YouTube lofi streams, so occasionally YouTube may show its own ad; the rain, café and other ambient sounds never have ads.',
   },
   {
     q: 'Can I mix lofi music with other sounds?',
@@ -133,7 +133,7 @@ export default function LofiMusicPage() {
             Free <span className="text-violet-400">Lofi Music</span> for Studying
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
-            Stream lofi hip hop, chillhop, synthwave, and ambient music with no ads and no
+            Stream lofi hip hop, chillhop, synthwave, and ambient music with no
             account. Layer with rain sounds, café noise, and other ambient sounds in our
             interactive mixer. The complete lofi music experience, free forever.
           </p>
@@ -263,7 +263,7 @@ export default function LofiMusicPage() {
         <div className="mb-16 rounded-2xl bg-gradient-to-r from-violet-900/40 to-pink-900/20 border border-violet-500/25 p-10 text-center">
           <h2 className="mb-3 text-2xl font-bold text-white">Ready to focus with lofi?</h2>
           <p className="mb-6 text-white/55">
-            Free lofi music, no ads, no sign-up. Mix with rain and café sounds in 10 seconds.
+            Free lofi music, no sign-up. Mix with rain and café sounds in 10 seconds.
           </p>
           <Link
             href={workspaceUrl}

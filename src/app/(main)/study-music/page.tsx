@@ -114,7 +114,7 @@ export default function StudyMusicPage() {
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
             Curated lofi hip-hop and chill beats proven to improve focus and reduce study anxiety.
             Mix music with ambient sounds — rain, café noise, and more — in our free interactive mixer.
-            No ads, no sign-up, no download.
+            No sign-up, no download.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link

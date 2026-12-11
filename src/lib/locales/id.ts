@@ -78,7 +78,6 @@ const id: Translations = {
 
   more_widgets: '🧩 Widget',
   more_weather: '🌤️ Cuaca',
-  more_pet: '🐱 Kucing',
   more_xp: '🏆 XP',
   more_share: '🔗 Bagikan',
   more_reminder: 'Pengingat harian',
@@ -113,7 +112,6 @@ const id: Translations = {
 
   pet_focused: '⌨️ sedang fokus',
   pet_break: '☕ sedang istirahat',
-  pet_choose: 'Pilih kucing teman',
   pet_show: '+ Tampilkan kucing di layar',
   pet_hide: '✕ Sembunyikan kucing dari layar',
   pet_hide_btn: 'Sembunyikan kucing',

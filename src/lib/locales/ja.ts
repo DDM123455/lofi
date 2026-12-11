@@ -78,7 +78,6 @@ const ja: Translations = {
 
   more_widgets: '🧩 ウィジェット',
   more_weather: '🌤️ 天気',
-  more_pet: '🐱 ネコ',
   more_xp: '🏆 XP',
   more_share: '🔗 共有',
   more_reminder: '毎日のリマインダー',
@@ -113,7 +112,6 @@ const ja: Translations = {
 
   pet_focused: '⌨️ 集中中',
   pet_break: '☕ 休憩中',
-  pet_choose: '相棒のネコを選ぶ',
   pet_show: '+ ネコを画面に表示',
   pet_hide: '✕ ネコを画面から隠す',
   pet_hide_btn: 'ネコを隠す',

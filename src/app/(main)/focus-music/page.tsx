@@ -7,7 +7,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 export const metadata: Metadata = {
   title: 'Free Focus Music Online — Music to Study, Work & Concentrate',
   description:
-    'Free focus music for studying and deep work. Lofi beats and ambient soundscapes designed to help you concentrate. No ads, no sign-up.',
+    'Free focus music for studying and deep work. Lofi beats and ambient soundscapes designed to help you concentrate. Free, no sign-up.',
   keywords: [
     'focus music', 'music to focus', 'music for studying', 'concentration music',
     'study music online', 'focus music free', 'focus music for work', 'music for deep work',
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Free Focus Music Online — Study & Concentration | LofiSpace',
-    description: 'Free focus music for studying and deep work. Lofi, ambient, synthwave. No ads, no sign-up.',
+    description: 'Free focus music for studying and deep work. Lofi, ambient, synthwave. Free, no sign-up.',
     url: 'https://www.focusworkspace.app/focus-music',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Focus Music | LofiSpace',
-    description: 'Free focus music for studying and work — lofi, ambient, synthwave. No ads. No sign-up.',
+    description: 'Free focus music for studying and work — lofi, ambient, synthwave. Free, no sign-up.',
   },
 }
 
@@ -128,7 +128,7 @@ export default function FocusMusicPage() {
       <JsonLd
         type="WebApplication"
         name="LofiSpace Focus Music"
-        description="Free focus music for studying and deep work. Lofi, chillhop, synthwave and ambient music without ads or sign-up."
+        description="Free focus music for studying and deep work. Lofi, chillhop, synthwave and ambient music without sign-up."
         url="https://www.focusworkspace.app/focus-music"
         keywords={['focus music', 'music for studying', 'concentration music', 'study music']}
       />
@@ -143,13 +143,13 @@ export default function FocusMusicPage() {
         {/* Hero */}
         <div className="mb-16 text-center">
           <span className="mb-4 inline-block rounded-full bg-cyan-900/30 px-4 py-1 text-sm text-cyan-300 ring-1 ring-cyan-500/20">
-            🎧 Focus music · No lyrics · No ads · Free
+            🎧 Focus music · No lyrics · No sign-up · Free
           </span>
           <h1 className="mb-5 text-4xl font-bold text-white sm:text-5xl leading-tight">
             Free <span className="text-cyan-400">Focus Music</span> for Studying
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
-            Instrumental focus music with no ads and no account. Lofi hip hop, chillhop,
+            Instrumental focus music with no account. Lofi hip hop, chillhop,
             synthwave, and ambient music — choose by energy level for your task.
             Layer with rain and ambient sounds for a complete study environment.
           </p>
@@ -270,7 +270,7 @@ export default function FocusMusicPage() {
         <div className="mb-16 rounded-2xl bg-gradient-to-r from-cyan-900/40 to-blue-900/20 border border-cyan-500/25 p-10 text-center">
           <h2 className="mb-3 text-2xl font-bold text-white">Ready to focus?</h2>
           <p className="mb-6 text-white/55">
-            Free focus music, no ads. Open the workspace and start immediately.
+            Free focus music, no sign-up. Open the workspace and start immediately.
           </p>
           <Link
             href={workspaceUrl}

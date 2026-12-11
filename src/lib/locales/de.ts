@@ -78,7 +78,6 @@ const de: Translations = {
 
   more_widgets: '🧩 Widgets',
   more_weather: '🌤️ Wetter',
-  more_pet: '🐱 Katze',
   more_xp: '🏆 XP',
   more_share: '🔗 Teilen',
   more_reminder: 'Tägliche Erinnerung',
@@ -113,7 +112,6 @@ const de: Translations = {
 
   pet_focused: '⌨️ fokussiert',
   pet_break: '☕ in der Pause',
-  pet_choose: 'Begleitkatze wählen',
   pet_show: '+ Katze anzeigen',
   pet_hide: '✕ Katze ausblenden',
   pet_hide_btn: 'Katze ausblenden',

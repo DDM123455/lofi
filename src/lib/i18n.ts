@@ -139,7 +139,6 @@ export interface Translations {
   // More tabs
   more_widgets: string
   more_weather: string
-  more_pet: string
   more_xp: string
   more_share: string
   more_reminder: string
@@ -177,7 +176,6 @@ export interface Translations {
   // Pet subtab
   pet_focused: string
   pet_break: string
-  pet_choose: string
   pet_show: string
   pet_hide: string
   pet_hide_btn: string
@@ -355,7 +353,6 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
 
     more_widgets: '🧩 Widget',
     more_weather: '🌤️ Weather',
-    more_pet: '🐱 Cat',
     more_xp: '🏆 XP',
     more_share: '🔗 Share',
     more_reminder: 'Daily reminder',
@@ -390,7 +387,6 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
 
     pet_focused: '⌨️ focused',
     pet_break: '☕ on break',
-    pet_choose: 'Choose Companion Cat',
     pet_show: '+ Show cat on screen',
     pet_hide: '✕ Hide cat from screen',
     pet_hide_btn: 'Hide cat',
@@ -591,7 +587,6 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
 
     more_widgets: '🧩 Widget',
     more_weather: '🌤️ Thời tiết',
-    more_pet: '🐱 Mèo',
     more_xp: '🏆 XP',
     more_share: '🔗 Chia sẻ',
     more_reminder: 'Nhắc nhở hằng ngày',
@@ -626,7 +621,6 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
 
     pet_focused: '⌨️ đang tập trung',
     pet_break: '☕ đang nghỉ',
-    pet_choose: 'Chọn mèo đồng hành',
     pet_show: '+ Thả mèo ra màn hình',
     pet_hide: '✕ Ẩn mèo khỏi màn hình',
     pet_hide_btn: 'Ẩn mèo',

@@ -78,7 +78,6 @@ const ru: Translations = {
 
   more_widgets: '🧩 Виджеты',
   more_weather: '🌤️ Погода',
-  more_pet: '🐱 Кот',
   more_xp: '🏆 Опыт',
   more_share: '🔗 Поделиться',
   more_reminder: 'Ежедневное напоминание',
@@ -113,7 +112,6 @@ const ru: Translations = {
 
   pet_focused: '⌨️ сосредоточен',
   pet_break: '☕ на перерыве',
-  pet_choose: 'Выберите кота-компаньона',
   pet_show: '+ Показать кота на экране',
   pet_hide: '✕ Убрать кота с экрана',
   pet_hide_btn: 'Скрыть кота',

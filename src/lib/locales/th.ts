@@ -78,7 +78,6 @@ const th: Translations = {
 
   more_widgets: '🧩 วิดเจ็ต',
   more_weather: '🌤️ สภาพอากาศ',
-  more_pet: '🐱 แมว',
   more_xp: '🏆 XP',
   more_share: '🔗 แชร์',
   more_reminder: 'เตือนทุกวัน',
@@ -113,7 +112,6 @@ const th: Translations = {
 
   pet_focused: '⌨️ กำลังโฟกัส',
   pet_break: '☕ กำลังพัก',
-  pet_choose: 'เลือกแมวเพื่อนคู่ใจ',
   pet_show: '+ แสดงแมวบนหน้าจอ',
   pet_hide: '✕ ซ่อนแมวจากหน้าจอ',
   pet_hide_btn: 'ซ่อนแมว',

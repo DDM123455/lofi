@@ -344,10 +344,10 @@ export function MinuteTimer({ minutes }: { minutes: number }) {
           </div>
           <label className="mt-3 flex items-center gap-3 text-sm text-white/60">
             <span className="w-14">Volume</span>
-            <input type="range" min={0} max={1} step={0.05} value={prefs.volume} onChange={e => updatePrefs({ volume: Number(e.target.value) })} className="flex-1 accent-violet-500" aria-label="Alarm volume" />
+            <input type="range" min={0} max={1} step={0.05} value={prefs.volume} onChange={e => updatePrefs({ volume: Number(e.target.value) })} className="h-9 flex-1 cursor-pointer accent-violet-500" aria-label="Alarm volume" />
           </label>
-          <label className="mt-3 flex cursor-pointer items-center gap-2 text-sm text-white/60">
-            <input type="checkbox" checked={prefs.notify} onChange={toggleNotify} className="accent-violet-500" />
+          <label className="mt-2 flex min-h-10 cursor-pointer items-center gap-3 text-sm text-white/60">
+            <input type="checkbox" checked={prefs.notify} onChange={toggleNotify} className="h-5 w-5 cursor-pointer accent-violet-500" />
             Notify me when time is up
           </label>
         </div>
@@ -366,7 +366,7 @@ export function MinuteTimer({ minutes }: { minutes: number }) {
           </div>
           <label className="mt-3 flex items-center gap-3 text-sm text-white/60">
             <span className="w-14">Sounds</span>
-            <input type="range" min={0} max={1} step={0.05} value={ambVol} onChange={e => setAmbientVolume(Number(e.target.value))} className="flex-1 accent-violet-500" aria-label="Ambient sound volume" />
+            <input type="range" min={0} max={1} step={0.05} value={ambVol} onChange={e => setAmbientVolume(Number(e.target.value))} className="h-9 flex-1 cursor-pointer accent-violet-500" aria-label="Ambient sound volume" />
           </label>
           <Link href={workspaceHref} className="mt-3 inline-block text-sm text-violet-300 hover:text-violet-200">
             Open full focus workspace →

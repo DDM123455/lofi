@@ -372,6 +372,13 @@ export function EmbedClient() {
 
   // Note / Todo
   const [showNote,    setShowNote]    = useState(sp.get('note')!=='0')
+  // Phones: open with only the Pomodoro panel, so the first thing people see is the scene, not
+  // two stacked panels. An explicit ?note= in a shared link still wins; the To-Do is one tap away.
+  useEffect(()=>{
+    const init=()=>{ if(!sp.has('note')&&window.innerWidth<640)setShowNote(false) }
+    init()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[])
   const [todos,       setTodos]       = useState<Todo[]>([])
   const [todoInput,   setTodoInput]   = useState('')
   const [todoEstInput,setTodoEstInput]= useState('')
@@ -1969,7 +1976,7 @@ export function EmbedClient() {
           </>}
           <button onClick={handleShare} style={row}>
             <svg {...ic}><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
-            <span style={{flex:1}}>{copied?t.share_copied:t.share_copy}</span>
+            <span style={{flex:1}}>{copied?t.share_copied:t.share_copy.replace(/^📋\s*/,'')}</span>
           </button>
           <button onClick={()=>setTheme(th=>th==='glass'?'warm':'glass')} style={row}>
             <svg {...ic}><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>

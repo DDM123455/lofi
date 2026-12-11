@@ -106,7 +106,7 @@ export default function CodingMusicPage() {
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
             Curated synthwave and lofi beats that keep you in flow state while you code.
             Mix music with city ambience and ambient sounds in our free interactive mixer.
-            No ads, no sign-up, no download.
+            No sign-up, no download.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link

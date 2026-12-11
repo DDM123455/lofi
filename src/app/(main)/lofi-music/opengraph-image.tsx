@@ -26,7 +26,7 @@ export default function Image() {
           Lofi Music
         </span>
         <span style={{ fontSize: 26, color: '#a78bfa', fontWeight: 600, marginTop: 14, display: 'flex' }}>
-          Free · No Ads · No Sign-up
+          Free · No Sign-up · No Download
         </span>
         <div style={{ fontSize: 19, color: 'rgba(255,255,255,0.45)', marginTop: 22, maxWidth: 660, textAlign: 'center', display: 'flex', lineHeight: 1.5 }}>
           Lofi Hip Hop · Chillhop · Synthwave · Ambient — mix with rain sounds for the perfect study environment.

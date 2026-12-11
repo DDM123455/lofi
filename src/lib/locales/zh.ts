@@ -78,7 +78,6 @@ const zh: Translations = {
 
   more_widgets: '🧩 小组件',
   more_weather: '🌤️ 天气',
-  more_pet: '🐱 猫咪',
   more_xp: '🏆 经验',
   more_share: '🔗 分享',
   more_reminder: '每日提醒',
@@ -113,7 +112,6 @@ const zh: Translations = {
 
   pet_focused: '⌨️ 专注中',
   pet_break: '☕ 休息中',
-  pet_choose: '选择陪伴猫咪',
   pet_show: '+ 在屏幕上显示猫咪',
   pet_hide: '✕ 从屏幕上隐藏猫咪',
   pet_hide_btn: '隐藏猫咪',

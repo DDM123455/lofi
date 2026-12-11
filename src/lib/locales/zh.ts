@@ -195,7 +195,7 @@ const zh: Translations = {
   home_feat_h2: '专注所需，一应俱全',
   home_feat_desc: '一个浏览器标签页，就是完整的效率空间。',
   home_feat_items: [
-    { emoji: '🎵', title: 'Lofi 音乐播放器', desc: '精选 Lofi 直播 — 爵士嘻哈、合成波、轻松节拍。无广告。' },
+    { emoji: '🎵', title: 'Lofi 音乐播放器', desc: '精选 Lofi 直播 — 爵士嘻哈、合成波、轻松节拍。也可粘贴任意 YouTube 链接。' },
     { emoji: '🌧️', title: '环境音混音器', desc: '叠加雨声、咖啡馆、篝火、风声，打造你的理想声景。' },
     { emoji: '🍅', title: '番茄钟', desc: '内置 25/5 番茄钟。每完成一轮即可获得经验。' },
     { emoji: '✅', title: '待办清单', desc: '添加任务并勾选完成，完成记录自动写入日历。' },

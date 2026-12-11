@@ -195,7 +195,7 @@ const ja: Translations = {
   home_feat_h2: '集中に必要なものがすべて',
   home_feat_desc: 'ブラウザのタブひとつで、生産性のためのすべてを。',
   home_feat_items: [
-    { emoji: '🎵', title: 'Lofi音楽プレーヤー', desc: '厳選したLofi配信 — ジャズホップ、シンセウェイブ、チルビート。広告なし。' },
+    { emoji: '🎵', title: 'Lofi音楽プレーヤー', desc: '厳選したLofi配信 — ジャズホップ、シンセウェイブ、チルビート。好きなYouTubeリンクも再生できます。' },
     { emoji: '🌧️', title: '環境音ミキサー', desc: '雨、カフェ、焚き火、風を重ねて、理想のサウンドスケープを。' },
     { emoji: '🍅', title: 'ポモドーロタイマー', desc: '25/5のポモドーロを内蔵。完了するたびにXPを獲得。' },
     { emoji: '✅', title: 'ToDoリスト', desc: 'タスクを追加してチェック。完了はカレンダーに自動記録。' },

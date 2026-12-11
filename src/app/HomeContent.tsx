@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -67,6 +68,7 @@ export function HomeContent({ latestPosts }: { latestPosts: BlogPostCard[] }) {
             <p className="mt-3 text-sm">
               <Link href="/timers" className="text-white/45 underline-offset-4 hover:text-white hover:underline">⏱️ Online timers</Link>
             </p>
+            <WorkspacePreview name="study-room" href="/workspace" alt="LofiSpace workspace: café street scene with clock, Pomodoro timer, to-do list and music dock" label={t.home_cta_open.replace(/\s*→\s*$/, '')} priority />
           </div>
         </section>
 

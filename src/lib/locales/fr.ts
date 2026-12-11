@@ -195,7 +195,7 @@ const fr: Translations = {
   home_feat_h2: 'Tout ce qu’il faut pour se concentrer',
   home_feat_desc: 'Un espace de productivité complet dans un seul onglet.',
   home_feat_items: [
-    { emoji: '🎵', title: 'Lecteur de musique lofi', desc: 'Des flux lofi choisis — jazz hop, synthwave, beats chill. Sans pub.' },
+    { emoji: '🎵', title: 'Lecteur de musique lofi', desc: 'Des flux lofi choisis — jazz hop, synthwave, beats chill — ou collez n’importe quel lien YouTube.' },
     { emoji: '🌧️', title: "Mixeur de sons d'ambiance", desc: 'Superposez pluie, café, feu, vent. Créez votre paysage sonore idéal.' },
     { emoji: '🍅', title: 'Minuteur Pomodoro', desc: 'Pomodoro 25/5 intégré. Gagnez de l’XP à chaque session terminée.' },
     { emoji: '✅', title: 'Liste de tâches', desc: 'Ajoutez des tâches, cochez-les. Tout est noté dans votre agenda.' },

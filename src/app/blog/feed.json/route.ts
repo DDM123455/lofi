@@ -33,6 +33,8 @@ export function GET() {
     headers: {
       'Content-Type': 'application/feed+json; charset=utf-8',
       'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+      // Feeds are for readers, not search results; keeps them out of GSC's not-indexed list.
+      'X-Robots-Tag': 'noindex',
     },
   })
 }

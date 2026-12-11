@@ -4,24 +4,25 @@ import { STUDY_ROOM_HREFLANG } from '@/lib/studyRoomLocales'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 
 export const metadata: Metadata = {
-  title: 'Study Room Online — Free Lofi Study Room, No Sign-Up',
+  title: 'Study Room Online — Free Aesthetic Lofi Study Room (No Sign-Up)',
   description:
-    'A free study room online: lofi music, rain and café sounds, a Pomodoro timer and to-do list in one tab. Open it and start studying in seconds, no account needed.',
+    'Free online study room with aesthetic scenes, lofi music, rain and café sounds, a Pomodoro timer and to-do list. One click, no account — study on any device.',
   keywords: [
     'online study room', 'virtual study room', 'study with me online', 'lofi study room',
     'free study room', 'online focus room', 'pomodoro study room', 'study music online',
   ],
   openGraph: {
-    title: 'Free Online Study Room — LofiSpace',
+    title: 'Study Room Online — Free Aesthetic Lofi Study Room | LofiSpace',
     description: 'Virtual study space with lofi music, ambient sounds and productivity tools. No sign-up.',
     type: 'website',
     url: 'https://www.focusworkspace.app/online-study-room',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Online Study Room — LofiSpace',
+    title: 'Study Room Online — Free Aesthetic Lofi Study Room | LofiSpace',
     description: 'Virtual study space with lofi music, ambient sounds and productivity tools.',
   },
   alternates: {
@@ -115,6 +116,7 @@ export default function OnlineStudyRoomPage() {
               Browse Scenes
             </Link>
           </div>
+          <WorkspacePreview name="study-room" href={workspaceUrl} alt="Online study room with a café street scene, Pomodoro timer, to-do list and lofi music controls" label="Open the study room" priority />
         </div>
 
         {/* Feature grid */}

@@ -3,24 +3,25 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 
 export const metadata: Metadata = {
-  title: 'Focus Room — Deep Focus Workspace with Pomodoro Timer',
+  title: 'Focus Room Online — Free Virtual Focus Room with Lofi & Pomodoro',
   description:
-    'A minimalist online focus room designed for deep work. Ambient sounds, Pomodoro timer, no distractions. Enter a flow state and get more done in less time.',
+    'Step into a free online focus room: a calm scene, ambient sounds, lofi music and a Pomodoro timer in one tab. No sign-up, no camera — just start focusing.',
   keywords: [
     'focus room', 'deep focus', 'focus workspace online', 'pomodoro focus room',
     'concentration room', 'deep work workspace', 'flow state workspace', 'minimal study room',
   ],
   openGraph: {
-    title: 'Focus Room — Deep Work Workspace | LofiSpace',
+    title: 'Focus Room Online — Free Virtual Focus Room | LofiSpace',
     description: 'Minimal focus room with ambient sounds, Pomodoro timer and XP rewards. Enter flow state.',
     type: 'website',
     url: 'https://www.focusworkspace.app/focus-room',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Focus Room — LofiSpace',
+    title: 'Focus Room Online — LofiSpace',
     description: 'Minimal focus room with ambient sounds, Pomodoro timer and XP rewards.',
   },
   alternates: {
@@ -114,6 +115,7 @@ export default function FocusRoomPage() {
               All Scenes
             </Link>
           </div>
+          <WorkspacePreview name="focus" href={workspaceUrl} alt="Focus room: rainy study corner scene with a Pomodoro timer and to-do list" label="Enter the focus room" priority />
         </div>
 
         {/* Benefits */}

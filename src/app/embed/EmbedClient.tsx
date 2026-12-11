@@ -729,7 +729,7 @@ export function EmbedClient() {
     loadYtApi().then(()=>{
       if(!container.isConnected)return // superseded by a newer rebuild
       ytPlayer.current=new(window as any).YT.Player(container,{
-        height:'180',width:'320',videoId:ytId,
+        height:'100%',width:'100%',videoId:ytId,
         playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,enablejsapi:1,origin:window.location.origin},
         events:{
           onReady:(e:any)=>{
@@ -1321,6 +1321,11 @@ export function EmbedClient() {
   // Stream held back by the browser → show the real player above the dock to be tapped.
   const ytNeedsTap = ytStatus==='tap'&&started&&playing&&!home
   const YT_TAP_BOTTOM = mob?96:118
+  // YouTube's API terms require the embedded player to stay visible (viewport >= 200x200) while it
+  // plays, so a live stream shows as a small "now playing" card instead of hiding off-screen.
+  // Phones put it at the top (over the clock/progress) so it never covers the Pomodoro timer.
+  const ytShow = !ytNeedsTap&&started&&playing&&ytStatus==='ready'
+  const YT_W = 356, YT_H = 200
   const bgGradient=getBgPresetByUrl(bgUrl)?.gradient ?? ['#0d0d14','#1a1a24']
   const bgPoster0=getBgPresetByUrl(bgUrl)?.poster
   const bgPoster=bgPoster0?mediaUrl(bgPoster0):undefined
@@ -1392,9 +1397,11 @@ export function EmbedClient() {
           a tap on OUR page isn't enough — the gesture has to land inside YouTube's cross-origin
           iframe. So in that state the same player node is brought on-screen to be tapped
           (only its style changes; moving the node would reload the iframe). ── */}
-      <div style={ytNeedsTap
-        ?{position:'fixed',left:'50%',bottom:YT_TAP_BOTTOM,transform:'translateX(-50%)',width:'320px',height:'180px',zIndex:13,borderRadius:14,overflow:'hidden',boxShadow:'0 14px 40px rgba(0,0,0,.55)',outline:`2px solid ${accent}`}
-        :{position:'fixed',left:'-400px',top:0,width:'320px',height:'180px',pointerEvents:'none'}}><div ref={ytRef}/></div>
+      <div aria-label={ytShow?t.music_now_playing:undefined} style={ytNeedsTap
+        ?{position:'fixed',left:'50%',bottom:YT_TAP_BOTTOM,transform:'translateX(-50%)',width:`min(${YT_W}px, calc(100vw - 24px))`,height:YT_H,zIndex:13,borderRadius:14,overflow:'hidden',boxShadow:'0 14px 40px rgba(0,0,0,.55)',outline:`2px solid ${accent}`}
+        :ytShow
+        ?{position:'fixed',zIndex:9,...(mob?{top:64,left:'50%',transform:'translateX(-50%)'}:{bottom:zen||home?16:YT_TAP_BOTTOM,left:16}),width:`min(${YT_W}px, calc(100vw - 24px))`,height:YT_H,borderRadius:14,overflow:'hidden',background:'#000',border:'1px solid var(--border)',boxShadow:'0 14px 40px rgba(0,0,0,.45)'}
+        :{position:'fixed',left:-(YT_W+40),top:0,width:YT_W,height:YT_H,pointerEvents:'none'}}><div ref={ytRef} style={{width:'100%',height:'100%'}}/></div>
 
       {/* Focus-mode UI. `display:contents` keeps the existing absolute layout untouched; in Come
           Home it's hidden (not unmounted), so timers, todos and panel state survive the round trip. */}
@@ -2010,7 +2017,7 @@ export function EmbedClient() {
           one tap here calls playVideo() inside a real user gesture. */}
       {ytNeedsTap&&(
         // A label, not a button: a tap here can't unlock YouTube's iframe (see the player note above).
-        <div role="status" style={{position:'fixed',bottom:YT_TAP_BOTTOM+180+12,left:'50%',transform:'translateX(-50%)',zIndex:13,whiteSpace:'nowrap',display:'flex',alignItems:'center',gap:8,padding:'9px 16px',borderRadius:999,background:accent,color:'#16121f',fontWeight:700,fontSize:13,boxShadow:'0 8px 24px rgba(0,0,0,.35)',pointerEvents:'none'}}>
+        <div role="status" style={{position:'fixed',bottom:YT_TAP_BOTTOM+YT_H+12,left:'50%',transform:'translateX(-50%)',zIndex:13,whiteSpace:'nowrap',display:'flex',alignItems:'center',gap:8,padding:'9px 16px',borderRadius:999,background:accent,color:'#16121f',fontWeight:700,fontSize:13,boxShadow:'0 8px 24px rgba(0,0,0,.35)',pointerEvents:'none'}}>
           ▼ {t.music_tap_play}
         </div>
       )}

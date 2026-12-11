@@ -195,7 +195,7 @@ const id: Translations = {
   home_feat_h2: 'Semua yang kamu perlukan untuk fokus',
   home_feat_desc: 'Ruang kerja produktivitas lengkap dalam satu tab browser.',
   home_feat_items: [
-    { emoji: '🎵', title: 'Pemutar musik lofi', desc: 'Siaran lofi pilihan — jazz hop, synthwave, chill beats. Tanpa iklan.' },
+    { emoji: '🎵', title: 'Pemutar musik lofi', desc: 'Siaran lofi pilihan — jazz hop, synthwave, chill beats — atau tempel tautan YouTube apa pun.' },
     { emoji: '🌧️', title: 'Mixer suara latar', desc: 'Padukan hujan, kafe, api, angin. Ciptakan suasana suara idealmu.' },
     { emoji: '🍅', title: 'Timer Pomodoro', desc: 'Pomodoro 25/5 bawaan. Dapatkan XP di setiap sesi yang selesai.' },
     { emoji: '✅', title: 'Daftar tugas', desc: 'Tambah tugas, centang saat selesai. Semua tercatat di kalender.' },

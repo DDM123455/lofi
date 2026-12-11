@@ -3,11 +3,12 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 
 export const metadata: Metadata = {
-  title: 'Study With Me Online — Free Lofi Study Session, No Camera',
+  title: 'Study With Me Online (Free) — Lofi Study Room with Pomodoro Timer',
   description:
-    'Study with me online, free and without a webcam: a cosy lofi study room with ambient sounds, a Pomodoro timer and streaks to keep you going. No sign-up.',
+    'Like a study-with-me video you can control: pick a cosy scene, play lofi or rain, and start a Pomodoro timer. Free, no camera, no sign-up.',
   keywords: [
     'study with me', 'study with me online', 'study with me free', 'virtual study buddy',
     'online study session', 'study together online', 'body doubling for studying',
@@ -143,6 +144,7 @@ export default function StudyWithMePage() {
               Browse Study Rooms
             </Link>
           </div>
+          <WorkspacePreview name="study-room" href={workspaceUrl} alt="Study with me online: café street scene with a Pomodoro timer, to-do list and lofi music" label="Start studying now" priority />
         </div>
 
         {/* Why it works */}

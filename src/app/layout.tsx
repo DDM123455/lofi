@@ -54,7 +54,8 @@ export const metadata: Metadata = {
     title: 'LofiSpace — Free Online Study Room',
     description: 'Lofi music, ambient sounds, Pomodoro timer & XP system. Study smarter for free.',
   },
-  alternates: { canonical: BASE },
+  // No canonical here: a root-level one is inherited by every page that forgets its own, which
+  // then claims to be the homepage. Each indexable page sets a self-canonical instead.
 }
 
 export const viewport: Viewport = {

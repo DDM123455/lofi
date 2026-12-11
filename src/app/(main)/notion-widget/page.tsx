@@ -39,8 +39,8 @@ const STEPS = [
   },
   {
     step: '2',
-    title: 'Copy the URL',
-    desc: 'Your entire configuration is encoded in the URL. Copy it directly from your browser address bar — it looks like focusworkspace.app/workspace?scene=...&sounds=...',
+    title: 'Copy your share link',
+    desc: 'Open the ⋯ More menu in the dock and choose “Embed in Notion” (or Share → Copy link). That link carries your scene, music, sounds and timer settings. The address bar alone does not, so copy the link from the menu.',
   },
   {
     step: '3',
@@ -66,7 +66,7 @@ const WHY = [
 const FAQ = [
   {
     q: 'How do I embed LofiSpace in Notion?',
-    a: 'Type /embed in a Notion page, press Enter, and paste your LofiSpace URL (e.g. focusworkspace.app/workspace?scene=tokyo-cafe-rain). The widget loads inline in your page.',
+    a: 'Type /embed in a Notion page, press Enter, and paste the link you copied from the workspace (⋯ More → “Embed in Notion”), or build one with the generator on this page. The widget loads inline in your page.',
   },
   {
     q: 'Does the Notion embed auto-play music?',

@@ -157,12 +157,20 @@ const SLEEP_SECS = 300
 /** The last stretch before the timer ends, over which the sound fades to nothing. */
 const SLEEP_FADE_SECS = 180
 const DEFAULT_TIMER: SleepTimer = 30
+const SLEEP_TIMER_KEY = 'comehome-sleep-timer' // last chosen length (a preference, never text)
+function loadSleepTimer(): SleepTimer {
+  try {
+    const v = localStorage.getItem(SLEEP_TIMER_KEY)
+    const n = v === null ? NaN : Number(v)
+    return (SLEEP_TIMERS as number[]).includes(n) ? (n as SleepTimer) : DEFAULT_TIMER
+  } catch { return DEFAULT_TIMER }
+}
 
 export function SleepWindDown({ c, audio, onStay, onClose, onComplete, onStart, onFaded }: {
   c: HomeCopy; audio: HomeAudio; onStay: () => void; onClose: () => void; onComplete: () => void
   onStart: (t: SleepTimer) => void; onFaded: () => void
 }) {
-  const [timer, setTimer] = useState<SleepTimer>(DEFAULT_TIMER)
+  const [timer, setTimer] = useState<SleepTimer>(loadSleepTimer)
   const [started, setStarted] = useState(false)
   const h = useFocusOnMount<HTMLHeadingElement>()
   // Keep the screen (and with it the audio) alive from the moment the person arrives.
@@ -190,7 +198,7 @@ export function SleepWindDown({ c, audio, onStay, onClose, onComplete, onStart, 
         {!audio.soundOn && (
           <button className="ch-btn" onClick={audio.enableSound}>🔈 {c.sound_hint}</button>
         )}
-        <button className="ch-btn ch-btn-main" onClick={() => { setStarted(true); onStart(timer) }}>🌙 {c.sleep_start}</button>
+        <button className="ch-btn ch-btn-main" onClick={() => { setStarted(true); onStart(timer); try { localStorage.setItem(SLEEP_TIMER_KEY, String(timer)) } catch { /* ignore */ } }}>🌙 {c.sleep_start}</button>
       </div>
     </div>
   )

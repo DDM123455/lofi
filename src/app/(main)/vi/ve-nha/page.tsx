@@ -71,14 +71,14 @@ const STEPS = [
 ]
 
 const NEEDS = [
-  { emoji: '💭', title: 'Gỡ rối đầu óc', body: 'Viết mọi thứ đang chiếm chỗ trong đầu, rồi chọn cách buông: bay lên trời, thả trôi sông, đốt đi, gửi theo gió hay tan vào mưa.' },
-  { emoji: '✍️', title: 'Một điều hôm nay', body: 'Viết một câu về ngày của bạn. Buông điều khó khăn đi — hoặc giữ điều tốt đẹp lại thành một ngôi sao.' },
-  { emoji: '🛋️', title: 'Chỉ nghỉ ngơi', body: 'Căn hộ ấm áp về đêm: đèn vàng, mưa trên cửa kính, tách trà nóng, lò sưởi. Không có gì phải làm.' },
-  { emoji: '🌬️', title: 'Bình tĩnh lại', body: 'Hai phút sóng chậm và ánh sáng dịu, nhịp theo hơi thở của bạn.' },
-  { emoji: '🎧', title: 'Chút yên tĩnh', body: 'Mưa, gió, lò sưởi, quán cà phê, biển, phố đêm và rừng — mỗi âm thanh một mức riêng.' },
-  { emoji: '🏙️', title: 'Có người bên cạnh', body: 'Nhìn sang toà nhà bên kia đường, nơi người khác cũng đang chậm lại — đèn bật rồi tắt từng ô cửa.' },
-  { emoji: '🌙', title: 'Chuẩn bị đi ngủ', body: 'Năm phút màn hình tối dần, âm thanh nhỏ dần, và ngày khép lại bằng “Chúc ngủ ngon”.' },
-  { emoji: '✦', title: 'Bầu trời của bạn', body: 'Mỗi khoảnh khắc đẹp bạn giữ lại là một ngôi sao. Bạn có thể thêm sao trực tiếp bất cứ lúc nào.' },
+  { exp: 'mind', emoji: '💭', title: 'Gỡ rối đầu óc', body: 'Viết mọi thứ đang chiếm chỗ trong đầu, rồi chọn cách buông: bay lên trời, thả trôi sông, đốt đi, gửi theo gió hay tan vào mưa.' },
+  { exp: 'one', emoji: '✍️', title: 'Một điều hôm nay', body: 'Viết một câu về ngày của bạn. Buông điều khó khăn đi — hoặc giữ điều tốt đẹp lại thành một ngôi sao.' },
+  { exp: 'rest', emoji: '🛋️', title: 'Chỉ nghỉ ngơi', body: 'Căn hộ ấm áp về đêm: đèn vàng, mưa trên cửa kính, tách trà nóng, lò sưởi. Không có gì phải làm.' },
+  { exp: 'calm', emoji: '🌬️', title: 'Bình tĩnh lại', body: 'Hai phút sóng chậm và ánh sáng dịu, nhịp theo hơi thở của bạn.' },
+  { exp: 'quiet', emoji: '🎧', title: 'Chút yên tĩnh', body: 'Mưa, gió, lò sưởi, quán cà phê, biển, phố đêm và rừng — mỗi âm thanh một mức riêng.' },
+  { exp: 'company', emoji: '🏙️', title: 'Có người bên cạnh', body: 'Nhìn sang toà nhà bên kia đường, nơi người khác cũng đang chậm lại — đèn bật rồi tắt từng ô cửa.' },
+  { exp: 'sleep', emoji: '🌙', title: 'Chuẩn bị đi ngủ', body: 'Năm phút màn hình tối dần, âm thanh nhỏ dần, và ngày khép lại bằng “Chúc ngủ ngon”.' },
+  { exp: 'sky', emoji: '✦', title: 'Bầu trời của bạn', body: 'Mỗi khoảnh khắc đẹp bạn giữ lại là một ngôi sao. Bạn có thể thêm sao trực tiếp bất cứ lúc nào.' },
 ]
 
 export default function VeNhaPage() {
@@ -158,13 +158,22 @@ export default function VeNhaPage() {
             <h2 id="needs" className="mb-8 text-center text-2xl font-semibold text-white">Bạn có thể làm gì</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {NEEDS.map(n => (
-                <div key={n.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                // Straight into that room. nofollow + no prefetch: eight ?exp= variants of the same
+                // app page are not worth crawl budget or eight workspace downloads.
+                <Link
+                  key={n.title}
+                  href={`/workspace?mode=home&exp=${n.exp}&lang=vi`}
+                  rel="nofollow"
+                  prefetch={false}
+                  className="group block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-amber-200/30 hover:bg-white/[0.05]"
+                >
                   <div className="mb-2 flex items-center gap-3">
                     <span className="text-2xl" aria-hidden>{n.emoji}</span>
                     <h3 className="font-medium text-white/90">{n.title}</h3>
+                    <span className="ml-auto text-xs text-amber-100/50 transition-colors group-hover:text-amber-100/90">Mở →</span>
                   </div>
                   <p className="text-sm leading-relaxed text-white/55">{n.body}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </section>

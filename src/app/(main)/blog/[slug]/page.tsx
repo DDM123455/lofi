@@ -18,7 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `https://www.focusworkspace.app/blog/${post.slug}`
   const title = post.seoTitle ?? post.title
   return {
-    title,
+    // The layout template appends " | LofiSpace". Skip it when the title already names the
+    // brand or is long enough that the suffix would only get truncated in search results.
+    title: /lofispace/i.test(title) || title.length > 48 ? { absolute: title } : title,
     description: post.excerpt,
     alternates: { canonical: url },
     openGraph: {
@@ -47,8 +49,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   // Prefer posts from the same category so "Related Posts" is actually related,
   // then fill any remaining slots from the rest of the blog.
-  const sameCategory = BLOG_POSTS.filter(p => p.slug !== post.slug && p.category === post.category)
-  const otherCategory = BLOG_POSTS.filter(p => p.slug !== post.slug && p.category !== post.category)
+  // Start from the post's own position in its category and wrap around, so every post is
+  // somebody's "related" — taking the first three each time left newer posts with no links.
+  const inCategory = BLOG_POSTS.filter(p => p.category === post.category)
+  const at = inCategory.findIndex(p => p.slug === post.slug)
+  const sameCategory = [...inCategory.slice(at + 1), ...inCategory.slice(0, at)]
+  const otherCategory = BLOG_POSTS.filter(p => p.category !== post.category)
+    .sort((a, b) => (b.dateModified ?? b.publishedAt).localeCompare(a.dateModified ?? a.publishedAt))
   const related = [...sameCategory, ...otherCategory].slice(0, 3)
 
   const postUrl = `https://www.focusworkspace.app/blog/${post.slug}`
@@ -67,7 +74,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         url={postUrl}
         publishedAt={post.publishedAt}
         dateModified={post.dateModified}
-        imageUrl={`${postUrl}/opengraph-image`}
+        imageUrl={`https://www.focusworkspace.app/blog-og/${post.slug}`}
         authorName={post.author}
         authorUrl={AUTHOR_URL}
         articleSection={post.category}

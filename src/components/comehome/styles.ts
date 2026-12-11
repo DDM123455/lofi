@@ -46,6 +46,7 @@ export const COME_HOME_CSS = `
 .ch-sub{margin:0;font-size:16px;color:var(--ch-dim);line-height:1.6}
 .ch-q{margin:30px 0 4px;font-size:18px}
 .ch-reply{font-style:italic;margin-bottom:4px}
+.ch-pickme{margin-top:-6px;color:var(--ch-accent)}
 .ch-dim{color:var(--ch-dim)}
 .ch-fine{margin:4px 0 0;font-size:12px;color:var(--ch-dim2)}
 /* Crisis support: a quiet line on the hub, a warm card when someone writes something heavy */
@@ -184,12 +185,14 @@ export const COME_HOME_CSS = `
 .ch-memstar{position:relative;display:block;width:14px;height:14px;padding:0;border:none;border-radius:50%;background:#fff3cf;box-shadow:0 0 14px 4px rgba(255,236,190,.55);cursor:pointer;transform:scale(var(--s,1));animation:ch-twinkle-strong 6s ease-in-out infinite;transition:box-shadow .4s}
 .ch-memstar::before{content:'';position:absolute;inset:-14px;border-radius:50%}
 .ch-memstar.is-born{animation:ch-born 2.4s cubic-bezier(.2,.8,.2,1) both}
-.ch-sky-add{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;gap:8px;width:min(520px,calc(100vw - 32px));padding:6px;border-radius:999px;background:var(--ch-glass);border:1px solid var(--ch-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ch-sky-add{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);z-index:5;display:flex;gap:8px;width:min(520px,calc(100vw - 32px));padding:6px;border-radius:999px;background:var(--ch-glass);border:1px solid var(--ch-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .ch-sky-add input{flex:1;min-width:0;padding:0 14px;border:none;background:transparent;color:var(--ch-text);font:15px 'Outfit',system-ui,sans-serif;outline:none;user-select:text;-webkit-user-select:text}
 .ch-sky-add input::placeholder{color:rgba(244,236,228,.35)}
 .ch-sky-add .ch-btn{padding:10px 18px;white-space:nowrap}
 .ch-memstar:hover,.ch-memstar.is-open{box-shadow:0 0 22px 9px rgba(255,236,190,.8)}
-.ch-memcard{position:absolute;left:50%;bottom:92px;translate:-50% 0;z-index:4;width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:18px;background:var(--ch-glass);border:1px solid var(--ch-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:ch-screen-in .6s ease both;text-align:left}
+.ch-sky-tools{position:absolute;left:0;right:0;bottom:8px;z-index:5;margin:0;display:flex;gap:6px;justify-content:center;align-items:center;min-height:32px}
+.ch-sky-tools .ch-link{font-size:12.5px;padding:6px 4px}
+.ch-memcard{position:absolute;left:50%;bottom:114px;translate:-50% 0;z-index:4;width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:18px;background:var(--ch-glass);border:1px solid var(--ch-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:ch-screen-in .6s ease both;text-align:left}
 
 /* rooms */
 .ch-clock{position:absolute;top:74px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.22em;color:var(--ch-dim);pointer-events:none}

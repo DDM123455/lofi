@@ -60,12 +60,12 @@ const FAQ = [
 ]
 
 const NEEDS = [
-  { emoji: '🛋️', title: 'I just want to rest', body: 'A cozy apartment at night: warm lamp, rain on the window, a cup of tea, and a very small clock. Nothing to do.' },
-  { emoji: '🌧️', title: 'I need to calm down', body: 'Two minutes of slow waves and soft light, paced with your breathing. Four short sentences. That’s all.' },
-  { emoji: '💭', title: 'I need to clear my mind', body: 'Write everything that’s taking up space, then choose how to let it go: send it up to the stars, float it down a river as paper boats, burn it, give it to the wind, or let the rain wash it away.' },
-  { emoji: '🎧', title: 'I want some quiet', body: 'Rain, wind, fireplace, café, ocean, night city and forest — each with its own gentle volume.' },
-  { emoji: '🏙️', title: 'I want some company', body: 'Look out at the building across the street, where other people are winding down too — lights slowly coming on and going off.' },
-  { emoji: '🌙', title: 'I want to prepare for sleep', body: 'Five minutes where the screen dims, the sound lowers, and the day gently ends with “Good night.”' },
+  { exp: 'rest', emoji: '🛋️', title: 'I just want to rest', body: 'A cozy apartment at night: warm lamp, rain on the window, a cup of tea, and a very small clock. Nothing to do.' },
+  { exp: 'calm', emoji: '🌧️', title: 'I need to calm down', body: 'Two minutes of slow waves and soft light, paced with your breathing. Four short sentences. That’s all.' },
+  { exp: 'mind', emoji: '💭', title: 'I need to clear my mind', body: 'Write everything that’s taking up space, then choose how to let it go: send it up to the stars, float it down a river as paper boats, burn it, give it to the wind, or let the rain wash it away.' },
+  { exp: 'quiet', emoji: '🎧', title: 'I want some quiet', body: 'Rain, wind, fireplace, café, ocean, night city and forest — each with its own gentle volume.' },
+  { exp: 'company', emoji: '🏙️', title: 'I want some company', body: 'Look out at the building across the street, where other people are winding down too — lights slowly coming on and going off.' },
+  { exp: 'sleep', emoji: '🌙', title: 'I want to prepare for sleep', body: 'Five minutes where the screen dims, the sound lowers, and the day gently ends with “Good night.”' },
 ]
 
 export default function ComeHomePage() {
@@ -133,13 +133,22 @@ export default function ComeHomePage() {
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {NEEDS.map(n => (
-                <div key={n.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                // Straight into that room. nofollow + no prefetch: eight ?exp= variants of the same
+                // app page are not worth crawl budget or eight workspace downloads.
+                <Link
+                  key={n.title}
+                  href={`/workspace?mode=home&exp=${n.exp}`}
+                  rel="nofollow"
+                  prefetch={false}
+                  className="group block rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-amber-200/30 hover:bg-white/[0.05]"
+                >
                   <div className="mb-2 flex items-center gap-3">
                     <span className="text-2xl" aria-hidden>{n.emoji}</span>
                     <h3 className="font-medium text-white/90">{n.title}</h3>
+                    <span className="ml-auto text-xs text-amber-100/50 transition-colors group-hover:text-amber-100/90">Open →</span>
                   </div>
                   <p className="text-sm leading-relaxed text-white/55">{n.body}</p>
-                </div>
+                </Link>
               ))}
             </div>
             <div className="mt-4 rounded-2xl border border-amber-200/10 bg-amber-100/[0.03] p-5">

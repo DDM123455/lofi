@@ -1,9 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState, type CSSProperties, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { localeOf, type Lang } from '@/lib/i18n'
 import { CHECK_EMOJI, CHECK_ORDER, RITUAL_EMOJI, RITUAL_ORDER, type CheckResult, type HomeCopy, type Ritual } from './copy'
-import { loadSky, newStar, saveSky, SKY_MAX, starPos, useFocusOnMount, type SkyStar } from './hooks'
+import { loadSky, newStar, saveSky, skyBackup, SKY_MAX, starPos, starsFromBackup, useFocusOnMount, type SkyStar } from './hooks'
 import { needsSupport, SUPPORT_URL } from './support'
 import { HomeRetention } from '@/components/retention/lazy'
 
@@ -492,12 +492,44 @@ export function MemorySky({ c, lang, track, onChange }: {
   const [open, setOpen] = useState<string | null>(null)
   const [draft, setDraft] = useState('')
   const [born, setBorn] = useState<string | null>(null)
+  const [notice, setNotice] = useState('')
+  const fileRef = useRef<HTMLInputElement>(null)
   const h = useFocusOnMount<HTMLHeadingElement>()
 
   const commit = (next: SkyStar[]) => {
     const kept = next.slice(-SKY_MAX)
     setStars(kept); saveSky(kept); onChange(kept.length)
   }
+
+  // Backup: the sky only exists in this browser, so clearing site data would take every star
+  // with it. The copy is a file on the person's own device — nothing is uploaded or tracked.
+  const exportSky = () => {
+    try {
+      const url = URL.createObjectURL(new Blob([skyBackup(stars)], { type: 'application/json' }))
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `my-sky-${new Date().toISOString().slice(0, 10)}.json`
+      document.body.appendChild(a); a.click(); a.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 2000)
+    } catch { /* downloads blocked — nothing is lost, the sky is still here */ }
+  }
+  const importSky = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = '' // so picking the same file again still fires onChange
+    if (!file || file.size > 2_000_000) return
+    let fresh: SkyStar[] = []
+    try { fresh = starsFromBackup(await file.text(), stars) } catch { /* unreadable file */ }
+    if (fresh.length) {
+      commit([...stars, ...fresh].sort((a, b) => a.at.localeCompare(b.at)))
+      setOpen(null)
+    }
+    setNotice(fresh.length ? c.sky_imported.replace('{n}', String(fresh.length)) : c.sky_import_none)
+  }
+  useEffect(() => {
+    if (!notice) return
+    const tm = setTimeout(() => setNotice(''), 6000)
+    return () => clearTimeout(tm)
+  }, [notice])
   const forget = (id: string) => { commit(stars.filter(s => s.id !== id)); setOpen(null) }
   // Add a moment straight from the sky (before, only "One thing from today" could create stars).
   const add = (e: FormEvent) => {
@@ -570,6 +602,16 @@ export function MemorySky({ c, lang, track, onChange }: {
         />
         <button type="submit" className="ch-btn ch-btn-main" disabled={!draft.trim()} aria-label={c.sky_add}>✦ <span className="ch-hide-sm">{c.sky_add}</span></button>
       </form>
+      <p className="ch-sky-tools ch-fine" title={c.sky_backup_note}>
+        {notice ? <span role="status">✦ {notice}</span> : (
+          <>
+            {stars.length > 0 && <button type="button" className="ch-link" onClick={exportSky}>{c.sky_export}</button>}
+            {stars.length > 0 && <span aria-hidden>·</span>}
+            <button type="button" className="ch-link" onClick={() => fileRef.current?.click()}>{c.sky_import}</button>
+          </>
+        )}
+        <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={importSky} aria-label={c.sky_import} />
+      </p>
       <p className="ch-sr" aria-live="polite">{born ? c.sky_added : ''}</p>
     </div>
   )

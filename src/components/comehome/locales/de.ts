@@ -40,6 +40,7 @@ const de: HomeCopy = {
   },
   exp_titles: { step: "Kleiner Schritt", good: "Gutes", mind: 'Kopf frei', one: 'Eine Sache', rest: 'Ruhe', calm: 'Gelassenheit', quiet: 'Stille', company: 'Gesellschaft', sleep: 'Schlaf', sky: 'Dein Himmel' },
   suggested: 'für heute Abend',
+  pick_for_me: "Unsicher? Ich suche etwas Sanftes aus",
 
   steps: { write: 'Schreiben', choose: 'Wählen', release: 'Loslassen' },
   ctrl_enter: 'Strg + Enter zum Fortfahren',
@@ -90,6 +91,11 @@ const de: HomeCopy = {
   sky_add_placeholder: 'Ein schöner Moment zum Behalten…',
   sky_add: 'Stern hinzufügen',
   sky_added: 'Ein neuer Stern leuchtet an deinem Himmel.',
+  sky_export: "Kopie speichern",
+  sky_import: "Kopie zurückholen",
+  sky_backup_note: "Deine Sterne leben nur in diesem Browser. Eine Kopie bewahrt sie sicher auf.",
+  sky_imported: "{n} Sterne sind an deinen Himmel zurückgekehrt.",
+  sky_import_none: "Keine neuen Sterne in dieser Datei.",
 
   good: {
     title: "Gutes passiert.",

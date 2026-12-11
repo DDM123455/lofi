@@ -38,7 +38,7 @@ const STEPS = [
   {
     step: '2',
     title: 'Sao chép URL',
-    desc: 'Toàn bộ cấu hình của bạn được mã hóa trong URL. Sao chép trực tiếp từ thanh địa chỉ trình duyệt — URL sẽ có dạng focusworkspace.app/workspace?scene=...&sounds=...',
+    desc: 'Mở menu ⋯ (Thêm) trên thanh dock và chọn “Nhúng vào Notion” (hoặc Chia sẻ → Sao chép liên kết). Liên kết này mang theo cảnh nền, nhạc, âm thanh và cài đặt đồng hồ của bạn. Thanh địa chỉ thì không, nên hãy lấy liên kết từ menu.',
   },
   {
     step: '3',
@@ -64,7 +64,7 @@ const WHY = [
 const FAQ = [
   {
     q: 'Làm sao để nhúng LofiSpace vào Notion?',
-    a: 'Gõ /embed trong một trang Notion, nhấn Enter, rồi dán URL LofiSpace của bạn (ví dụ focusworkspace.app/workspace?scene=tokyo-cafe-rain). Widget sẽ tải ngay trong trang.',
+    a: 'Gõ /embed trong một trang Notion, nhấn Enter, rồi dán liên kết bạn đã sao chép từ workspace (⋯ Thêm → “Nhúng vào Notion”), hoặc tạo liên kết bằng công cụ ngay trên trang này. Widget sẽ tải ngay trong trang.',
   },
   {
     q: 'Widget nhúng trong Notion có tự phát nhạc không?',

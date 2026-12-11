@@ -40,6 +40,7 @@ const zh: HomeCopy = {
   },
   exp_titles: { step: "一小步", good: "好事", mind: '清空思绪', one: '一件事', rest: '休息', calm: '平静', quiet: '安静', company: '陪伴', sleep: '入睡', sky: '你的星空' },
   suggested: '适合今晚',
+  pick_for_me: "不知道选什么？我帮你挑个温柔的",
 
   steps: { write: '写下', choose: '选择', release: '放下' },
   ctrl_enter: 'Ctrl + Enter 继续',
@@ -90,6 +91,11 @@ const zh: HomeCopy = {
   sky_add_placeholder: '想留住的美好时刻…',
   sky_add: '添加星星',
   sky_added: '你的星空里多了一颗新星。',
+  sky_export: "保存一份副本",
+  sky_import: "从副本恢复",
+  sky_backup_note: "你的星星只存在这个浏览器里。保存一份副本会更安心。",
+  sky_imported: "{n} 颗星星回到了你的星空。",
+  sky_import_none: "这个文件里没有新的星星。",
 
   good: {
     title: "好事正在发生。",

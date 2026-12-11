@@ -51,6 +51,13 @@ export function localDate(d = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
+/** Local midnight-safe "n days ago". Subtracting n×24h lands on the wrong date around DST changes. */
+export function daysAgo(n: number): Date {
+  const d = new Date()
+  d.setDate(d.getDate() - n)
+  return d
+}
+
 export interface FocusSession {
   id: string
   date: string // YYYY-MM-DD (local)
@@ -68,7 +75,7 @@ export interface DailyStat {
 function computeStreak(lastActiveDate: string | null, currentStreak: number): number {
   const today = localDate()
   if (lastActiveDate === today) return currentStreak
-  const yesterday = localDate(new Date(Date.now() - 86400000))
+  const yesterday = localDate(daysAgo(1))
   if (lastActiveDate === yesterday) return currentStreak + 1
   return 1
 }

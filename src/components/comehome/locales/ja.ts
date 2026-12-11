@@ -40,6 +40,7 @@ const ja: HomeCopy = {
   },
   exp_titles: { step: "小さな一歩", good: "いいこと", mind: '頭を空っぽに', one: '今日のひとこと', rest: '休む', calm: '落ち着く', quiet: '静けさ', company: '誰かの気配', sleep: '眠り', sky: 'あなたの空' },
   suggested: '今夜のおすすめ',
+  pick_for_me: "迷ったら、やさしいものを選びます",
 
   steps: { write: '書く', choose: '選ぶ', release: '手放す' },
   ctrl_enter: 'Ctrl + Enter で次へ',
@@ -90,6 +91,11 @@ const ja: HomeCopy = {
   sky_add_placeholder: '残しておきたい良い瞬間…',
   sky_add: '星を追加',
   sky_added: 'あなたの空に、新しい星が灯りました。',
+  sky_export: "コピーを保存",
+  sky_import: "コピーから戻す",
+  sky_backup_note: "星はこのブラウザの中だけにあります。コピーを保存しておくと安心です。",
+  sky_imported: "{n}個の星が空に戻りました。",
+  sky_import_none: "このファイルに新しい星はありませんでした。",
 
   good: {
     title: "いいことは、起きている。",

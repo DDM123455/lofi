@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     canonical: 'https://www.focusworkspace.app/dashboard',
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Focus Dashboard — Pomodoro Streaks, Heatmap & Stats | LofiSpace',
     description: 'Track your focus time, streak, weekly progress and a focus heatmap. Free, no sign-up.',
     url: 'https://www.focusworkspace.app/dashboard',

@@ -13,6 +13,8 @@ export const metadata: Metadata = {
     'phòng học phong cách nhật bản', 'nhạc lofi city pop', 'study with me anime', 'phòng học aesthetic',
   ],
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Phòng Học Anime — LofiSpace',
     description: 'Không gian học phong cách Nhật Bản với nhạc lofi city-pop, tiếng mưa và đồng hồ Pomodoro. Miễn phí.',
     type: 'website',

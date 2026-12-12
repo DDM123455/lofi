@@ -20,7 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: 'website' },
+    openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'], title, description, url, type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   }
 }

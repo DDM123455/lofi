@@ -13,6 +13,8 @@ export const metadata: Metadata = {
     'nhạc deep work', 'flow state khi làm việc', 'cal newport deep work', 'phòng làm việc sâu',
   ],
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Không Gian Deep Work — Tập Trung Tối Đa | LofiSpace',
     description: 'Không gian tối giản cho làm việc sâu. Tiếng mưa, đồng hồ Pomodoro, hệ thống XP. Miễn phí.',
     type: 'website',

@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Tiếng Ồn Trắng Tập Trung Miễn Phí | LofiSpace',
     description: 'White noise online giúp che tiếng ồn, tập trung sâu hơn. Kết hợp sẵn Pomodoro. Miễn phí.',
     url: 'https://www.focusworkspace.app/vi/am-thanh-trang-tap-trung',

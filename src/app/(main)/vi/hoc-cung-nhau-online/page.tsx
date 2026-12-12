@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Học Cùng Nhau Online — Không Gian Study With Me Miễn Phí | LofiSpace',
     description: 'Học cùng nhau online trong phòng ảo miễn phí với nhạc lofi, đồng hồ Pomodoro và streak XP. Không cần đăng ký.',
     url: 'https://www.focusworkspace.app/vi/hoc-cung-nhau-online',

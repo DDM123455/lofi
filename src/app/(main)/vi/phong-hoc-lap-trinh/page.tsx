@@ -13,6 +13,8 @@ export const metadata: Metadata = {
     'synthwave coding', 'nhạc synthwave lập trình', 'code cùng nhau', 'âm thanh nền lập trình',
   ],
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Phòng Học Lập Trình — LofiSpace',
     description: 'Nhạc synthwave, giao diện tối, đồng hồ Pomodoro. Không gian tập trung dành cho lập trình viên.',
     type: 'website',

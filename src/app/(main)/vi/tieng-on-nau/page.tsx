@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Tiếng Ồn Nâu Miễn Phí | LofiSpace',
     description: 'Tiếng ồn nâu trầm ấm giúp tập trung cho người ADHD, giảm lo âu và làm việc sâu. Kết hợp sẵn nhạc lofi. Miễn phí.',
     url: 'https://www.focusworkspace.app/vi/tieng-on-nau',

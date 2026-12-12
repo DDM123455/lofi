@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Nhạc Lập Trình Cho Dev — Synthwave Giữ Flow Cả Buổi | LofiSpace',
     description: 'Nhạc lập trình miễn phí — synthwave và lofi giúp dev giữ flow state khi code. Không quảng cáo.',
     url: 'https://www.focusworkspace.app/vi/nhac-lap-trinh',

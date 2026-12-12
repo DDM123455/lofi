@@ -287,3 +287,11 @@ export const useGameStore = create<GameStore>()(
 export function xpProgress(xp: number, level: number) {
   return { current: xp, max: xpForLevel(level), pct: Math.min(100, (xp / xpForLevel(level)) * 100) }
 }
+
+// Two workspace tabs share one saved store. Without this, the tab that was opened first kept
+// its stale copy and overwrote the other tab's XP, streak and daily stats on its next write.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', e => {
+    if (e.key === 'focuslofi-v1' && e.newValue) void useGameStore.persist.rehydrate()
+  })
+}

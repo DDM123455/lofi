@@ -42,6 +42,10 @@ export function buildSynthGraph(ctx:AudioContext,id:string,dest:AudioNode=ctx.de
   else if(id==='fire'){const cg=gn(0.65);cg.connect(master);const s1=ns(8),lp1=flt('lowpass',260);s1.connect(lp1);lp1.connect(cg);go(s1);const s2=ns(5),bp=flt('bandpass',1500,0.6),crk=gn(0.04);s2.connect(bp);bp.connect(crk);crk.connect(master);go(s2);lfo(8.7,0.18,crk.gain);lfo(13.1,0.11,crk.gain);lfo(0.18,0.20,cg.gain)}
   else if(id==='wind'){const s=ns(8),lp=flt('lowpass',520),cg=gn(0.6);s.connect(lp);lp.connect(cg);cg.connect(master);go(s);lfo(0.04,270,lp.frequency);lfo(0.03,160,lp.frequency);lfo(0.04,0.22,cg.gain)}
   else if(id==='thunder'){const s=ns(8),lp=flt('lowpass',140),cg=gn(0.5);s.connect(lp);lp.connect(cg);cg.connect(master);go(s);lfo(0.05,0.35,cg.gain);const s2=ns(6),lp2=flt('lowpass',80),g2=gn(0.3);s2.connect(lp2);lp2.connect(g2);g2.connect(master);go(s2)}
+  // forest: leaves — a bright, airy band that swells and thins like a canopy in a light breeze, over a soft low bed
+  else if(id==='forest'){const s=ns(8),bp=flt('bandpass',2600,0.5),cg=gn(0.5);s.connect(bp);bp.connect(cg);cg.connect(master);go(s);lfo(0.11,0.2,cg.gain);lfo(0.07,700,bp.frequency);const s2=ns(6),lp2=flt('lowpass',380),g2=gn(0.22);s2.connect(lp2);lp2.connect(g2);g2.connect(master);go(s2);lfo(0.05,0.08,g2.gain)}
+  // city: a low traffic rumble whose cutoff drifts like cars passing, plus a faint mid hum
+  else if(id==='city'){const s=ns(8),lp=flt('lowpass',210),cg=gn(0.8);s.connect(lp);lp.connect(cg);cg.connect(master);go(s);lfo(0.06,90,lp.frequency);lfo(0.04,0.18,cg.gain);const s2=ns(6),bp2=flt('bandpass',900,0.3),g2=gn(0.1);s2.connect(bp2);bp2.connect(g2);g2.connect(master);go(s2);lfo(0.09,0.04,g2.gain)}
   else{const s=ns(8),bp=flt('bandpass',800,0.4),cg=gn(0.7);s.connect(bp);bp.connect(cg);cg.connect(master);go(s)}
   return{gain:master,stop:()=>stops.forEach(f=>f())}
 }

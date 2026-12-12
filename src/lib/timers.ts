@@ -45,8 +45,13 @@ export function timerAlternates(m: number): Record<string, string> {
 }
 
 export const timerTitle = (m: number) => `${m} Minute Timer – Free Countdown with Alarm | LofiSpace`
-export const timerDescription = (m: number) =>
-  `Free ${m} minute timer with alarm. Start instantly, no sign-up. Fullscreen, works in background tabs, optional lofi & rain sounds.`
+export const timerDescription = (m: number) => {
+  // Each page leads with its own tagline: the descriptions used to differ only by the number.
+  const tagline = TIMERS.find(t => t.minutes === m)?.tagline ?? ''
+  const lead = `Free ${m} minute timer with alarm. ${tagline}`.trim()
+  const full = `${lead} No sign-up, works in background tabs, optional lofi & rain sounds.`
+  return full.length <= 158 ? full : `${lead} No sign-up, works in background tabs.`
+}
 
 export const fmtDuration = (m: number) => {
   if (m < 60) return `${m} minute${m === 1 ? '' : 's'}`

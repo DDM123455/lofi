@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Tiếng Mưa Học Bài Miễn Phí | LofiSpace',
     description: 'Nghe tiếng mưa rơi kết hợp nhạc lofi và Pomodoro để tập trung học bài, thư giãn tinh thần.',
     url: 'https://www.focusworkspace.app/vi/tieng-mua-hoc-bai',

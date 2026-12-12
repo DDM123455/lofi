@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     canonical: 'https://www.focusworkspace.app/vi/bang-thong-ke-hoc-tap',
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Bảng Thống Kê Học Tập — Theo Dõi Chuỗi Ngày Tập Trung | LofiSpace',
     description: 'Theo dõi thời gian tập trung, chuỗi ngày, tiến độ theo tuần và bản đồ nhiệt tập trung. Miễn phí, không đăng ký.',
     url: 'https://www.focusworkspace.app/vi/bang-thong-ke-hoc-tap',

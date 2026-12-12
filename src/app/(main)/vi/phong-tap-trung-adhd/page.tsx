@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Phòng Tập Trung ADHD — Brown Noise, Lofi & Pomodoro | LofiSpace',
     description: 'Không gian học/làm việc miễn phí dành cho não bộ ADHD. Brown noise, tiếng mưa, cấu trúc Pomodoro, hệ thống streak. Không cần đăng ký.',
     url: 'https://www.focusworkspace.app/vi/phong-tap-trung-adhd',

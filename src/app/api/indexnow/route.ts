@@ -5,8 +5,8 @@ import sitemap from '@/app/sitemap'
  * few days to IndexNow, which shares them with Bing, Yandex, Naver, Seznam and others. Bing's
  * index also feeds ChatGPT search, so new pages surface there faster too.
  *
- * Auth: the cron sends `Authorization: Bearer $CRON_SECRET` when CRON_SECRET is set. Without a
- * secret, only the cron user agents are accepted.
+ * Auth: the cron sends `Authorization: Bearer $CRON_SECRET`. With no secret configured the route
+ * refuses everything: a user-agent check alone let anyone trigger a full-sitemap submission.
  */
 const HOST = 'www.focusworkspace.app'
 const KEY = 'c9573634f5f446a04dde2a4d38b1d4bb' // public by design: also served at /<key>.txt
@@ -15,8 +15,7 @@ const RECENT_DAYS = 3
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET
   const auth = req.headers.get('authorization')
-  const ua = req.headers.get('user-agent') ?? ''
-  if (secret ? auth !== `Bearer ${secret}` : !/^(cf-cron|vercel-cron)/.test(ua)) {
+  if (!secret || auth !== `Bearer ${secret}`) {
     return new Response('Unauthorized', { status: 401 })
   }
 

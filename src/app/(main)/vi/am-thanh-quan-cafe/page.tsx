@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Âm Thanh Quán Cà Phê Học Bài Miễn Phí | LofiSpace',
     description: 'Tiếng rì rào quán cà phê, tiếng máy pha cà phê, kết hợp nhạc lofi cho không gian học tập lý tưởng.',
     url: 'https://www.focusworkspace.app/vi/am-thanh-quan-cafe',

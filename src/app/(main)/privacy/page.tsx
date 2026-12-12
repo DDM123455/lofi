@@ -10,7 +10,9 @@ export const metadata: Metadata = {
   description:
     'How LofiSpace handles data: no accounts, settings stored locally in your browser, and the third-party services (Google AdSense, Analytics, YouTube) used on the site.',
   alternates: { canonical: URL },
-  openGraph: { title: 'Privacy Policy — LofiSpace', description: 'How LofiSpace handles your data.', url: URL, type: 'website' },
+  openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'], title: 'Privacy Policy — LofiSpace', description: 'How LofiSpace handles your data.', url: URL, type: 'website' },
   twitter: { card: 'summary_large_image', title: 'Privacy Policy — LofiSpace', description: 'How LofiSpace handles your data.' },
 }
 

@@ -117,6 +117,12 @@ const nextConfig: NextConfig = {
   // Security + frame headers
   async headers() {
     return [
+      // /phong-hoc is unfinished work that ships with every deploy. Keep it out of search
+      // results until it launches; delete this block on launch day.
+      {
+        source: '/phong-hoc/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
       // Global security headers for all routes
       {
         source: '/(.*)',

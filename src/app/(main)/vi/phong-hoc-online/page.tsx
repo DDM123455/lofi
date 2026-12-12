@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     languages: STUDY_ROOM_HREFLANG,
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Phòng Học Online Miễn Phí — Nhạc Lofi & Pomodoro | LofiSpace',
     description: 'Tạo không gian học ảo với nhạc lofi, tiếng mưa và đồng hồ Pomodoro. Học bài tập trung hơn, hoàn toàn miễn phí.',
     url: 'https://www.focusworkspace.app/vi/phong-hoc-online',

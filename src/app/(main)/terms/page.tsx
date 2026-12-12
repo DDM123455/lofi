@@ -10,7 +10,9 @@ export const metadata: Metadata = {
   description:
     'The terms that apply when you use LofiSpace, a free browser-based focus workspace with lofi music, ambient sounds and a Pomodoro timer.',
   alternates: { canonical: URL },
-  openGraph: { title: 'Terms of Use — LofiSpace', description: 'The terms that apply when you use LofiSpace.', url: URL, type: 'website' },
+  openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'], title: 'Terms of Use — LofiSpace', description: 'The terms that apply when you use LofiSpace.', url: URL, type: 'website' },
   twitter: { card: 'summary_large_image', title: 'Terms of Use — LofiSpace', description: 'The terms that apply when you use LofiSpace.' },
 }
 

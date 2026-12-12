@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Âm Thanh Rừng Miễn Phí | LofiSpace',
     description: 'Tiếng chim hót, lá xào xạc và âm thanh thiên nhiên giúp phục hồi sự tập trung và giảm căng thẳng.',
     url: 'https://www.focusworkspace.app/vi/am-thanh-rung',

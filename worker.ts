@@ -4,12 +4,45 @@
 import { default as handler } from './.open-next/worker.js'
 
 type Env = { CRON_SECRET?: string }
+type Ctx = { waitUntil(p: Promise<unknown>): void }
+
+// Workers runtime global (no @cloudflare/workers-types in this project).
+declare const HTMLRewriter: new () => {
+  on(selector: string, handlers: { element(el: { setAttribute(name: string, value: string): void }): void }): {
+    transform(res: Response): Response
+  }
+}
+
+// First path segment → document language. The root layout prerenders every page with
+// <html lang="en">; the localized pages only corrected it after hydration, so crawlers that
+// read the attribute (Bing, Yandex, Naver, Baidu) and screen readers saw the wrong language.
+// Rewriting it here keeps one root layout and no folder moves.
+const LANGS = new Set(['vi', 'es', 'pt', 'fr', 'de', 'ru', 'ja', 'ko', 'zh', 'id', 'th'])
 
 export default {
-  fetch: handler.fetch,
-  async scheduled(_event: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
-    const headers: Record<string, string> = { 'user-agent': 'cf-cron/1.0' }
-    if (env.CRON_SECRET) headers.authorization = `Bearer ${env.CRON_SECRET}`
+  async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
+    const res: Response = await handler.fetch(req, env, ctx)
+    const url = new URL(req.url)
+    const lang = url.pathname.split('/')[1]
+    const localized = LANGS.has(lang) && (res.headers.get('content-type') ?? '').includes('text/html')
+    // The *.workers.dev address serves the same site; keep that copy out of search results.
+    const preview = url.hostname.endsWith('.workers.dev')
+    if (!localized && !preview) return res
+
+    let out = res
+    if (localized) {
+      out = new HTMLRewriter().on('html', { element(el) { el.setAttribute('lang', lang) } }).transform(res)
+    }
+    if (preview) {
+      out = new Response(out.body, out)
+      out.headers.set('X-Robots-Tag', 'noindex')
+    }
+    return out
+  },
+  async scheduled(_event: unknown, env: Env, ctx: Ctx) {
+    // /api/indexnow refuses every request without this secret (set with `wrangler secret put CRON_SECRET`).
+    if (!env.CRON_SECRET) { console.warn('CRON_SECRET is not set: skipping the IndexNow ping'); return }
+    const headers: Record<string, string> = { 'user-agent': 'cf-cron/1.0', authorization: `Bearer ${env.CRON_SECRET}` }
     const req = new Request('https://www.focusworkspace.app/api/indexnow', { headers })
     ctx.waitUntil(handler.fetch(req, env, ctx))
   },

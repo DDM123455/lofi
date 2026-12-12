@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Phòng Học Ảo — Không Gian Học Online Miễn Phí | LofiSpace',
     description: 'Phòng học ảo miễn phí với nhạc lofi, đồng hồ Pomodoro, streak XP và hình nền động đẹp mắt.',
     url: 'https://www.focusworkspace.app/vi/phong-hoc-ao',

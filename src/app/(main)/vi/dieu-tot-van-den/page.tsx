@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   keywords: ['ba điều tốt', 'nhật ký biết ơn', 'điều tốt mỗi ngày', 'làm gì khi có một ngày tồi tệ', 'nhẹ lòng trước khi ngủ'],
   alternates: { canonical: URL, languages: { en: EN_URL, vi: URL, 'x-default': EN_URL } },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Điều Tốt Vẫn Đến — Kể Cả Vào Những Ngày Không Thấy Vậy',
     description: 'Ghi lại một điều nhỏ mà tốt, hoặc chỉ cần được xem một điều. Miễn phí, riêng tư.',
     url: URL,

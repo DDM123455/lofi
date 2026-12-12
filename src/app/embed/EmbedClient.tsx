@@ -72,7 +72,7 @@ function Tip({label,children}:{label:string;children:React.ReactNode}){
 }
 
 function bgTypeFromUrl(url:string):BgType {
-  if(/\.(mp4|webm|mov)$/i.test(url)) return 'video'
+  if(/\.(mp4|webm|mov)(?:[?#].*)?$/i.test(url)) return 'video'
   return 'gif'
 }
 
@@ -205,11 +205,17 @@ function usePomodoro(init:PomoCfg, configuredByLink:boolean){
   const[endsAt,setEndsAt]=useState<number|null>(null)
   const[remaining,setRemaining]=useState(()=>phaseSecs('work',init))
   const[hydrated,setHydrated]=useState(false)
+  // Minutes of the work phase that just finished. Changing the length mid-run doesn't change the
+  // running countdown, so XP/stats must use the length it started with, not the new setting.
+  const[doneMin,setDoneMin]=useState(init.workMin)
+  const creditRef=useRef(init.workMin)
 
   const cfgRef=useRef(cfg);   useEffect(()=>{cfgRef.current=cfg},[cfg])
   const onRef=useRef(on);     useEffect(()=>{onRef.current=on},[on])
   const phaseRef=useRef(phase);useEffect(()=>{phaseRef.current=phase},[phase])
   const cycleRef=useRef(cycleCount);useEffect(()=>{cycleRef.current=cycleCount},[cycleCount])
+  // Follows the setting except while a work phase is counting down (see doneMin).
+  useEffect(()=>{ if(!(on&&phase==='work'))creditRef.current=cfg.workMin },[cfg.workMin,on,phase])
 
   // finished -> next phase. `countWork` gates whether a finished work phase increments the
   // session completions counter (true for a natural finish, false for an explicit skip).
@@ -217,7 +223,7 @@ function usePomodoro(init:PomoCfg, configuredByLink:boolean){
     const c=cfgRef.current
     let next:PomoPhase, nc=cycleRef.current
     if(finished==='work'){
-      if(countWork)setCompletions(x=>x+1)
+      if(countWork){setDoneMin(creditRef.current);setCompletions(x=>x+1)}
       nc=cycleRef.current+1
       if(nc>=c.cyclesBeforeLong){next='long';nc=0}else next='break'
     }else next='work'
@@ -236,7 +242,7 @@ function usePomodoro(init:PomoCfg, configuredByLink:boolean){
       if(raw){
         const s=JSON.parse(raw)
         const nc:PomoCfg=s.cfg?{...init,...s.cfg}:init
-        setCfg(nc)
+        setCfg(nc); creditRef.current=nc.workMin
         const ph:PomoPhase=(s.phase==='work'||s.phase==='break'||s.phase==='long')?s.phase:'work'
         setPhase(ph)
         setCycleCount(typeof s.cycleCount==='number'?s.cycleCount:0)
@@ -301,7 +307,9 @@ function usePomodoro(init:PomoCfg, configuredByLink:boolean){
   const patchCfg=useCallback((p:Partial<PomoCfg>)=>{
     setCfg(c=>{
       const nc={...c,...p}
-      if(!onRef.current)setRemaining(phaseSecs(phaseRef.current,nc))
+      // Only a change to the current phase's own length restarts a paused countdown — toggling
+      // auto-start or editing another phase used to wipe the remaining time.
+      if(!onRef.current&&phaseSecs(phaseRef.current,nc)!==phaseSecs(phaseRef.current,c))setRemaining(phaseSecs(phaseRef.current,nc))
       return nc
     })
   },[])
@@ -312,7 +320,7 @@ function usePomodoro(init:PomoCfg, configuredByLink:boolean){
     ss:String(Math.max(0,remaining)%60).padStart(2,'0'),
     on,toggle,phase,completions,cycleCount,
     progress:Math.max(0,Math.min(1,remaining/total)),
-    workMin:cfg.workMin,cfg,
+    workMin:cfg.workMin,cfg,doneMin,hydrated,
     reset,setMode,skip,patchCfg,
   }
 }
@@ -411,7 +419,7 @@ export function EmbedClient() {
     return {}
   })
   const [customLofiInput, setCustomLofiInput] = useState('')
-  const [customLofiId,    setCustomLofiId]    = useState('')
+  const [customLofiId,    setCustomLofiId]    = useState(()=>{const c=sp.get('lc')??'';return /^[\w-]{11}$/.test(c)?c:''})
 
   // UI
   const [started,     setStarted]     = useState(false)
@@ -473,6 +481,9 @@ export function EmbedClient() {
   const masterGainRef = useRef<GainNode|null>(null) // every ambient synth routes through this
   const masterVolRef  = useRef(100)
   const initialHomeRef = useRef(sp.get('mode')==='home')
+  // Settings that this page load took from URL params (see the save effect).
+  const linkKeysRef = useRef<string[]>(([['bgv','bgUrl'],['bgo','bgOpacity'],['bl','bgBlur'],['ls','lofiId'],['lc','customLofiId'],['lv','lofiVol'],['at','ambVols']] as const).filter(([p])=>sp.has(p)).map(([,k])=>k))
+  const linkSnapRef = useRef<string|null>(null)
   // What focus mode looked like when Come Home was entered — restored exactly on the way back
   const homeSnap = useRef<{ambVols:Record<string,number>;started:boolean;playing:boolean;bgUrl:string;bgType:BgType;bgOpacity:number;bgBlur:number;atmosphere:typeof atmosphere;masterVol:number;pomWasOn:boolean}|null>(null)
 
@@ -514,7 +525,7 @@ export function EmbedClient() {
       if(!sp.has('bgo')&&s.bgOpacity!=null)setBgOpacity(s.bgOpacity)
       if(!sp.has('bl')&&s.bgBlur!=null)setBgBlur(s.bgBlur)
       if(!sp.has('ls')&&s.lofiId)setLofiId(s.lofiId)
-      if(typeof s.customLofiId==='string'&&/^[\w-]{11}$/.test(s.customLofiId))setCustomLofiId(s.customLofiId)
+      if(!sp.has('lc')&&typeof s.customLofiId==='string'&&/^[\w-]{11}$/.test(s.customLofiId))setCustomLofiId(s.customLofiId)
       if(!sp.has('lv')&&s.lofiVol!=null)setLofiVol(s.lofiVol)
       if(!sp.has('at')&&s.ambVols)setAmbVols(s.ambVols)
       if(s.theme)setTheme(s.theme)
@@ -527,7 +538,23 @@ export function EmbedClient() {
   useEffect(()=>{
     // Come Home temporarily swaps background/sounds — never persist those as focus settings
     if(!mounted||mode==='home')return
-    try{localStorage.setItem('lofispace-settings',JSON.stringify({bgUrl,bgOpacity,bgBlur,lofiId,customLofiId,lofiVol,ambVols,theme,clockStyle,atmosphere}))}catch(_){}
+    try{
+      const cur:Record<string,unknown>={bgUrl,bgOpacity,bgBlur,lofiId,customLofiId,lofiVol,ambVols,theme,clockStyle,atmosphere}
+      // Opened through a share link, preset or landing-page CTA: those values came from the URL,
+      // not from the person. Until they change one of them, keep what they had saved before —
+      // otherwise every such link silently replaced their own scene, music and mix.
+      const keys=linkKeysRef.current
+      if(keys.length){
+        const snap=keys.map(k=>JSON.stringify(cur[k])).join('|')
+        if(linkSnapRef.current===null)linkSnapRef.current=snap
+        if(linkSnapRef.current===snap){
+          let prev:Record<string,unknown>={}
+          try{prev=JSON.parse(localStorage.getItem('lofispace-settings')||'{}')||{}}catch{/* ignore */}
+          keys.forEach(k=>{ if(k in prev)cur[k]=prev[k]; else delete cur[k] })
+        }else linkKeysRef.current=[] // they touched it: from here on it is their setup
+      }
+      localStorage.setItem('lofispace-settings',JSON.stringify(cur))
+    }catch(_){}
   },[mounted,mode,bgUrl,bgOpacity,bgBlur,lofiId,customLofiId,lofiVol,ambVols,theme,clockStyle,atmosphere])
   useEffect(()=>{ recordActivity() },[recordActivity])
   const handleBgReady=useCallback(()=>{
@@ -600,8 +627,8 @@ export function EmbedClient() {
   useEffect(()=>{
     if(pom.completions===0) return
     const activeTodo = activeTodoId ? todos.find(x=>x.id===activeTodoId) : undefined
-    completePomodoro(pom.workMin, activeTodo ? {id:activeTodo.id, title:activeTodo.text} : undefined)
-    setXpToast({xp:pom.workMin,key:Date.now()})
+    completePomodoro(pom.doneMin, activeTodo ? {id:activeTodo.id, title:activeTodo.text} : undefined)
+    setXpToast({xp:pom.doneMin,key:Date.now()})
     setTimeout(()=>setXpToast(null),2800)
     // A finished focus session is the happy moment to offer "keep this one tap away" —
     // never on load, never in Zen, at most once per page (canShowNudge tracks the rest).
@@ -610,6 +637,7 @@ export function EmbedClient() {
       setTodos(prev=>{
         const next=prev.map(x=>x.id===activeTodoId?{...x,actual:(x.actual??0)+1}:x)
         if(noteTimer.current)clearTimeout(noteTimer.current)
+        pendingTodosRef.current=null
         try{localStorage.setItem('lofispace-todos',JSON.stringify(next))}catch{/* storage blocked */}
         return next
       })
@@ -1029,10 +1057,31 @@ export function EmbedClient() {
   }
 
   // ── Todos ──────────────────────────────────────────────────────────────
+  const pendingTodosRef=useRef<Todo[]|null>(null)
+  const flushTodos=useCallback(()=>{
+    const list=pendingTodosRef.current
+    if(!list)return
+    pendingTodosRef.current=null
+    try{localStorage.setItem('lofispace-todos',JSON.stringify(list))}catch{/* storage blocked */}
+  },[])
+  useEffect(()=>{
+    // The write is debounced; closing the tab within that half second used to drop it.
+    const onHide=()=>{ if(document.visibilityState==='hidden')flushTodos() }
+    // Another workspace tab changed the list: follow it instead of overwriting it later.
+    const onStorage=(e:StorageEvent)=>{
+      if(e.key!=='lofispace-todos'||e.newValue==null)return
+      try{const t=JSON.parse(e.newValue);if(Array.isArray(t)){pendingTodosRef.current=null;setTodos(t.map((x:Todo)=>({...x,actual:x.actual??0})))}}catch{/* ignore */}
+    }
+    document.addEventListener('visibilitychange',onHide)
+    window.addEventListener('pagehide',flushTodos)
+    window.addEventListener('storage',onStorage)
+    return()=>{document.removeEventListener('visibilitychange',onHide);window.removeEventListener('pagehide',flushTodos);window.removeEventListener('storage',onStorage)}
+  },[flushTodos])
   const saveTodos=(list:Todo[])=>{
     setTodos(list)
     if(noteTimer.current)clearTimeout(noteTimer.current)
-    noteTimer.current=setTimeout(()=>{try{localStorage.setItem('lofispace-todos',JSON.stringify(list))}catch{/* storage blocked */}},500)
+    pendingTodosRef.current=list
+    noteTimer.current=setTimeout(flushTodos,500)
   }
   // Come Home "save for tomorrow": lines the person explicitly pinned become ordinary todos.
   // Functional update + immediate write, since Come Home may exit (and re-render) right after.
@@ -1044,6 +1093,7 @@ export function EmbedClient() {
       if(!add.length)return prev
       const next=[...prev,...add]
       if(noteTimer.current)clearTimeout(noteTimer.current)
+      pendingTodosRef.current=null
       try{localStorage.setItem('lofispace-todos',JSON.stringify(next))}catch{/* ignore */}
       return next
     })
@@ -1171,9 +1221,17 @@ export function EmbedClient() {
     }catch{/* audio not ready — non-critical */}
   },[ensureCtx])
 
-  const phaseInitRef=useRef(true)
+  // Armed one tick after the saved timer is restored: the restore itself can change the phase
+  // (reload during a break, or a phase that ran out while the tab was closed), and that must not
+  // ring the chime or fire a notification on page load.
+  const pomArmedRef=useRef(false)
   useEffect(()=>{
-    if(phaseInitRef.current){ phaseInitRef.current=false; return }
+    if(!pom.hydrated)return
+    const id=setTimeout(()=>{pomArmedRef.current=true},0)
+    return()=>clearTimeout(id)
+  },[pom.hydrated])
+  useEffect(()=>{
+    if(!pomArmedRef.current)return
     const toFocus=pom.phase==='work'
     playChime(!toFocus)
     // Only nudge with a system notification when the tab isn't focused — otherwise the
@@ -1257,6 +1315,7 @@ export function EmbedClient() {
     p.set('bgv',bgUrl);p.set('bgo',String(bgOpacity))
     if(bgBlur>0)p.set('bl',String(bgBlur))
     p.set('ls',lofiId);p.set('lv',String(lofiVol));p.set('ac',accent.replace('#',''))
+    if(lofiId==='custom'&&customLofiId)p.set('lc',customLofiId) // without it a shared custom stream fell back to the default
     if(!showClock)p.set('clk','0');if(!showPom)p.set('pom','0');if(!showNote)p.set('note','0')
     p.set('pw', String(pom.cfg.workMin))
     p.set('pb', String(pom.cfg.breakMin))
@@ -1266,7 +1325,7 @@ export function EmbedClient() {
     const at=Object.entries(ambVols).map(([id,v])=>`${id}:${v}`).join(',');if(at)p.set('at',at)
     if(wxData){p.set('city',wxData.city);p.set('temp',String(wxData.temp));p.set('wdesc',wxData.desc);p.set('wemoji',wxData.emoji)}
     return`${window.location.origin}/embed?${p.toString()}`
-  },[mounted,bgUrl,bgOpacity,bgBlur,lofiId,lofiVol,accent,showClock,showPom,showNote,pom.cfg,ambVols,wxData])
+  },[mounted,bgUrl,bgOpacity,bgBlur,lofiId,customLofiId,lofiVol,accent,showClock,showPom,showNote,pom.cfg,ambVols,wxData])
 
   const atmOverlay:Record<string,string>={
     'none':'','day':'linear-gradient(rgba(255,250,245,.04),rgba(255,235,245,.07))',

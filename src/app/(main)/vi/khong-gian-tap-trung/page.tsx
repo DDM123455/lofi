@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Không Gian Tập Trung Online Miễn Phí | LofiSpace',
     description: 'Không gian deep work với nhạc lofi, tiếng mưa và Pomodoro, giúp giảm xao nhãng khi làm việc sâu.',
     url: 'https://www.focusworkspace.app/vi/khong-gian-tap-trung',

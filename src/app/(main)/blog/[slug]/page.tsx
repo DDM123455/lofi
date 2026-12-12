@@ -11,6 +11,17 @@ export function generateStaticParams() {
   return BLOG_POSTS.map(p => ({ slug: p.slug }))
 }
 
+// Posts whose topic is also a landing page. The landing page is the tool; the post is the read.
+const LANDING_FOR: Record<string, { href: string; label: string }> = {
+  'notion-pomodoro-widget': { href: '/notion-pomodoro-widget', label: 'Notion Pomodoro widget' },
+  'lofi-pomodoro-timer': { href: '/lofi-pomodoro', label: 'Lofi Pomodoro timer' },
+  'study-with-me-website': { href: '/study-with-me', label: 'Study with me online' },
+  'online-study-room-with-lofi-music': { href: '/online-study-room', label: 'Online study room' },
+  'best-lofi-study-room-online': { href: '/online-study-room', label: 'Online study room' },
+  'lofi-music-for-studying': { href: '/lofi-music', label: 'Lofi music player' },
+  'best-lofi-music-for-studying': { href: '/lofi-music', label: 'Lofi music player' },
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
@@ -114,6 +125,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* Title */}
       <h1 className="mb-6 text-3xl font-bold leading-tight text-white">{post.title}</h1>
 
+      {LANDING_FOR[post.slug] && (
+        <p className="mb-6 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/60">
+          Looking for the tool itself?{' '}
+          <Link href={LANDING_FOR[post.slug].href} className="font-medium text-violet-300 underline underline-offset-4 hover:text-violet-200">
+            {LANDING_FOR[post.slug].label} →
+          </Link>
+        </p>
+      )}
       {post.playNow && (
         <Link
           href={post.playNow.href}

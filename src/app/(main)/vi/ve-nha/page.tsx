@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     languages: { en: EN_URL, vi: URL, 'x-default': EN_URL },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Về Nhà — Góc Yên Tĩnh Giữa Giờ Làm Và Giấc Ngủ',
     description: 'Để ngày hôm nay lại phía sau. Viết ra rồi buông đi, nghỉ trong căn phòng ấm, nghe mưa nhẹ — miễn phí, không cần tài khoản.',
     url: URL,

@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Widget Pomodoro Cho Notion — LofiSpace',
     description: 'Một đồng hồ Pomodoro thật, chạy được, nhúng thẳng vào Notion — kèm nhạc lofi tích hợp sẵn.',
     url: 'https://www.focusworkspace.app/vi/widget-pomodoro-notion',

@@ -41,7 +41,7 @@ const CORE_POSTS: BlogPost[] = [
     author: 'LofiSpace Team',
     category: 'Notion Tips',
     readTime: 5,
-    publishedAt: '2026-06-28',
+    publishedAt: '2026-06-29',
     coverGradient: ['#1a1a2e', '#16213e'],
     emoji: '📓',
     content: `
@@ -97,7 +97,7 @@ const CORE_POSTS: BlogPost[] = [
     author: 'LofiSpace Team',
     category: 'Music',
     readTime: 7,
-    publishedAt: '2026-06-24',
+    publishedAt: '2026-06-29',
     coverGradient: ['#16213e', '#0f3460'],
     emoji: '🎵',
     content: `
@@ -167,7 +167,7 @@ const CORE_POSTS: BlogPost[] = [
     author: 'LofiSpace Team',
     category: 'Lifestyle',
     readTime: 8,
-    publishedAt: '2026-06-26',
+    publishedAt: '2026-06-29',
     dateModified: '2026-07-08',
     coverGradient: ['#2d1b69', '#11062d'],
     emoji: '🖥️',
@@ -249,7 +249,7 @@ const CORE_POSTS: BlogPost[] = [
     author: 'LofiSpace Team',
     category: 'Productivity',
     readTime: 6,
-    publishedAt: '2026-06-22',
+    publishedAt: '2026-06-29',
     coverGradient: ['#3d0000', '#7c1e00'],
     emoji: '🍅',
     content: `

@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Đồng Hồ Tập Trung Với Âm Thanh Nền — LofiSpace',
     description: 'Kết hợp mưa, rừng, quán cà phê hoặc lửa trại cùng chu kỳ Pomodoro, xây riêng cho công việc.',
     url: 'https://www.focusworkspace.app/vi/dong-ho-tap-trung-am-thanh',

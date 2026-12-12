@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Widget Lofi Cho Notion — Nhúng Góc Học Tập Miễn Phí | LofiSpace',
     description: 'Nhúng nhạc lofi, âm thanh môi trường và đồng hồ Pomodoro vào Notion. Một URL, không cần cài đặt gì thêm.',
     url: 'https://www.focusworkspace.app/vi/widget-notion',

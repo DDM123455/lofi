@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Theo Dõi Chuỗi Ngày Pomodoro — LofiSpace',
     description: 'Streak hiện tại, streak dài nhất, tiến độ theo tuần và bản đồ nhiệt tập trung 90 ngày. Miễn phí.',
     url: 'https://www.focusworkspace.app/vi/theo-doi-chuoi-pomodoro',

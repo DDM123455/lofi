@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Nhạc Học Bài Giúp Giảm Căng Thẳng, Tăng Tập Trung | LofiSpace',
     description: 'Nhạc học bài miễn phí — giảm lo âu thi cử, tăng tập trung, kết hợp sẵn Pomodoro. Không quảng cáo.',
     url: 'https://www.focusworkspace.app/vi/nhac-hoc-bai',

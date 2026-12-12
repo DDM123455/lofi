@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Đồng Hồ Pomodoro Online Miễn Phí | LofiSpace',
     description: 'Bộ đếm Pomodoro kết hợp nhạc lofi và tiếng mưa, có XP và streak theo dõi tiến độ.',
     url: 'https://www.focusworkspace.app/vi/dong-ho-pomodoro',

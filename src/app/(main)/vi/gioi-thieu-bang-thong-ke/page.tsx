@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Giới Thiệu Bảng Thống Kê Tập Trung — LofiSpace',
     description: 'Thời gian tập trung hôm nay, streak, biểu đồ tuần, bản đồ nhiệt và các task chiếm nhiều thời gian nhất. Miễn phí, không cần đăng ký.',
     url: 'https://www.focusworkspace.app/vi/gioi-thieu-bang-thong-ke',

@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   keywords: ['three good things', 'three good things exercise', 'good things happen', 'gratitude journal online', 'something good today', 'what to do on a bad day'],
   alternates: { canonical: URL, languages: { en: URL, vi: VI_URL, 'x-default': URL } },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Good Things Happen — Even on Days That Did Not Feel Like It',
     description: 'Notice one small good thing, or just be shown one. Free, private, no streaks.',
     url: URL,

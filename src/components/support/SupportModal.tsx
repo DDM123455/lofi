@@ -11,7 +11,6 @@ interface Props {
 
 const BANK_ACCOUNT = '5303205160929'
 const BANK_NAME = 'Agribank'
-const ACCOUNT_NAME = 'NGUYEN VAN A' // ← đổi thành tên thật của bạn
 
 const INTL_METHODS = [
   {
@@ -183,10 +182,6 @@ export function SupportModal({ open, onClose }: Props) {
               <div>
                 <p className="text-xs text-white/40 mb-0.5">Số tài khoản</p>
                 <p className="text-sm font-mono font-semibold text-white tracking-wide">{BANK_ACCOUNT}</p>
-              </div>
-              <div>
-                <p className="text-xs text-white/40 mb-0.5">Chủ tài khoản</p>
-                <p className="text-sm font-semibold text-white">{ACCOUNT_NAME}</p>
               </div>
               <CopyButton text={BANK_ACCOUNT} />
             </div>

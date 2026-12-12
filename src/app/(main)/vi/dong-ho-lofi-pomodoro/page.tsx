@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Đồng Hồ Lofi Pomodoro — LofiSpace',
     description: 'Chu kỳ tập trung 25 phút với nhạc lofi tích hợp thẳng trong widget, không phải tab riêng.',
     url: 'https://www.focusworkspace.app/vi/dong-ho-lofi-pomodoro',

@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Bộ Trộn Âm Thanh Nền Miễn Phí | LofiSpace',
     description: 'Trộn mưa, quán cà phê, lửa trại, biển, rừng và nhạc lofi trong cùng một bộ trộn âm thanh. Miễn phí, không quảng cáo.',
     url: 'https://www.focusworkspace.app/vi/am-thanh-nen',

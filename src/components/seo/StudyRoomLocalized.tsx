@@ -13,7 +13,7 @@ export function studyRoomMetadata(lang: StudyRoomLocale['lang']): Metadata {
     description: l.metaDesc,
     keywords: l.keywords,
     alternates: { canonical: url, languages: STUDY_ROOM_HREFLANG },
-    openGraph: { title: l.metaTitle, description: l.metaDesc, url, type: 'website', locale: l.ogLocale },
+    openGraph: { title: l.metaTitle, description: l.metaDesc, url, type: 'website', locale: l.ogLocale, images: ['/opengraph-image'] },
     twitter: { card: 'summary_large_image', title: l.metaTitle, description: l.metaDesc },
   }
 }

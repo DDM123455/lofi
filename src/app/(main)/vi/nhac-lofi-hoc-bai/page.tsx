@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'Nhạc Lofi Học Bài Miễn Phí | LofiSpace',
     description: 'Nghe nhạc lofi học bài trực tuyến, kết hợp tiếng mưa và đồng hồ Pomodoro. Miễn phí, không quảng cáo.',
     url: 'https://www.focusworkspace.app/vi/nhac-lofi-hoc-bai',

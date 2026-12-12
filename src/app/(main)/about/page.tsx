@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description: 'Why we built LofiSpace: a free, no-account online study room combining lofi music, ambient sounds, a Pomodoro timer, and gamified focus tracking.',
   alternates: { canonical: 'https://www.focusworkspace.app/about' },
   openGraph: {
+    // No route-level image here, and a page-level openGraph drops the site default: name it.
+    images: ['/opengraph-image'],
     title: 'About LofiSpace',
     description: 'Why we built a free, no-account focus workspace combining lofi music, ambient sounds, and a Pomodoro timer.',
     url: 'https://www.focusworkspace.app/about',

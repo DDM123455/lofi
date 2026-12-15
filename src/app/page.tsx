@@ -6,10 +6,10 @@ import { BLOG_POSTS, toBlogCard } from '@/lib/blogPosts'
 export const metadata: Metadata = {
   // Use absolute to prevent the root layout template from appending "| LofiSpace" again
   title: {
-    absolute: 'LofiSpace — Free Lofi Study Room & Focus Website (No Sign-Up)',
+    absolute: 'Free Online Study Room: Lofi Music + Pomodoro | LofiSpace',
   },
   description:
-    'Open a free aesthetic study room in one click: lofi music, rain and café sounds, a Pomodoro timer and to-do list. No account, no download — works on any device.',
+    'Study with me online in a free lofi study room: lofi music, rain and café sounds, Pomodoro timer and to-do list. Opens in one click — no sign-up, any device.',
   keywords: [
     'online study room', 'virtual study room', 'focus workspace', 'lofi music',
     'ambient sounds', 'pomodoro timer', 'anime study room', 'coding workspace',

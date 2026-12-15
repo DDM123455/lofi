@@ -16,11 +16,15 @@ export const metadata: Metadata = {
     description: 'Lofi music + ambient sounds + Pomodoro timer + to-do list. Study smarter.',
     type: 'website',
     url: 'https://www.focusworkspace.app/workspace',
+    // A page-level openGraph replaces the root one, image included. worker.ts swaps this for
+    // the scene's poster when a shared link names a preset scene.
+    images: ['/opengraph-image'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'LofiSpace — Free Online Focus Workspace',
     description: 'Lofi music + ambient sounds + Pomodoro timer + to-do list. Study smarter.',
+    images: ['/opengraph-image'],
   },
   robots: { index: false }, // app itself; SEO value lives on landing pages
 }

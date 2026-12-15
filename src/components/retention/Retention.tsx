@@ -130,7 +130,7 @@ function InstallSection({ surface, kind, onInstalled }: { surface: Surface; kind
  * The happy-moment card: keep the app one tap away + a daily reminder. Only call it after
  * `canShowNudge()` said yes; it records the impression itself.
  */
-export function NudgeCard({ surface, inline = false, onClose, style }: { surface: Surface; inline?: boolean; onClose: () => void; style?: React.CSSProperties }) {
+export function NudgeCard({ surface, inline = false, early = false, onClose, style }: { surface: Surface; inline?: boolean; early?: boolean; onClose: () => void; style?: React.CSSProperties }) {
   const r = useCopy()
   const [kind, setKind] = useState<InstallKind>(() => installKind())
   useEffect(() => onInstallAvailabilityChange(() => setKind(installKind())), [])
@@ -145,7 +145,7 @@ export function NudgeCard({ surface, inline = false, onClose, style }: { surface
     <div className={`rt rt-card${inline ? ' rt-inline' : ''}`} data-tone={surface} role={inline ? 'region' : 'dialog'} aria-labelledby={`rt-nudge-${surface}`} data-rt="nudge" style={style}>
       <style>{CSS}</style>
       <div className="rt-head">
-        <p className="rt-title" id={`rt-nudge-${surface}`}>{surface === 'home' ? r.nudge_home : r.nudge_focus}</p>
+        <p className="rt-title" id={`rt-nudge-${surface}`}>{surface === 'home' ? r.nudge_home : early ? r.nudge_early : r.nudge_focus}</p>
         <button className="rt-x" onClick={notNow} aria-label={r.close}>✕</button>
       </div>
       <div className="rt-sec"><InstallSection surface={surface} kind={kind} onInstalled={onClose}/></div>

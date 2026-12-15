@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 
 export const metadata: Metadata = {
-  title: 'Free Pomodoro Timer Online — Study & Work with Music',
+  title: 'Pomodoro Timer with Music — Free Online',
   description:
     'Free online Pomodoro timer with lofi music, ambient sounds, XP rewards and streak tracking. 25-minute sessions with breaks. No sign-up.',
   keywords: [

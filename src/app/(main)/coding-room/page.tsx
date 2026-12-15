@@ -4,6 +4,7 @@ import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
+import { EmbedThis } from '@/components/seo/EmbedThis'
 
 export const metadata: Metadata = {
   title: 'Coding Room — Focus Music & Ambient Sounds for Developers',
@@ -119,6 +120,7 @@ export default function CodingRoomPage() {
             </Link>
           </div>
           <WorkspacePreview name="coding" href={workspaceUrl} alt="Coding room: dark lofi bedroom scene with Pomodoro timer, to-do list and music dock" label="Enter the coding room" priority />
+          <EmbedThis src={workspaceUrl} creditHref="/coding-room" creditText="Lofi coding room" />
         </div>
 
         {/* Features */}

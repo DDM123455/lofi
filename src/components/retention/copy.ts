@@ -7,6 +7,8 @@ import type { Lang } from '@/lib/i18n'
 
 export interface RetentionCopy {
   nudge_focus: string
+  /** Same card, offered mid-visit (before any finished session). */
+  nudge_early: string
   nudge_home: string
   install_btn: string
   install_desc: string
@@ -43,6 +45,7 @@ export interface RetentionCopy {
 
 const en: RetentionCopy = {
   nudge_focus: 'Nice session. Keep this room one tap away?',
+  nudge_early: 'Liking this room? Keep it one tap away.',
   nudge_home: 'Want this quiet place close by?',
   install_btn: 'Install app',
   install_desc: 'Opens in its own window, free and offline-friendly.',
@@ -79,6 +82,7 @@ const en: RetentionCopy = {
 
 const vi: RetentionCopy = {
   nudge_focus: 'Phiên tập trung tốt lắm. Giữ căn phòng này chỉ cách một chạm nhé?',
+  nudge_early: 'Thích căn phòng này? Giữ nó chỉ cách một chạm nhé.',
   nudge_home: 'Muốn giữ góc yên tĩnh này ở gần bên?',
   install_btn: 'Cài ứng dụng',
   install_desc: 'Mở trong cửa sổ riêng, miễn phí.',
@@ -115,6 +119,7 @@ const vi: RetentionCopy = {
 
 const es: RetentionCopy = {
   nudge_focus: 'Buena sesión. ¿Tener esta sala a un toque?',
+  nudge_early: '¿Te gusta esta sala? Tenla a un toque.',
   nudge_home: '¿Quieres tener este lugar tranquilo cerca?',
   install_btn: 'Instalar app',
   install_desc: 'Se abre en su propia ventana, gratis.',
@@ -151,6 +156,7 @@ const es: RetentionCopy = {
 
 const pt: RetentionCopy = {
   nudge_focus: 'Boa sessão. Quer esta sala a um toque?',
+  nudge_early: 'Gostando desta sala? Deixe-a a um toque.',
   nudge_home: 'Quer este lugar tranquilo sempre por perto?',
   install_btn: 'Instalar app',
   install_desc: 'Abre em uma janela própria, grátis.',
@@ -187,6 +193,7 @@ const pt: RetentionCopy = {
 
 const fr: RetentionCopy = {
   nudge_focus: 'Belle session. Garder cette pièce à portée de main ?',
+  nudge_early: 'Cette pièce vous plaît ? Gardez-la à portée de main.',
   nudge_home: 'Garder ce coin calme tout près ?',
   install_btn: 'Installer l’app',
   install_desc: 'S’ouvre dans sa propre fenêtre, gratuitement.',
@@ -223,6 +230,7 @@ const fr: RetentionCopy = {
 
 const de: RetentionCopy = {
   nudge_focus: 'Schöne Einheit. Diesen Raum immer griffbereit haben?',
+  nudge_early: 'Gefällt dir dieser Raum? Halte ihn griffbereit.',
   nudge_home: 'Diesen ruhigen Ort in der Nähe behalten?',
   install_btn: 'App installieren',
   install_desc: 'Öffnet sich im eigenen Fenster, kostenlos.',
@@ -259,6 +267,7 @@ const de: RetentionCopy = {
 
 const ru: RetentionCopy = {
   nudge_focus: 'Хорошая сессия. Держать эту комнату под рукой?',
+  nudge_early: 'Нравится эта комната? Держите её под рукой.',
   nudge_home: 'Оставить это тихое место поблизости?',
   install_btn: 'Установить',
   install_desc: 'Открывается в отдельном окне, бесплатно.',
@@ -295,6 +304,7 @@ const ru: RetentionCopy = {
 
 const ja: RetentionCopy = {
   nudge_focus: 'おつかれさま。この部屋をワンタップで開けるようにしますか？',
+  nudge_early: 'この部屋、気に入りましたか？ワンタップで開けるようにしておきましょう。',
   nudge_home: 'この静かな場所をすぐそばに置いておきますか？',
   install_btn: 'アプリをインストール',
   install_desc: '専用ウィンドウで開きます。無料です。',
@@ -331,6 +341,7 @@ const ja: RetentionCopy = {
 
 const ko: RetentionCopy = {
   nudge_focus: '좋은 세션이었어요. 이 방을 한 번에 열 수 있게 할까요?',
+  nudge_early: '이 방이 마음에 드나요? 한 번에 열 수 있게 해 두세요.',
   nudge_home: '이 조용한 공간을 가까이에 둘까요?',
   install_btn: '앱 설치',
   install_desc: '별도의 창에서 열려요. 무료예요.',
@@ -367,6 +378,7 @@ const ko: RetentionCopy = {
 
 const zh: RetentionCopy = {
   nudge_focus: '这次专注很棒。要把这个房间放在一键可达的地方吗？',
+  nudge_early: '喜欢这个房间吗？把它放在一键可达的地方吧。',
   nudge_home: '想把这个安静的地方留在身边吗？',
   install_btn: '安装应用',
   install_desc: '在独立窗口中打开，完全免费。',
@@ -403,6 +415,7 @@ const zh: RetentionCopy = {
 
 const id: RetentionCopy = {
   nudge_focus: 'Sesi yang bagus. Simpan ruangan ini agar tinggal sekali ketuk?',
+  nudge_early: 'Suka ruangan ini? Simpan agar tinggal sekali ketuk.',
   nudge_home: 'Mau tempat tenang ini selalu dekat?',
   install_btn: 'Pasang aplikasi',
   install_desc: 'Terbuka di jendela sendiri, gratis.',
@@ -439,6 +452,7 @@ const id: RetentionCopy = {
 
 const th: RetentionCopy = {
   nudge_focus: 'เซสชันนี้ดีมาก เก็บห้องนี้ไว้ให้เปิดได้ในแตะเดียวไหม?',
+  nudge_early: 'ชอบห้องนี้ไหม? เก็บไว้ให้เปิดได้ในแตะเดียว',
   nudge_home: 'อยากเก็บมุมสงบนี้ไว้ใกล้ ๆ ไหม?',
   install_btn: 'ติดตั้งแอป',
   install_desc: 'เปิดในหน้าต่างของตัวเอง ฟรี',

@@ -445,6 +445,7 @@ export function EmbedClient() {
   const [tip,          setTip]          = useState<TipState>(null)
   // Retention: install/reminder card after a finished focus session; reminder from "More"
   const [nudge,        setNudge]        = useState(false)
+  const [nudgeEarly,   setNudgeEarly]   = useState(false)
   const [showReminder, setShowReminder] = useState(false)
   const [sowNew,       setSowNew]       = useState(false)
   const [startNonce,   setStartNonce]   = useState(0)
@@ -624,6 +625,19 @@ export function EmbedClient() {
     if(conn?.saveData||conn?.effectiveType==='2g'||conn?.effectiveType==='slow-2g')return
     fetch(mediaUrl(url),{credentials:'omit',priority:'low'} as RequestInit).catch(()=>{})
   },[])
+  // First visits rarely last a whole Pomodoro (GA4, Dec 2026: ~3 min on day 0), so the
+  // post-session card above reached almost no new visitor. Also offer it once after ~6 minutes
+  // of actual listening or timing on this page, while the tab is in front.
+  const listenMsRef=useRef(0)
+  useEffect(()=>{
+    if((!playing&&!pom.on)||zen||home||nudge)return
+    const id=setInterval(()=>{
+      if(document.hidden)return
+      listenMsRef.current+=15000
+      if(listenMsRef.current>=6*60000&&canShowNudge()){setNudgeEarly(true);setNudge(true)}
+    },15000)
+    return()=>clearInterval(id)
+  },[playing,pom.on,zen,home,nudge])
   useEffect(()=>{
     if(pom.completions===0) return
     const activeTodo = activeTodoId ? todos.find(x=>x.id===activeTodoId) : undefined
@@ -632,7 +646,7 @@ export function EmbedClient() {
     setTimeout(()=>setXpToast(null),2800)
     // A finished focus session is the happy moment to offer "keep this one tap away" —
     // never on load, never in Zen, at most once per page (canShowNudge tracks the rest).
-    if(!zen&&!home&&canShowNudge())setTimeout(()=>setNudge(true),3200)
+    if(!zen&&!home&&canShowNudge())setTimeout(()=>{setNudgeEarly(false);setNudge(true)},3200)
     if(activeTodoId){
       setTodos(prev=>{
         const next=prev.map(x=>x.id===activeTodoId?{...x,actual:(x.actual??0)+1}:x)
@@ -1324,7 +1338,8 @@ export function EmbedClient() {
     if (!pom.cfg.autoStart) p.set('pas', '0')
     const at=Object.entries(ambVols).map(([id,v])=>`${id}:${v}`).join(',');if(at)p.set('at',at)
     if(wxData){p.set('city',wxData.city);p.set('temp',String(wxData.temp));p.set('wdesc',wxData.desc);p.set('wemoji',wxData.emoji)}
-    return`${window.location.origin}/embed?${p.toString()}`
+    // /workspace directly: /embed is a legacy 308, and link previews read this page's og tags.
+    return`${window.location.origin}/workspace?${p.toString()}`
   },[mounted,bgUrl,bgOpacity,bgBlur,lofiId,customLofiId,lofiVol,accent,showClock,showPom,showNote,pom.cfg,ambVols,wxData])
 
   const atmOverlay:Record<string,string>={
@@ -2542,7 +2557,7 @@ export function EmbedClient() {
       {mounted&&<WelcomeBack key={mode} surface={home?'home':'focus'} top={home?(mob?64:70):(mob?60:66)}/>}
       {nudge&&!home&&!zen&&(
         <div style={{position:'fixed',zIndex:21,...(mob?{left:'50%',bottom:76,transform:'translateX(-50%)'}:{right:20,bottom:108})}}>
-          <NudgeCard surface="focus" onClose={()=>setNudge(false)}/>
+          <NudgeCard surface="focus" early={nudgeEarly} onClose={()=>setNudge(false)}/>
         </div>
       )}
       {showReminder&&<ReminderDialog surface="focus" onClose={()=>setShowReminder(false)}/>}

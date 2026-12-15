@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { MinuteTimer } from '@/components/timer/MinuteTimer'
+import { EmbedThis } from '@/components/seo/EmbedThis'
 import {
   BASE, TIMERS, getTimer, timerSlug, timerPath, timerUrl, timerTitle, timerDescription,
   timerAlternates, timerFaq, relatedTimers, fmtDuration,
@@ -74,6 +75,14 @@ export default async function TimerPage({ params }: { params: Promise<{ timer: s
         </header>
 
         <MinuteTimer minutes={m} />
+        {m <= 90 && (
+          <EmbedThis
+            src={`/workspace?pom=1&clk=1&pw=${m}`}
+            creditHref={timerPath(m)}
+            creditText={`${m} minute timer`}
+            heading={`Embed a ${m}-minute focus timer with lofi in Notion or on your site`}
+          />
+        )}
 
         <article className="mx-auto mt-14 max-w-2xl text-white/70">
           <p className="text-lg leading-relaxed">{t.intro}</p>

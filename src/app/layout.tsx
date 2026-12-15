@@ -21,6 +21,7 @@ const BASE = 'https://www.focusworkspace.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),
+  manifest: '/manifest.webmanifest',
   title: {
     default: 'LofiSpace — Free Online Study Room & Focus Workspace',
     template: '%s | LofiSpace',

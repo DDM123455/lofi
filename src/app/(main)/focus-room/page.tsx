@@ -4,9 +4,10 @@ import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
+import { EmbedThis } from '@/components/seo/EmbedThis'
 
 export const metadata: Metadata = {
-  title: 'Focus Room Online — Free Virtual Focus Room with Lofi & Pomodoro',
+  title: 'Focus Room Online — Free, Lofi + Pomodoro',
   description:
     'Step into a free online focus room: a calm scene, ambient sounds, lofi music and a Pomodoro timer in one tab. No sign-up, no camera — just start focusing.',
   keywords: [
@@ -116,6 +117,7 @@ export default function FocusRoomPage() {
             </Link>
           </div>
           <WorkspacePreview name="focus" href={workspaceUrl} alt="Focus room: rainy study corner scene with a Pomodoro timer and to-do list" label="Enter the focus room" priority />
+          <EmbedThis src={workspaceUrl} creditHref="/focus-room" creditText="Focus room" />
         </div>
 
         {/* Benefits */}

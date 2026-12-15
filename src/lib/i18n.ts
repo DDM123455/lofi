@@ -499,7 +499,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
     ],
 
     home_cta2_h2: 'Ready to study smarter?',
-    home_cta2_desc: 'Join thousands of students and developers using LofiSpace every day.',
+    home_cta2_desc: 'One tab, no sign-up: your study room is ready whenever you are.',
     home_cta2_btn: 'Open Free Workspace →',
     home_cta2_tagline: 'No account · No payment · Forever free',
 
@@ -733,7 +733,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
     ],
 
     home_cta2_h2: 'Sẵn sàng học thông minh hơn?',
-    home_cta2_desc: 'Hàng ngàn học sinh và lập trình viên đang dùng LofiSpace mỗi ngày.',
+    home_cta2_desc: 'Một tab, không cần đăng ký: phòng học luôn sẵn sàng khi bạn cần.',
     home_cta2_btn: 'Mở Workspace Miễn Phí →',
     home_cta2_tagline: 'Không tài khoản · Không thanh toán · Miễn phí mãi',
 

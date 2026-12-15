@@ -4,6 +4,7 @@ import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
+import { EmbedThis } from '@/components/seo/EmbedThis'
 
 export const metadata: Metadata = {
   title: 'Anime Study Room — Japanese Aesthetic Study Space',
@@ -118,6 +119,7 @@ export default function AnimeStudyRoomPage() {
             </Link>
           </div>
           <WorkspacePreview name="anime" href={workspaceUrl} alt="Anime study room: a cosy lofi bedroom scene with Pomodoro timer and to-do list" label="Enter the anime room" priority />
+          <EmbedThis src={workspaceUrl} creditHref="/anime-study-room" creditText="Anime study room" />
         </div>
 
         {/* Preset features */}

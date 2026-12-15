@@ -5,6 +5,7 @@ import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
+import { EmbedThis } from '@/components/seo/EmbedThis'
 
 export const metadata: Metadata = {
   title: 'Study Room Online — Free Aesthetic Lofi Study Room (No Sign-Up)',
@@ -117,6 +118,7 @@ export default function OnlineStudyRoomPage() {
             </Link>
           </div>
           <WorkspacePreview name="study-room" href={workspaceUrl} alt="Online study room with a café street scene, Pomodoro timer, to-do list and lofi music controls" label="Open the study room" priority />
+          <EmbedThis src={workspaceUrl} creditHref="/online-study-room" creditText="Online study room" />
         </div>
 
         {/* Feature grid */}
@@ -177,7 +179,7 @@ export default function OnlineStudyRoomPage() {
         <div className="mb-16 rounded-2xl bg-gradient-to-r from-violet-900/40 to-violet-800/20 border border-violet-500/25 p-10 text-center">
           <h2 className="mb-3 text-2xl font-bold text-white">Ready to focus?</h2>
           <p className="mb-6 text-white/55">
-            Join thousands of students studying with LofiSpace every day.
+            One tab, no account, no download: your study room is ready whenever you are.
           </p>
           <Link
             href={workspaceUrl}

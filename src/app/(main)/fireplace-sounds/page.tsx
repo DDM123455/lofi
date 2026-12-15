@@ -5,7 +5,7 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 
 export const metadata: Metadata = {
-  title: 'Fireplace Sounds for Focus & Relaxation — Free Online',
+  title: 'Fireplace Sounds — Crackling Fire Ambience (Free)',
   description:
     'Free fireplace sounds online — crackling fire and cosy hearth ambience for studying and relaxation. Mix with lofi music. No sign-up.',
   keywords: [

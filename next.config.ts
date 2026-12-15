@@ -80,6 +80,13 @@ const nextConfig: NextConfig = {
         destination: 'https://www.focusworkspace.app/:path*',
         permanent: true,
       },
+      // Old unhashed blog preview-image URLs (printed in JSON-LD before /blog-og existed) 404'd
+      // and sit in Search Console as "Not found". Point them at the stable copy.
+      {
+        source: '/blog/:slug/opengraph-image',
+        destination: '/blog-og/:slug',
+        permanent: true,
+      },
       // Phase 1: /embed → /workspace (308 permanent, preserves query params)
       {
         source: '/embed',

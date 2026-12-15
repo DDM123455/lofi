@@ -51,6 +51,7 @@ export function MinuteTimer({ minutes }: { minutes: number }) {
   const [ambient, setAmbient] = useState<Ambient[]>([])
   const [ambVol, setAmbVol] = useState(0.5)
   const [lofi, setLofi] = useState(false)
+  const [completed, setCompleted] = useState(false)          // a countdown ran to zero on this page
 
   const running = endsAt != null
   const started = running || remaining !== duration || ringing
@@ -90,6 +91,7 @@ export function MinuteTimer({ minutes }: { minutes: number }) {
   const finish = useCallback(() => {
     if (ringingRef.current) return
     ringingRef.current = true
+    setCompleted(true)
     setEndsAt(null)
     setRemaining(0)
     setRinging(true)
@@ -156,6 +158,7 @@ export function MinuteTimer({ minutes }: { minutes: number }) {
 
   const start = useCallback(() => {
     if (ringingRef.current) return
+    setCompleted(false)
     const secs = remaining > 0 ? remaining : duration
     arm(secs)
     setRemaining(secs)
@@ -178,6 +181,7 @@ export function MinuteTimer({ minutes }: { minutes: number }) {
 
   const reset = useCallback(() => {
     cancelAlarm()
+    setCompleted(false)
     ringingRef.current = false
     setRinging(false)
     setEndsAt(null)
@@ -326,6 +330,17 @@ export function MinuteTimer({ minutes }: { minutes: number }) {
         </div>
         {!big && <p className="mt-3 hidden text-xs text-white/30 sm:block">Space start / pause · R reset · F fullscreen</p>}
       </div>
+
+      {/* Finished: most visitors leave here. Offer the next step instead of an empty page. */}
+      {completed && !ringing && (
+        <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-violet-400/25 bg-violet-500/[0.08] p-5 text-center sm:flex-row sm:text-left" data-timer-next>
+          <p className="flex-1 text-sm text-white/75">
+            <strong className="block text-base text-white">Done. Keep the momentum?</strong>
+            Start a 25-minute focus session in the lofi study room: music, rain and a Pomodoro timer that tracks your streak.
+          </p>
+          <Link href="/workspace?pom=1&clk=1&pw=25&at=rain:45" className="shrink-0 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-500">Open the study room →</Link>
+        </div>
+      )}
 
       {/* Settings: alarm + sounds. Fixed heights, so loading saved prefs never shifts the page. */}
       <div className="mt-4 grid gap-3 sm:grid-cols-2">

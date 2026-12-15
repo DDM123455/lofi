@@ -5,7 +5,7 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 
 export const metadata: Metadata = {
-  title: 'Rain Sounds for Studying & Focus — Free Online',
+  title: 'Rain Sounds for Studying & Sleep — Free Mixer',
   description:
     'Free rain sounds for studying, working, and sleeping. Combine rain with lofi music and ambient sounds in our interactive mixer. No sign-up.',
   keywords: [

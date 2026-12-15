@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { BG_PRESETS } from '@/lib/backgrounds'
 import { LOFI_STREAMS } from '@/lib/lofiStreams'
+import { embedHtml } from '@/lib/embedCode'
 
 const BASE = 'https://www.focusworkspace.app'
 
@@ -44,7 +45,7 @@ export function EmbedGenerator() {
   // iframe target: it's the only route with ALLOWALL frame headers set in next.config.ts
   const embedPath = `/workspace?${query}`
   const embedUrl = `${BASE}${embedPath}`
-  const embedCode = `<iframe src="${embedUrl.replaceAll('&', '&amp;')}" width="400" height="300" style="border:0;border-radius:12px" allow="autoplay" loading="lazy" title="LofiSpace workspace"></iframe>`
+  const embedCode = embedHtml(embedUrl, { href: '/online-study-room', text: 'Lofi study room' })
 
   const copy = async (format: 'url' | 'html') => {
     try {
@@ -172,8 +173,9 @@ export function EmbedGenerator() {
           <p className="mt-2 text-sm text-white/65">In Notion, type <code>/embed</code>, select Embed, then paste the URL.</p>
           <details className="mt-4 text-sm text-white/65">
             <summary className="cursor-pointer py-2">HTML iframe for websites</summary>
-            <textarea aria-label="HTML iframe" readOnly value={embedCode} onFocus={event => event.currentTarget.select()} className="w-full rounded-lg border border-white/10 bg-[#0a0912] p-3 font-mono text-xs text-violet-200" />
+            <textarea aria-label="HTML iframe" readOnly rows={5} value={embedCode} onFocus={event => event.currentTarget.select()} className="w-full rounded-lg border border-white/10 bg-[#0a0912] p-3 font-mono text-xs text-violet-200" />
             <button type="button" onClick={() => copy('html')} className="mt-2 rounded-full border border-white/20 px-4 py-2 text-white">Copy HTML iframe</button>
+            <p className="mt-2 text-xs text-white/45">The small credit line under the player is optional, but keeping it is how a free tool like this gets found.</p>
           </details>
           <p role="status" className="mt-2 text-sm text-violet-200">{feedback?.url === embedUrl ? feedback.message : ''}</p>
         </div>

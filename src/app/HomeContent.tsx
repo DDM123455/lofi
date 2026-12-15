@@ -65,8 +65,14 @@ export function HomeContent({ latestPosts }: { latestPosts: BlogPostCard[] }) {
               </Link>
             </div>
             <p className="mt-6 text-sm text-white/25">{t.home_cta_tagline}</p>
-            <p className="mt-3 text-sm">
-              <Link href="/timers" className="text-white/45 underline-offset-4 hover:text-white hover:underline">⏱️ Online timers</Link>
+            {/* Contextual links from the strongest page: most /N-minute-timer pages were "discovered,
+                not indexed" (GSC, Dec 2026) with only a sitewide footer link pointing at them. */}
+            <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-white/45">
+              <Link href="/timers" className="underline-offset-4 hover:text-white hover:underline">⏱️ Online timers</Link>
+              <span aria-hidden>·</span>
+              {[5, 10, 15, 20, 25, 30, 45, 60].map(m => (
+                <Link key={m} href={`/${m}-minute-timer`} className="underline-offset-4 hover:text-white hover:underline">{m} min</Link>
+              ))}
             </p>
             <WorkspacePreview name="study-room" href="/workspace" alt="LofiSpace workspace: café street scene with clock, Pomodoro timer, to-do list and music dock" label={t.home_cta_open.replace(/\s*→\s*$/, '')} priority />
           </div>

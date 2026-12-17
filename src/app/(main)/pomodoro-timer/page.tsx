@@ -4,6 +4,7 @@ import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: { absolute: 'Pomodoro Timer with Lofi Music, Free Online | LofiSpace' },
@@ -135,6 +136,7 @@ export default function PomodoroTimerPage() {
               See Study Rooms
             </Link>
           </div>
+          <LandingSoundBar />
         </div>
 
         {/* How it works */}

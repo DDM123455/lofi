@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'ADHD Focus Room — Free Study Space with Brown Noise & Lofi',
@@ -150,6 +151,7 @@ export default function AdhdFocusRoomPage() {
               Deep Work Room
             </Link>
           </div>
+          <LandingSoundBar />
         </div>
 
         {/* Why sounds help ADHD */}

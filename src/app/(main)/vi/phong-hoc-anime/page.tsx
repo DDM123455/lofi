@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Phòng Học Anime — Không Gian Học Bài Phong Cách Nhật Bản',
@@ -126,6 +127,7 @@ export default function PhongHocAnimePage() {
               Xem Tất Cả Scene
             </Link>
           </div>
+          <LandingSoundBar lang="vi" />
         </div>
 
         {/* Preset features */}

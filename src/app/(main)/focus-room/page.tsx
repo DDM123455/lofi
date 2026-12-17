@@ -5,6 +5,7 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { EmbedThis } from '@/components/seo/EmbedThis'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: { absolute: 'Focus Room: Free Online Room to Focus & Study | LofiSpace' },
@@ -116,6 +117,7 @@ export default function FocusRoomPage() {
               All Scenes
             </Link>
           </div>
+          <LandingSoundBar />
           <WorkspacePreview name="focus" href={workspaceUrl} alt="Focus room: rainy study corner scene with a Pomodoro timer and to-do list" label="Enter the focus room" priority />
           <EmbedThis src={workspaceUrl} creditHref="/focus-room" creditText="Focus room" />
         </div>

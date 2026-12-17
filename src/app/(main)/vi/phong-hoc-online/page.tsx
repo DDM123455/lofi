@@ -4,6 +4,7 @@ import { STUDY_ROOM_HREFLANG } from '@/lib/studyRoomLocales'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Phòng Học Online Miễn Phí — Không Gian Học Ảo Cùng Nhạc Lofi & Pomodoro',
@@ -110,6 +111,7 @@ export default function PhongHocOnlinePage() {
               Xem Đồng Hồ Pomodoro
             </Link>
           </div>
+          <LandingSoundBar lang="vi" />
         </div>
 
         {/* Section 1 */}

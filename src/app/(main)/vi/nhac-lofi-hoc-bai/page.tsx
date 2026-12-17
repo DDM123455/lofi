@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Nhạc Lofi Học Bài Miễn Phí — Nghe Trực Tuyến Giúp Tập Trung',
@@ -113,6 +114,7 @@ export default function NhacLofiHocBaiPage() {
               Kết Hợp Với Pomodoro
             </Link>
           </div>
+          <LandingSoundBar lang="vi" />
         </div>
 
         {/* Section 1 */}

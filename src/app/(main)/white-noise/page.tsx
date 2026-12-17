@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Free White Noise Online — Focus, Study & Sleep',
@@ -147,6 +148,7 @@ export default function WhiteNoisePage() {
               Try Brown Noise
             </Link>
           </div>
+          <LandingSoundBar />
         </div>
 
         {/* Noise types comparison */}

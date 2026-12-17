@@ -6,6 +6,7 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { EmbedThis } from '@/components/seo/EmbedThis'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Study Room Online — Free Aesthetic Lofi Study Room (No Sign-Up)',
@@ -117,6 +118,7 @@ export default function OnlineStudyRoomPage() {
               Browse Scenes
             </Link>
           </div>
+          <LandingSoundBar />
           <WorkspacePreview name="study-room" href={workspaceUrl} alt="Online study room with a café street scene, Pomodoro timer, to-do list and lofi music controls" label="Open the study room" priority />
           <EmbedThis src={workspaceUrl} creditHref="/online-study-room" creditText="Online study room" />
         </div>

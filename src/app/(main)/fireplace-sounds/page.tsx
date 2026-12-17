@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: { absolute: 'Fireplace Sounds Free: Crackling Fire for Study | LofiSpace' },
@@ -123,6 +124,7 @@ export default function FireplaceSoundsPage() {
               All Ambient Sounds
             </Link>
           </div>
+          <LandingSoundBar stream="lofi4" />
         </div>
 
         {/* Vibes */}

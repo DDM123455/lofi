@@ -4,6 +4,7 @@ import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Đồng Hồ Tập Trung Với Âm Thanh Nền — Pomodoro Kết Hợp Âm Thanh Đa Lớp',
@@ -116,6 +117,7 @@ export default function DongHoTapTrungAmThanhPage() {
               Xem Tất Cả Âm Thanh
             </Link>
           </div>
+          <LandingSoundBar lang="vi" />
         </div>
 
         <section className="mb-16">

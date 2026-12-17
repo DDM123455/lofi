@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: { absolute: 'Rain Sounds Online: Free Rain for Studying | LofiSpace' },
@@ -128,6 +129,7 @@ export default function RainSoundsPage() {
               All Ambient Sounds
             </Link>
           </div>
+          <LandingSoundBar />
         </div>
 
         {/* Rain types */}

@@ -5,6 +5,7 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { EmbedThis } from '@/components/seo/EmbedThis'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: { absolute: 'Study With Me Online, Free: Lofi Room + Pomodoro | LofiSpace' },
@@ -145,6 +146,7 @@ export default function StudyWithMePage() {
               Browse Study Rooms
             </Link>
           </div>
+          <LandingSoundBar />
           <WorkspacePreview name="study-room" href={workspaceUrl} alt="Study with me online: café street scene with a Pomodoro timer, to-do list and lofi music" label="Start studying now" priority />
           <EmbedThis src={workspaceUrl} creditHref="/study-with-me" creditText="Study with me room" />
         </div>

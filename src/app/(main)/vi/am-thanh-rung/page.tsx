@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Âm Thanh Rừng Miễn Phí — Tập Trung & Thư Giãn Cùng Thiên Nhiên',
@@ -123,6 +124,7 @@ export default function AmThanhRungPage() {
               Xem Tất Cả Âm Thanh Nền
             </Link>
           </div>
+          <LandingSoundBar lang="vi" lead="forest" stream="lofi4" />
         </div>
 
         {/* Scene types */}

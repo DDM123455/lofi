@@ -679,15 +679,21 @@ export function EmbedClient() {
     document.documentElement.lang=lang
     return ()=>{ document.documentElement.lang=prev||'en' }
   },[lang])
-  // Show onboarding tip on first visit, auto-dismiss after 6s
+  // Show onboarding tip on first visit, auto-dismiss after 6s. Only once the visitor has tapped
+  // "Tap to start" (before that the overlay is the one thing to do), and on phones only after the
+  // YouTube card has peeked and faded, since both sit just above the dock there.
   useEffect(()=>{
+    if(!started)return
     // Storage can throw (blocked in a cross-site iframe, e.g. a Notion embed in a private
     // window); an uncaught throw here would take the whole workspace down.
     try{ if(localStorage.getItem('lofispace-onboarded'))return }catch{ return }
-    const show=setTimeout(()=>setShowOnboard(true),1800)
-    const hide=setTimeout(()=>{setShowOnboard(false);try{localStorage.setItem('lofispace-onboarded','1')}catch{/* storage blocked */}},7800)
+    const delay=mob?YT_PEEK_MS+YT_FADE_MS+400:1800
+    const show=setTimeout(()=>setShowOnboard(true),delay)
+    const hide=setTimeout(()=>{setShowOnboard(false);try{localStorage.setItem('lofispace-onboarded','1')}catch{/* storage blocked */}},delay+6000)
     return()=>{clearTimeout(show);clearTimeout(hide)}
-  },[])
+  // mob is read once when the visitor starts; a later resize must not replay the tip
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[started])
 
   // Pre-build the YT player silently (no sound) so first play only needs playVideo().
   useEffect(()=>{
@@ -1505,7 +1511,7 @@ export function EmbedClient() {
       <div aria-label={ytCard?t.music_now_playing:undefined} onMouseEnter={()=>setYtHover(true)} onMouseLeave={()=>setYtHover(false)} style={ytNeedsTap
         ?{position:'fixed',left:'50%',bottom:YT_TAP_BOTTOM,transform:'translateX(-50%)',width:`min(${YT_W}px, calc(100vw - 24px))`,height:YT_H,zIndex:13,borderRadius:14,overflow:'hidden',boxShadow:'0 14px 40px rgba(0,0,0,.55)',outline:`2px solid ${accent}`}
         :ytCard
-        ?{opacity:ytPeek==='fade'?0.02:1,transition:`opacity ${YT_FADE_MS}ms ease`,pointerEvents:ytPeek==='fade'?'none':undefined,position:'fixed',zIndex:9,...(mob?{top:64,left:'50%',transform:'translateX(-50%)'}:{bottom:zen?16:YT_TAP_BOTTOM,left:16}),width:`min(${YT_W}px, calc(100vw - 24px))`,height:YT_H,borderRadius:14,overflow:'hidden',background:'#000',border:'1px solid var(--border)',boxShadow:'0 14px 40px rgba(0,0,0,.45)'}
+        ?{opacity:ytPeek==='fade'?0.02:1,transition:`opacity ${YT_FADE_MS}ms ease`,pointerEvents:ytPeek==='fade'?'none':undefined,position:'fixed',zIndex:9,...(mob?{bottom:YT_TAP_BOTTOM,left:'50%',transform:'translateX(-50%)'}:{bottom:zen?16:YT_TAP_BOTTOM,left:16}),width:`min(${YT_W}px, calc(100vw - 24px))`,height:YT_H,borderRadius:14,overflow:'hidden',background:'#000',border:'1px solid var(--border)',boxShadow:'0 14px 40px rgba(0,0,0,.45)'}
         :{position:'fixed',left:-(YT_W+40),top:0,width:YT_W,height:YT_H,pointerEvents:'none'}}><div ref={ytRef} style={{width:'100%',height:'100%'}}/></div>
 
       {/* Focus-mode UI. `display:contents` keeps the existing absolute layout untouched; in Come
@@ -2131,7 +2137,7 @@ export function EmbedClient() {
           go straight to Come Home without starting the focus audio first. ── */}
       <div role="radiogroup" aria-label={t.mode_switch_label} style={{position:'fixed',top:14,...(mob?{right:12}:{left:'50%',transform:'translateX(-50%)'}),zIndex:11,display:'flex',gap:2,padding:4,borderRadius:999,...glassPanel,boxShadow:'0 10px 30px rgba(0,0,0,.3)'}}>
         <button role="radio" aria-checked style={{display:'flex',alignItems:'center',gap:6,padding:mob?'6px 10px':'7px 14px',border:'none',borderRadius:999,background:accentSoft,color:accent,fontSize:12.5,fontWeight:600,cursor:'default',fontFamily:'inherit'}}>
-          <span aria-hidden>☀️</span>{mob?<span className="lf-sr">{t.mode_focus}</span>:t.mode_focus}
+          <span aria-hidden>☀️</span>{mob&&vw<380?<span className="lf-sr">{t.mode_focus}</span>:t.mode_focus}
         </button>
         <button role="radio" aria-checked={false} onClick={enterHome} style={{display:'flex',alignItems:'center',gap:6,padding:mob?'6px 11px':'7px 14px',border:'none',borderRadius:999,background:'transparent',color:'#f3c49b',fontSize:12.5,fontWeight:600,cursor:'pointer',fontFamily:'inherit'}}>
           <span aria-hidden>🌙</span>{t.mode_home}
@@ -2487,7 +2493,7 @@ export function EmbedClient() {
 
 
       {/* ── Onboarding tip (first visit only) ── */}
-      {showOnboard&&!ytNeedsTap&&(
+      {showOnboard&&started&&!ytNeedsTap&&!(mob&&ytCard)&&(
         <div onClick={dismissOnboard} style={{position:'fixed',bottom:mob?76:96,left:'50%',zIndex:30,cursor:'pointer',animation:'onboardIn 0.35s ease forwards',pointerEvents:'all'}}>
           <div style={{display:'flex',alignItems:'center',gap:10,padding:'10px 16px',borderRadius:14,background:'rgba(20,17,40,0.92)',backdropFilter:'blur(16px)',WebkitBackdropFilter:'blur(16px)',border:`1px solid ${accent}55`,boxShadow:`0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px ${accent}22`,whiteSpace:'nowrap',maxWidth:'calc(100vw - 32px)'}}>
             <span style={{fontSize:18,flexShrink:0}}>🎵</span>
@@ -2554,7 +2560,7 @@ export function EmbedClient() {
       {home&&<ComeHome audio={homeAudio} lang={lang} onExit={exitHome} setBackdrop={setBackdrop} addTodos={addTodos}/>}
 
       {/* ── Retention: welcome back (returning visits), post-pomodoro nudge, daily reminder ── */}
-      {mounted&&<WelcomeBack key={mode} surface={home?'home':'focus'} top={home?(mob?64:70):(mob?60:66)}/>}
+      {mounted&&(started||home)&&<WelcomeBack key={mode} surface={home?'home':'focus'} top={home?(mob?64:70):(mob?60:66)}/>}
       {nudge&&!home&&!zen&&(
         <div style={{position:'fixed',zIndex:21,...(mob?{left:'50%',bottom:76,transform:'translateX(-50%)'}:{right:20,bottom:108})}}>
           <NudgeCard surface="focus" early={nudgeEarly} onClose={()=>setNudge(false)}/>

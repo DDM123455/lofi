@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Coding Music for Programmers — Focus Beats & Synthwave',
@@ -122,6 +123,7 @@ export default function CodingMusicPage() {
               Coding Room
             </Link>
           </div>
+          <LandingSoundBar stream="lofi2" />
         </div>
 
         {/* Moods */}

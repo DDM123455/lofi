@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Lofi Study Website — Free Focus Website for Studying',
@@ -168,6 +169,7 @@ export default function WebsiteForStudyingPage() {
               Browse Study Scenes
             </Link>
           </div>
+          <LandingSoundBar />
         </div>
 
         {/* Features */}

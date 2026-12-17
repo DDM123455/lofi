@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Free Lofi Music Online — Study, Focus & Chill',
@@ -151,6 +152,7 @@ export default function LofiMusicPage() {
               Ambient Sounds Mixer
             </Link>
           </div>
+          <LandingSoundBar />
         </div>
 
         {/* Genres */}

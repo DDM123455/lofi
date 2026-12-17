@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Nhạc Tập Trung Miễn Phí — Không Lời, Không Xao Nhãng',
@@ -164,6 +165,7 @@ export default function NhacTapTrungPage() {
               Nhạc Lofi Học Bài
             </Link>
           </div>
+          <LandingSoundBar lang="vi" />
         </div>
 
         {/* Music types */}

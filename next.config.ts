@@ -47,15 +47,18 @@ const withBundleAnalyzer = createBundleAnalyzer({
 //   allowing https: broadly avoids an ever-growing thumbnail/ad-image allowlist.
 // - font-src: Geist is self-hosted via next/font; the workspace pulls Outfit/Space Grotesk
 //   from Google Fonts (see above).
+// - https://static.cloudflareinsights.com (script-src) and https://cloudflareinsights.com
+//   (connect-src): Cloudflare Web Analytics beacon, injected by Cloudflare at the edge.
+//   It is blocked without these; /workspace has no script-src and already loads it.
 // - object-src 'none', base-uri 'self': standard hardening, nothing in the app needs plugins
 //   or dynamic <base> rewriting.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://www.youtube.com https://s.ytimg.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://www.youtube.com https://s.ytimg.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: https:",
   "media-src 'self' https: blob:",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://www.google.com https://*.analytics.google.com https://api.open-meteo.com https://nominatim.openstreetmap.org",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://www.google.com https://*.analytics.google.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://cloudflareinsights.com",
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
   "font-src 'self' https://fonts.gstatic.com",
   "object-src 'none'",

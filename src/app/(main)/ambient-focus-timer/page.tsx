@@ -4,6 +4,7 @@ import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: 'Ambient Focus Timer — Pomodoro Timer with Layered Ambient Sound',
@@ -114,6 +115,7 @@ export default function AmbientFocusTimerPage() {
               Browse All Sounds
             </Link>
           </div>
+          <LandingSoundBar />
         </div>
 
         <section className="mb-16">

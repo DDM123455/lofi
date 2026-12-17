@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
   title: { absolute: 'Tiếng Mưa Học Bài Chill, Không Quảng Cáo | LofiSpace' },
@@ -113,6 +114,7 @@ export default function TiengMuaHocBaiPage() {
               Thử Tiếng Ồn Trắng
             </Link>
           </div>
+          <LandingSoundBar lang="vi" />
         </div>
 
         {/* Section 1 */}

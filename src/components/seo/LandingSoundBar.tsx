@@ -44,7 +44,7 @@ const LABELS: Record<Lang, Record<SoundId | 'lofi' | 'title' | 'volume' | 'playe
   },
   ru: {
     rain: 'Дождь', cafe: 'Кафе', fire: 'Камин', thunder: 'Гром', forest: 'Лес', wind: 'Ветер', city: 'Город', wave: 'Морские волны',
-    lofi: 'Lofi-музыка', title: 'Нажмите на звук, чтобы слушать прямо здесь', volume: 'Громкость', player: 'Lofi-музыка онлайн',
+    lofi: 'Lofi-музыка', title: 'Нажмите на звук — он заиграет прямо здесь', volume: 'Громкость', player: 'Lofi-музыка онлайн',
   },
   ja: {
     rain: '雨', cafe: 'カフェ', fire: '暖炉', thunder: '雷', forest: '森', wind: '風', city: '街', wave: '波の音',
@@ -52,11 +52,11 @@ const LABELS: Record<Lang, Record<SoundId | 'lofi' | 'title' | 'volume' | 'playe
   },
   ko: {
     rain: '빗소리', cafe: '카페', fire: '벽난로', thunder: '천둥', forest: '숲', wind: '바람', city: '도시', wave: '파도',
-    lofi: 'Lofi 음악', title: '소리를 누르면 여기서 바로 재생돼요', volume: '볼륨', player: 'Lofi 음악 라이브',
+    lofi: '로파이 음악', title: '소리를 누르면 여기서 바로 재생돼요', volume: '볼륨', player: '로파이 음악 라이브',
   },
   zh: {
     rain: '雨声', cafe: '咖啡馆', fire: '壁炉', thunder: '雷声', forest: '森林', wind: '风声', city: '城市', wave: '海浪',
-    lofi: 'Lofi 音乐', title: '点一下声音，直接在这里播放', volume: '音量', player: 'Lofi 音乐直播',
+    lofi: 'Lofi 音乐', title: '点击任意声音，直接在本页播放', volume: '音量', player: 'Lofi 音乐直播',
   },
   id: {
     rain: 'Hujan', cafe: 'Kafe', fire: 'Perapian', thunder: 'Petir', forest: 'Hutan', wind: 'Angin', city: 'Kota', wave: 'Ombak',
@@ -64,7 +64,7 @@ const LABELS: Record<Lang, Record<SoundId | 'lofi' | 'title' | 'volume' | 'playe
   },
   th: {
     rain: 'เสียงฝน', cafe: 'คาเฟ่', fire: 'เตาผิง', thunder: 'ฟ้าร้อง', forest: 'ป่า', wind: 'ลม', city: 'เมือง', wave: 'คลื่นทะเล',
-    lofi: 'เพลง Lofi', title: 'แตะเสียงเพื่อเล่นที่นี่', volume: 'ระดับเสียง', player: 'เพลง Lofi สด',
+    lofi: 'เพลงโลไฟ', title: 'แตะเพื่อฟังเสียงได้ที่นี่เลย', volume: 'ระดับเสียง', player: 'ถ่ายทอดสดเพลงโลไฟ',
   },
 }
 

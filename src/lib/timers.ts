@@ -20,6 +20,9 @@ export interface TimerInfo {
   /** Page-specific questions; shared ones are appended by `timerFaq`. */
   faq: TimerFaq[]
   emoji: string
+  /** Search title / meta description for this timer only (else the shared pattern below). */
+  seoTitle?: string
+  seoDescription?: string
 }
 
 export type TimerGroup = 'short' | 'medium' | 'long'
@@ -44,8 +47,12 @@ export function timerAlternates(m: number): Record<string, string> {
   return langs
 }
 
-export const timerTitle = (m: number) => `${m} Minute Timer – Free Countdown with Alarm | LofiSpace`
+// A timer can carry its own search title/description (seoTitle/seoDescription); the rest use the pattern.
+export const timerTitle = (m: number) =>
+  TIMERS.find(t => t.minutes === m)?.seoTitle ?? `${m} Minute Timer – Free Countdown with Alarm | LofiSpace`
 export const timerDescription = (m: number) => {
+  const own = TIMERS.find(t => t.minutes === m)?.seoDescription
+  if (own) return own
   // Each page leads with its own tagline: the descriptions used to differ only by the number.
   const tagline = TIMERS.find(t => t.minutes === m)?.tagline ?? ''
   const lead = `Free ${m} minute timer with alarm. ${tagline}`.trim()
@@ -387,6 +394,8 @@ export const TIMERS: TimerInfo[] = [
   },
   {
     minutes: 20, emoji: '🌿',
+    seoTitle: '20 Minute Timer with Alarm: Free Online Countdown | LofiSpace',
+    seoDescription: 'Free 20 minute timer with alarm: an online countdown that keeps running in background tabs, with fullscreen digits and optional lofi or rain sounds.',
     tagline: 'A full nap, a full workout, a full focus block.',
     intro: 'Twenty minutes is one of the most practical timer lengths: the top of the power-nap range, a full workout or yoga session, and a focus block that works well with the 20-20-20 eye rule (every 20 minutes, look 20 feet away for 20 seconds).',
     uses: [

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { Music2 } from 'lucide-react'
 import { SupportButton } from '@/components/support/SupportButton'
 import { FooterLanguages } from './FooterLanguages'

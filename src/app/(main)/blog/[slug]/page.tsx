@@ -28,15 +28,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {}
   const url = `https://www.focusworkspace.app/blog/${post.slug}`
   const title = post.seoTitle ?? post.title
+  const description = post.seoDescription ?? post.excerpt
   return {
     // The layout template appends " | LofiSpace". Skip it when the title already names the
     // brand or is long enough that the suffix would only get truncated in search results.
     title: /lofispace/i.test(title) || title.length > 48 ? { absolute: title } : title,
-    description: post.excerpt,
+    description,
     alternates: { canonical: url },
     openGraph: {
       title,
-      description: post.excerpt,
+      description,
       url,
       type: 'article',
       publishedTime: post.publishedAt,
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     twitter: {
       card: 'summary_large_image',
       title,
-      description: post.excerpt,
+      description,
     },
   }
 }

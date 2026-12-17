@@ -7,9 +7,9 @@ import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { EmbedThis } from '@/components/seo/EmbedThis'
 
 export const metadata: Metadata = {
-  title: 'Study With Me Online (Free) — Lofi Room & Timer',
+  title: { absolute: 'Study With Me Online, Free: Lofi Room + Pomodoro | LofiSpace' },
   description:
-    'Like a study-with-me video you can control: pick a cosy scene, play lofi or rain, and start a Pomodoro timer. Free, no camera, no sign-up.',
+    'Study with me online for free: pick a cosy scene, play lofi or rain and start a Pomodoro timer. No camera, no sign-up, just open the room and focus.',
   keywords: [
     'study with me', 'study with me online', 'study with me free', 'virtual study buddy',
     'online study session', 'study together online', 'body doubling for studying',

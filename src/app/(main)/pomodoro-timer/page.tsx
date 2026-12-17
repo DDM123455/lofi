@@ -6,9 +6,9 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 
 export const metadata: Metadata = {
-  title: 'Pomodoro Timer with Music — Free Online',
+  title: { absolute: 'Pomodoro Timer with Lofi Music, Free Online | LofiSpace' },
   description:
-    'Free online Pomodoro timer with lofi music, ambient sounds, XP rewards and streak tracking. 25-minute sessions with breaks. No sign-up.',
+    'Free online Pomodoro timer with lofi music and ambient sounds: 25-minute focus sessions with breaks, XP and streak tracking. No sign-up needed.',
   keywords: [
     'pomodoro timer', 'pomodoro timer online', 'free pomodoro timer', 'pomodoro technique',
     'study timer', 'focus timer', 'pomodoro with music', 'pomodoro app', 'pomodoro clock',

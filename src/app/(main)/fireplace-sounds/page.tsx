@@ -5,9 +5,9 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 
 export const metadata: Metadata = {
-  title: 'Fireplace Sounds — Crackling Fire Ambience (Free)',
+  title: { absolute: 'Fireplace Sounds Free: Crackling Fire for Study | LofiSpace' },
   description:
-    'Free fireplace sounds online — crackling fire and cosy hearth ambience for studying and relaxation. Mix with lofi music. No sign-up.',
+    'Free fireplace sounds: crackling fire ambience for studying and relaxing. Mix the fire with lofi music or rain and add a Pomodoro timer. No sign-up.',
   keywords: [
     'fireplace sounds', 'crackling fire sounds', 'fireplace ambience',
     'fireplace sounds for studying', 'crackling fireplace', 'fire sounds online',

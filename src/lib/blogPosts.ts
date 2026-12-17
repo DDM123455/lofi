@@ -16,6 +16,8 @@ export interface BlogPost {
   content: string // HTML string
   /** Optional <title>/OG title when it should differ from the on-page H1. */
   seoTitle?: string
+  /** Meta/OG description when it should differ from the excerpt shown on the blog index. */
+  seoDescription?: string
   /** Visible FAQ section at the end of the post, also emitted as FAQPage JSON-LD. */
   faq?: { q: string; a: string }[]
   /** Which end-of-post CTA to show. Defaults to the focus workspace. */
@@ -91,7 +93,8 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'best-lofi-music-for-studying',
     title: 'Best Lofi Music for Studying — 8 Genres Ranked by Focus Effect',
-    seoTitle: 'Best Lofi Music for Studying: 8 Genres Ranked (BPM + Free Player)',
+    seoTitle: 'Best Lofi Music for Studying: 8 Types + Ideal BPM',
+    seoDescription: 'Best lofi music for studying: 8 lofi types ranked by focus effect, the BPM range of each, how to pair lofi with ambient sounds and when to skip it.',
     playNow: { label: 'Play lofi music now — free, no sign-up', href: '/workspace' },
     excerpt: 'Not all lofi is equal when it comes to studying. Here are 8 lofi music genres ranked by their focus effect, BPM, and best use case — plus the science behind why it works.',
     author: 'LofiSpace Team',
@@ -671,7 +674,8 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'rain-sounds-for-studying',
     title: 'Do Rain Sounds Actually Help You Study? The Science Explained',
-    seoTitle: 'Do Rain Sounds Help You Study? Science + Free Rain Player',
+    seoTitle: 'Do Rain Sounds Help You Study? What Science Says',
+    seoDescription: 'Do rain sounds help you study? What rain does in your brain, why its steady sound masks distractions, how loud to play it and when it doesn\'t help.',
     playNow: { label: 'Play rain sounds now — free, no ads, no sign-up', href: '/workspace?at=rain:70&pom=1&clk=1' },
     excerpt: "Millions of students loop rain sounds during study sessions, but is it just a placebo? Here's what's actually happening in your brain when rain plays in the background.",
     author: 'LofiSpace Team',

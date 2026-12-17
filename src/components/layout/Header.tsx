@@ -1,6 +1,6 @@
 'use client'
 
-import Link from "next/link";
+import { IntentLink as Link } from '@/components/layout/IntentLink';
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { LanguageToggle } from "./LanguageToggle";

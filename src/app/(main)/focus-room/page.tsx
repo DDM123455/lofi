@@ -7,9 +7,9 @@ import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { EmbedThis } from '@/components/seo/EmbedThis'
 
 export const metadata: Metadata = {
-  title: 'Focus Room Online — Free, Lofi + Pomodoro',
+  title: { absolute: 'Focus Room: Free Online Room to Focus & Study | LofiSpace' },
   description:
-    'Step into a free online focus room: a calm scene, ambient sounds, lofi music and a Pomodoro timer in one tab. No sign-up, no camera — just start focusing.',
+    'A free online focus room: a calm scene, ambient sounds, lofi music and a Pomodoro timer in one tab. No sign-up, no camera. Open it and start studying.',
   keywords: [
     'focus room', 'deep focus', 'focus workspace online', 'pomodoro focus room',
     'concentration room', 'deep work workspace', 'flow state workspace', 'minimal study room',

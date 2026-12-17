@@ -5,9 +5,9 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 
 export const metadata: Metadata = {
-  title: 'Tiếng Mưa Học Bài Miễn Phí — Âm Thanh Mưa Rơi Giúp Tập Trung, Thư Giãn',
+  title: { absolute: 'Tiếng Mưa Học Bài Chill, Không Quảng Cáo | LofiSpace' },
   description:
-    'Nghe tiếng mưa học bài trực tuyến, miễn phí. Kết hợp tiếng mưa với nhạc lofi và đồng hồ Pomodoro để tập trung sâu hơn, thư giãn tinh thần khi học và làm việc.',
+    'Nghe tiếng mưa học bài chill, miễn phí, không quảng cáo: mưa rơi kết hợp nhạc lofi và đồng hồ Pomodoro ngay trên trình duyệt, không cần đăng ký.',
   keywords: [
     'tiếng mưa học bài', 'tiếng mưa tập trung', 'âm thanh mưa rơi', 'tiếng mưa thư giãn',
     'nghe tiếng mưa online', 'tiếng mưa để ngủ', 'rain sounds tiếng việt',

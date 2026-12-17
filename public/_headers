@@ -9,3 +9,48 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: public, max-age=86400
+
+# Static files below are served by Workers Static Assets without the Worker, so these rules (not
+# next.config.ts headers) set their caching. The default was max-age=0: every view re-asked
+# for each image. Names are not content-hashed, so days rather than "immutable".
+/previews/*
+  Cache-Control: public, max-age=2592000
+
+/logo.png
+  Cache-Control: public, max-age=604800
+/logo-192.png
+  Cache-Control: public, max-age=604800
+/logo-mark.png
+  Cache-Control: public, max-age=604800
+/icon-512.png
+  Cache-Control: public, max-age=604800
+/qr.png
+  Cache-Control: public, max-age=604800
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+# Copied from the build by scripts/static-routes.mjs (were served by the Worker).
+/icon.png
+  Cache-Control: public, max-age=604800
+/apple-icon.png
+  Cache-Control: public, max-age=604800
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+# Timer code: short, so a deploy reaches open tabs within the hour.
+/timer-worker.js
+  Cache-Control: public, max-age=3600
+
+# Chrome's private prefetch proxy and Android app links ask for these; they were 404s.
+/.well-known/traffic-advice
+  Content-Type: application/trafficadvice+json
+  Cache-Control: public, max-age=86400
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=86400

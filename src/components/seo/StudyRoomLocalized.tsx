@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { LangHtml } from '@/components/seo/LangHtml'
+import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 import { SITE_URL, STUDY_ROOM_HREFLANG, studyRoomLocale, type StudyRoomLocale } from '@/lib/studyRoomLocales'
 
 export function studyRoomMetadata(lang: StudyRoomLocale['lang']): Metadata {
@@ -53,6 +54,7 @@ export function StudyRoomLocalized({ lang }: { lang: StudyRoomLocale['lang'] }) 
             {l.cta} →
           </Link>
           <p className="mt-4 text-xs text-white/40">{l.fine}</p>
+          <LandingSoundBar lang={l.lang} />
         </section>
 
         <section className="mb-16" aria-labelledby="features">

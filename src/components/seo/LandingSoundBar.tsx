@@ -14,7 +14,7 @@ import type { SynthNode } from '@/lib/ambientSynth'
  * allowed by the site CSP's frame-src).
  */
 
-type Lang = 'en' | 'vi'
+type Lang = 'en' | 'vi' | 'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ja' | 'ko' | 'zh' | 'id' | 'th'
 type SoundId = 'rain' | 'cafe' | 'fire' | 'thunder' | 'forest' | 'wind' | 'city' | 'wave'
 
 const LABELS: Record<Lang, Record<SoundId | 'lofi' | 'title' | 'volume' | 'player', string>> = {
@@ -25,6 +25,46 @@ const LABELS: Record<Lang, Record<SoundId | 'lofi' | 'title' | 'volume' | 'playe
   vi: {
     rain: 'Mưa', cafe: 'Quán cà phê', fire: 'Lò sưởi', thunder: 'Sấm', forest: 'Rừng', wind: 'Gió', city: 'Phố', wave: 'Sóng biển',
     lofi: 'Nhạc lofi', title: 'Chạm để nghe ngay tại đây', volume: 'Âm lượng', player: 'Nhạc lofi trực tuyến',
+  },
+  es: {
+    rain: 'Lluvia', cafe: 'Cafetería', fire: 'Chimenea', thunder: 'Truenos', forest: 'Bosque', wind: 'Viento', city: 'Ciudad', wave: 'Olas',
+    lofi: 'Música lofi', title: 'Toca un sonido para escucharlo aquí', volume: 'Volumen', player: 'Música lofi en directo',
+  },
+  pt: {
+    rain: 'Chuva', cafe: 'Café', fire: 'Lareira', thunder: 'Trovão', forest: 'Floresta', wind: 'Vento', city: 'Cidade', wave: 'Ondas do mar',
+    lofi: 'Música lofi', title: 'Toque em um som para ouvir aqui', volume: 'Volume', player: 'Música lofi ao vivo',
+  },
+  fr: {
+    rain: 'Pluie', cafe: 'Café', fire: 'Cheminée', thunder: 'Tonnerre', forest: 'Forêt', wind: 'Vent', city: 'Ville', wave: 'Vagues',
+    lofi: 'Musique lofi', title: 'Touchez un son pour l’écouter ici', volume: 'Volume', player: 'Musique lofi en direct',
+  },
+  de: {
+    rain: 'Regen', cafe: 'Café', fire: 'Kamin', thunder: 'Donner', forest: 'Wald', wind: 'Wind', city: 'Stadt', wave: 'Meereswellen',
+    lofi: 'Lofi-Musik', title: 'Tippe auf einen Sound, um ihn hier zu hören', volume: 'Lautstärke', player: 'Lofi-Musik live',
+  },
+  ru: {
+    rain: 'Дождь', cafe: 'Кафе', fire: 'Камин', thunder: 'Гром', forest: 'Лес', wind: 'Ветер', city: 'Город', wave: 'Морские волны',
+    lofi: 'Lofi-музыка', title: 'Нажмите на звук, чтобы слушать прямо здесь', volume: 'Громкость', player: 'Lofi-музыка онлайн',
+  },
+  ja: {
+    rain: '雨', cafe: 'カフェ', fire: '暖炉', thunder: '雷', forest: '森', wind: '風', city: '街', wave: '波の音',
+    lofi: 'Lofi音楽', title: 'タップするとこのページで再生されます', volume: '音量', player: 'Lofi音楽ライブ配信',
+  },
+  ko: {
+    rain: '빗소리', cafe: '카페', fire: '벽난로', thunder: '천둥', forest: '숲', wind: '바람', city: '도시', wave: '파도',
+    lofi: 'Lofi 음악', title: '소리를 누르면 여기서 바로 재생돼요', volume: '볼륨', player: 'Lofi 음악 라이브',
+  },
+  zh: {
+    rain: '雨声', cafe: '咖啡馆', fire: '壁炉', thunder: '雷声', forest: '森林', wind: '风声', city: '城市', wave: '海浪',
+    lofi: 'Lofi 音乐', title: '点一下声音，直接在这里播放', volume: '音量', player: 'Lofi 音乐直播',
+  },
+  id: {
+    rain: 'Hujan', cafe: 'Kafe', fire: 'Perapian', thunder: 'Petir', forest: 'Hutan', wind: 'Angin', city: 'Kota', wave: 'Ombak',
+    lofi: 'Musik lofi', title: 'Ketuk suara untuk memutarnya di sini', volume: 'Volume', player: 'Musik lofi live',
+  },
+  th: {
+    rain: 'เสียงฝน', cafe: 'คาเฟ่', fire: 'เตาผิง', thunder: 'ฟ้าร้อง', forest: 'ป่า', wind: 'ลม', city: 'เมือง', wave: 'คลื่นทะเล',
+    lofi: 'เพลง Lofi', title: 'แตะเสียงเพื่อเล่นที่นี่', volume: 'ระดับเสียง', player: 'เพลง Lofi สด',
   },
 }
 

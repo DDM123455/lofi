@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { STUDY_ROOM_LOCALES } from '@/lib/studyRoomLocales'
 import { FooterTwin } from './FooterTwin'
 

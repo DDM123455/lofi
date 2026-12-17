@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { usePathname } from 'next/navigation'
 import { EN_TWINS, VI_TWINS } from '@/lib/viTwins'
 

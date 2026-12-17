@@ -5,9 +5,9 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 
 export const metadata: Metadata = {
-  title: 'Rain Sounds for Studying & Sleep — Free Mixer',
+  title: { absolute: 'Rain Sounds Online: Free Rain for Studying | LofiSpace' },
   description:
-    'Free rain sounds for studying, working, and sleeping. Combine rain with lofi music and ambient sounds in our interactive mixer. No sign-up.',
+    'Free rain sounds online for studying: mix rain with lofi music, café or thunder sounds and add a Pomodoro timer. Runs in your browser, no sign-up.',
   keywords: [
     'rain sounds', 'rain sounds for studying', 'rain sounds for focus', 'rain sounds online',
     'rain noise for studying', 'rainfall sounds', 'rain ambient', 'rain white noise',

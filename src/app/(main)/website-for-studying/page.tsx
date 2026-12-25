@@ -1,11 +1,11 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Lofi Study Website — Free Focus Website for Studying',
+  title: { absolute: 'Lofi Study Website: Free Focus Website & Backgrounds' },
   description:
     'A free lofi website for studying: study ambience scenes, lofi music, rain and café sounds plus a Pomodoro timer, all in one focus website. No sign-up.',
   keywords: [
@@ -211,6 +211,26 @@ export default function WebsiteForStudyingPage() {
           </div>
         </section>
 
+        <section className="mx-auto mb-16 max-w-2xl space-y-4 leading-relaxed text-white/60">
+          <h2 className="text-2xl font-bold text-white">A focus website with study backgrounds and ambience</h2>
+          <p>
+            People look for three different things when they search for a study website: something to look at,
+            something to listen to, and something to keep time. Here they share one tab.
+          </p>
+          <p>
+            <strong className="text-white/85">Backgrounds.</strong> Rainy streets, a lofi bedroom, a mountain cabin, a beach at night. They
+            loop slowly and quietly, and you can see them all in the <Link href="/scenes" className="text-violet-300 hover:text-violet-200">scene gallery</Link> or use your own video.
+          </p>
+          <p>
+            <strong className="text-white/85">Ambience.</strong> Mix rain, café murmur, fire, wind or waves, each with its own volume. If you like
+            studying in cafés, start with the <Link href="/coffee-shop-sounds" className="text-violet-300 hover:text-violet-200">coffee shop mix</Link>.
+          </p>
+          <p>
+            <strong className="text-white/85">Time.</strong> Use the Pomodoro timer in the room, or the <Link href="/study-timer" className="text-violet-300 hover:text-violet-200">study timer</Link> if you want a stopwatch
+            that logs each subject. For company, there is a <Link href="/study-with-me" className="text-violet-300 hover:text-violet-200">study with me room</Link>.
+          </p>
+        </section>
+
         {/* How to use */}
         <section className="mb-16">
           <h2 className="mb-6 text-2xl font-bold text-white text-center">How to Start Studying with LofiSpace</h2>
@@ -275,6 +295,10 @@ export default function WebsiteForStudyingPage() {
               { href: '/study-music', emoji: '🎧', title: 'Study Music', desc: 'Lofi beats for focus' },
               { href: '/rain-sounds', emoji: '🌧️', title: 'Rain Sounds', desc: 'Ambient rain for study' },
               { href: '/focus-room', emoji: '🎯', title: 'Focus Room', desc: 'Deep work preset' },
+              { href: '/focus-music', emoji: '🎹', title: 'Focus Music', desc: 'Instrumental, no lyrics' },
+              { href: '/study-timer', emoji: '⏱️', title: 'Study Timer', desc: 'Stopwatch by subject' },
+              { href: '/anime-pomodoro-timer', emoji: '🏮', title: 'Anime Pomodoro', desc: '25/5 over anime scenes' },
+              { href: '/adhd-focus-room', emoji: '⚡', title: 'ADHD Focus Room', desc: 'Short steps, brown noise' },
             ].map(p => (
               <Link
                 key={p.href}

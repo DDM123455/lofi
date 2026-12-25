@@ -15,6 +15,7 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  preload: false, // only small labels use it; preloading it delayed the main text on phones
 })
 
 const BASE = 'https://www.focusworkspace.app'

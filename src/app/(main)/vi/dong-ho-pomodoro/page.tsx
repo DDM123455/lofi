@@ -1,12 +1,15 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
-import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
+import { StudyTimer } from '@/components/timer/StudyTimer'
+import { VI_TIMER } from '@/lib/landings/en'
+import { LANDING_HREFLANG } from '@/lib/landings'
+import { LocalizedLinks } from '@/components/seo/LocalizedLinks'
 
 export const metadata: Metadata = {
-  title: 'Đồng Hồ Pomodoro Online Miễn Phí — Bộ Đếm Pomodoro Cho Học Tập & Công Việc',
+  title: { absolute: 'Đồng Hồ Pomodoro Online Miễn Phí, Có Nhạc Lofi' },
   description:
     'Đồng hồ Pomodoro online miễn phí, kết hợp nhạc lofi và tiếng mưa. Chu kỳ 25/5, 50/10 tuỳ chỉnh, có XP và streak để theo dõi tiến độ học tập, làm việc.',
   keywords: [
@@ -15,11 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.focusworkspace.app/vi/dong-ho-pomodoro',
-    languages: {
-      'en': 'https://www.focusworkspace.app/pomodoro-timer',
-      'vi': 'https://www.focusworkspace.app/vi/dong-ho-pomodoro',
-      'x-default': 'https://www.focusworkspace.app/pomodoro-timer',
-    },
+    languages: LANDING_HREFLANG.pomodoro,
   },
   openGraph: {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
@@ -100,6 +99,7 @@ export default function DongHoPomodoroPage() {
             và tiếng mưa. Mỗi phiên hoàn thành đều được ghi nhận XP và streak để bạn
             theo dõi thói quen học tập, làm việc mỗi ngày.
           </p>
+          <div className="mb-8"><StudyTimer t={VI_TIMER} scene="room" roomHref={workspaceUrl} /></div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={workspaceUrl}
@@ -114,7 +114,6 @@ export default function DongHoPomodoroPage() {
               Nghe Nhạc Lofi Học Bài
             </Link>
           </div>
-          <LandingSoundBar lang="vi" />
         </div>
 
         {/* Section 1 */}
@@ -203,7 +202,8 @@ export default function DongHoPomodoroPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/pomodoro-timer" />
+        <RelatedPagesVi current="/vi/dong-ho-pomodoro" />
+        <LocalizedLinks lang="vi" path="/vi/dong-ho-pomodoro" cluster={LANDING_HREFLANG.pomodoro} />
       </div>
     </>
   )

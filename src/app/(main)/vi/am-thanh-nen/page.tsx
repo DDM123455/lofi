@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Bộ Trộn Âm Thanh Nền Miễn Phí — Học Tập, Tập Trung & Thư Giãn',
+  title: { absolute: 'Âm Thanh Nền Học Bài: Bộ Trộn Âm Thanh Miễn Phí' },
   description:
     'Trộn âm thanh nền miễn phí online: mưa, quán cà phê, lửa trại, biển, rừng và nhiều hơn nữa. Kết hợp với nhạc lofi, tự chỉnh âm lượng từng lớp. Không cần đăng ký.',
   keywords: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
     images: ['/opengraph-image'],
     title: 'Bộ Trộn Âm Thanh Nền Miễn Phí | LofiSpace',
-    description: 'Trộn mưa, quán cà phê, lửa trại, biển, rừng và nhạc lofi trong cùng một bộ trộn âm thanh. Miễn phí, không quảng cáo.',
+    description: 'Trộn mưa, quán cà phê, lửa trại, biển, rừng và nhạc lofi trong cùng một bộ trộn âm thanh. Miễn phí, không cần đăng ký.',
     url: 'https://www.focusworkspace.app/vi/am-thanh-nen',
     type: 'website',
   },
@@ -211,7 +211,7 @@ export default function AmThanhNenPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/ambient-sounds" />
+        <RelatedPagesVi current="/vi/am-thanh-nen" />
       </div>
     </>
   )

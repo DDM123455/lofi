@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { SCENES, CATEGORY_LABELS, sceneToWorkspaceUrl, sceneToEmbedUrl } from '@/lib/scenes'
 import type { SceneCategory } from '@/lib/scenes'
@@ -8,7 +8,7 @@ import { BreadcrumbJsonLd, ItemListJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 
 export const metadata: Metadata = {
-  title: 'Scene Gallery — 15+ Lofi Study Scenes & Ambient Backgrounds',
+  title: { absolute: 'Scene Gallery: 15+ Lofi Study Scenes & Ambient Backgrounds' },
   description: 'Browse 15+ hand-crafted lofi ambient scenes: Tokyo Café Rain, Midnight Coding, Cozy Cabin and more. Pick your vibe and open your workspace instantly. Free.',
   keywords: ['lofi scene', 'ambient study backgrounds', 'study vibes', 'lofi backgrounds', 'aesthetic study room', 'virtual study environment', 'ambient workspace'],
   alternates: { canonical: 'https://www.focusworkspace.app/scenes' },

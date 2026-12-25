@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Không Gian Deep Work — Nơi Tập Trung Tối Đa Để Làm Việc Sâu',
+  title: { absolute: 'Không Gian Deep Work: Nơi Tập Trung Tối Đa Để Làm Việc Sâu' },
   description:
     'Không gian deep work online với tiếng mưa, giao diện tối giản và đồng hồ Pomodoro. Dành cho những phiên làm việc sâu, giải quyết vấn đề khó và viết lách cần sự liền mạch. Miễn phí.',
   keywords: [
@@ -310,7 +310,7 @@ export default function KhongGianDeepWorkPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/deep-work-room" />
+        <RelatedPagesVi current="/vi/khong-gian-deep-work" />
       </div>
     </>
   )

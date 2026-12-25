@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import {
   getTodayFocusSeconds,
   getTodayPomodoroCount,

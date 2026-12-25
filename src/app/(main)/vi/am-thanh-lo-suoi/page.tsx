@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Âm Thanh Lò Sưởi Miễn Phí — Ấm Cúng Cho Học Tập & Thư Giãn',
+  title: { absolute: 'Âm Thanh Lò Sưởi Miễn Phí: Ấm Cúng Cho Học Tập & Thư Giãn' },
   description:
     'Nghe âm thanh lò sưởi miễn phí — tiếng lửa nổ lách tách ấm áp cho học tập và thư giãn. Kết hợp nhạc lofi. Không cần đăng ký.',
   keywords: [
@@ -208,7 +208,7 @@ export default function AmThanhLoSuoiPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/fireplace-sounds" />
+        <RelatedPagesVi current="/vi/am-thanh-lo-suoi" />
       </div>
     </>
   )

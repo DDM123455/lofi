@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 
 export const metadata: Metadata = {
-  title: 'Theo Dõi Chuỗi Ngày Pomodoro — Streak & Bản Đồ Nhiệt Tập Trung',
+  title: { absolute: 'Theo Dõi Chuỗi Ngày Pomodoro: Streak & Bản Đồ Nhiệt' },
   description:
     'Theo dõi chuỗi ngày Pomodoro liên tục với bảng thống kê miễn phí: streak hiện tại, streak dài nhất, tiến độ theo tuần và bản đồ nhiệt 90 ngày. Không cần đăng ký.',
   keywords: [
@@ -181,7 +181,7 @@ export default function TheoDoiChuoiPomodoroPage() {
 
         <PomodoroCompare exclude="/pomodoro-streak-tracker" lang="vi" />
 
-        <RelatedPages exclude="/pomodoro-streak-tracker" />
+        <RelatedPagesVi current="/vi/theo-doi-chuoi-pomodoro" />
       </div>
     </>
   )

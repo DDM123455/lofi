@@ -32,6 +32,7 @@ export const VI_TWINS: Record<string, string> = {
   '/study-with-me': '/vi/hoc-cung-nhau-online',
   '/thunderstorm-sounds': '/vi/am-thanh-mua-bao',
   '/virtual-study-room': '/vi/phong-hoc-ao',
+  '/cute-pomodoro-timer': '/vi/dong-ho-pomodoro-cute',
   '/website-for-studying': '/vi/website-hoc-bai-mien-phi',
   '/white-noise': '/vi/am-thanh-trang-tap-trung',
 }

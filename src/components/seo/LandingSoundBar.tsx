@@ -14,7 +14,7 @@ import type { SynthNode } from '@/lib/ambientSynth'
  * allowed by the site CSP's frame-src).
  */
 
-type Lang = 'en' | 'vi' | 'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ja' | 'ko' | 'zh' | 'id' | 'th'
+type Lang = 'en' | 'vi' | 'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ja' | 'ko' | 'zh' | 'id' | 'th' | 'tr' | 'ar' | 'fa'
 type SoundId = 'rain' | 'cafe' | 'fire' | 'thunder' | 'forest' | 'wind' | 'city' | 'wave'
 
 const LABELS: Record<Lang, Record<SoundId | 'lofi' | 'title' | 'volume' | 'player', string>> = {
@@ -65,6 +65,18 @@ const LABELS: Record<Lang, Record<SoundId | 'lofi' | 'title' | 'volume' | 'playe
   th: {
     rain: 'เสียงฝน', cafe: 'คาเฟ่', fire: 'เตาผิง', thunder: 'ฟ้าร้อง', forest: 'ป่า', wind: 'ลม', city: 'เมือง', wave: 'คลื่นทะเล',
     lofi: 'เพลงโลไฟ', title: 'แตะเพื่อฟังเสียงได้ที่นี่เลย', volume: 'ระดับเสียง', player: 'ถ่ายทอดสดเพลงโลไฟ',
+  },
+  tr: {
+    rain: 'Yağmur', cafe: 'Kafe', fire: 'Şömine', thunder: 'Gök gürültüsü', forest: 'Orman', wind: 'Rüzgâr', city: 'Şehir', wave: 'Dalga sesi',
+    lofi: 'Lofi müzik', title: 'Bir sese dokun, burada çalsın', volume: 'Ses düzeyi', player: 'Canlı lofi müzik',
+  },
+  ar: {
+    rain: 'مطر', cafe: 'مقهى', fire: 'مدفأة', thunder: 'رعد', forest: 'غابة', wind: 'رياح', city: 'مدينة', wave: 'أمواج البحر',
+    lofi: 'موسيقى لوفاي', title: 'اضغط على أي صوت ليعمل هنا', volume: 'مستوى الصوت', player: 'بث موسيقى لوفاي',
+  },
+  fa: {
+    rain: 'باران', cafe: 'کافه', fire: 'شومینه', thunder: 'رعد و برق', forest: 'جنگل', wind: 'باد', city: 'شهر', wave: 'موج دریا',
+    lofi: 'موسیقی لوفای', title: 'روی یک صدا بزنید تا همین‌جا پخش شود', volume: 'میزان صدا', player: 'پخش زندهٔ موسیقی لوفای',
   },
 }
 

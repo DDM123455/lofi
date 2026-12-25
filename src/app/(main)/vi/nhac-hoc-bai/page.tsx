@@ -1,14 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Nhạc Học Bài Giúp Giảm Căng Thẳng, Tăng Tập Trung',
+  title: { absolute: 'Nhạc Học Bài Giúp Giảm Căng Thẳng, Tăng Tập Trung' },
   description:
-    'Nhạc học bài miễn phí giúp giảm lo âu thi cử và tập trung lâu hơn. Lofi hip-hop, chillhop, nhạc ambient theo từng dạng bài — kết hợp sẵn Pomodoro. Không quảng cáo.',
+    'Nhạc học bài miễn phí giúp giảm lo âu thi cử và tập trung lâu hơn. Lofi hip-hop, chillhop, nhạc ambient theo từng dạng bài — kết hợp sẵn Pomodoro. Miễn phí.',
   keywords: [
     'nhạc học bài', 'nhạc học bài tập trung', 'nhạc học bài giảm căng thẳng',
     'nhạc ôn thi', 'nhạc học bài không lời', 'nhạc lofi học bài',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
     images: ['/opengraph-image'],
     title: 'Nhạc Học Bài Giúp Giảm Căng Thẳng, Tăng Tập Trung | LofiSpace',
-    description: 'Nhạc học bài miễn phí — giảm lo âu thi cử, tăng tập trung, kết hợp sẵn Pomodoro. Không quảng cáo.',
+    description: 'Nhạc học bài miễn phí — giảm lo âu thi cử, tăng tập trung, kết hợp sẵn Pomodoro. Miễn phí.',
     url: 'https://www.focusworkspace.app/vi/nhac-hoc-bai',
     type: 'website',
   },
@@ -184,7 +184,7 @@ export default function NhacHocBaiPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/study-music" />
+        <RelatedPagesVi current="/vi/nhac-hoc-bai" />
       </div>
     </>
   )

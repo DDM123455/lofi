@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -8,7 +8,7 @@ import { EmbedThis } from '@/components/seo/EmbedThis'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Coding Room — Focus Music & Ambient Sounds for Developers',
+  title: { absolute: 'Coding Room: Focus Music & Ambient Sounds for Developers' },
   description:
     'A dedicated online coding room with synthwave music, city ambience, dark UI and a Pomodoro timer. Built for developers who need to focus. Free.',
   keywords: [

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Thunderstorm Sounds for Sleep & Focus — Free Online',
+  title: { absolute: 'Thunderstorm Sounds for Sleep & Focus: Free Online' },
   description:
     'Free thunderstorm sounds for sleep, focus, and relaxation. Heavy rain and distant thunder combined with lofi music in our interactive mixer. No sign-up.',
   keywords: [

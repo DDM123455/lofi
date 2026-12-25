@@ -1,11 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { EmbedThis } from '@/components/seo/EmbedThis'
-import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { StudyTimer } from '@/components/timer/StudyTimer'
+import { EN_TIMER } from '@/lib/landings/en'
+import { LANDING_HREFLANG } from '@/lib/landings'
+import { LocalizedLinks } from '@/components/seo/LocalizedLinks'
 
 export const metadata: Metadata = {
   title: { absolute: 'Study With Me Online, Free: Lofi Room + Pomodoro | LofiSpace' },
@@ -18,11 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.focusworkspace.app/study-with-me',
-    languages: {
-      en: 'https://www.focusworkspace.app/study-with-me',
-      vi: 'https://www.focusworkspace.app/vi/hoc-cung-nhau-online',
-      'x-default': 'https://www.focusworkspace.app/study-with-me',
-    },
+    languages: LANDING_HREFLANG.withme,
   },
   openGraph: {
     title: 'Study With Me Online — Free Virtual Study Space | LofiSpace',
@@ -44,11 +43,11 @@ const FAQ = [
   },
   {
     q: 'What is body doubling?',
-    a: 'Body doubling is the practice of working in the presence of another person to improve focus. Originally used as a technique for people with ADHD, it works for nearly everyone. The presence of another person — even virtual — activates a social awareness that reduces procrastination.',
+    a: 'Body doubling is the practice of working in the presence of another person to improve focus. The term comes from the ADHD community. Many people find it easier to start and stay seated when someone else is working nearby, in the room or on a screen.',
   },
   {
     q: 'How does LofiSpace replace a study buddy?',
-    a: 'LofiSpace creates the environmental conditions of a "study with me" session: ambient sounds simulate a shared space, the Pomodoro timer creates shared session structure, and the XP system tracks your progress just like a real accountability partner would. Many users find it equally effective for getting into focus mode.',
+    a: 'LofiSpace creates the environmental conditions of a "study with me" session: ambient sounds simulate a shared space, the Pomodoro timer gives the session a clear start and end, and the log shows what you finished. Nobody is live in the room with you. If you need a real person to keep you honest, send a friend your room link and start at the same time.',
   },
   {
     q: 'Can I study with real friends using LofiSpace?',
@@ -60,7 +59,7 @@ const FAQ = [
   },
   {
     q: 'What study rooms work best for "study with me" sessions?',
-    a: 'The Online Study Room and Anime Study Room are the most popular for study with me sessions — they have the warmest, most social atmosphere. The Coding Room is popular among developers doing paired focus sessions.',
+    a: 'Try the Online Study Room or the Anime Study Room first: both are warm and calm. The Coding Room is darker, with city rain, and suits late sessions at a computer.',
   },
 ]
 
@@ -124,7 +123,7 @@ export default function StudyWithMePage() {
             📚 Study with me · Body doubling · Free
           </span>
           <h1 className="mb-5 text-4xl font-bold text-white sm:text-5xl leading-tight">
-            <span className="text-green-400">Study With Me</span> — Online & Free
+            <span className="text-green-400">Study With Me</span> Online, Free
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
             A free virtual study space that recreates the motivation and focus of studying
@@ -146,7 +145,7 @@ export default function StudyWithMePage() {
               Browse Study Rooms
             </Link>
           </div>
-          <LandingSoundBar />
+          <div className="mt-8"><StudyTimer t={EN_TIMER} scene="cat" roomHref={workspaceUrl} /></div>
           <WorkspacePreview name="study-room" href={workspaceUrl} alt="Study with me online: café street scene with a Pomodoro timer, to-do list and lofi music" label="Start studying now" priority />
           <EmbedThis src={workspaceUrl} creditHref="/study-with-me" creditText="Study with me room" />
         </div>
@@ -169,6 +168,28 @@ export default function StudyWithMePage() {
           </div>
         </section>
 
+        <section className="mx-auto mb-16 max-w-2xl space-y-4 leading-relaxed text-white/60">
+          <h2 className="text-2xl font-bold text-white">A study with me website, or a video?</h2>
+          <p>
+            A study with me video gives you a person at a desk and a clock you can&apos;t change. That is
+            lovely when the lengths match your evening. On a website the clock is yours: pause it when
+            someone knocks, switch from 25 to 50 minutes, or put your own to-do list beside it.
+          </p>
+          <p>
+            The timer at the top of this page is a small version. The cat reads while you focus and naps
+            during breaks, and finished sessions are listed under Today. If you like silent videos too, keep
+            one open in another tab and use this page for the clock.
+          </p>
+          <p>
+            Studying with a friend online? Open the full room, press Share and send the link. You both get
+            the same scene and sounds, and each of you runs your own timer. Say what you plan to finish
+            before you start, then compare at the break.
+          </p>
+          <p>
+            Prefer something more specific? There is an <Link href="/anime-pomodoro-timer" className="text-green-300 hover:text-green-200">anime Pomodoro timer</Link>, a <Link href="/cute-pomodoro-timer" className="text-green-300 hover:text-green-200">cute one with the study cat</Link> and a <Link href="/study-timer" className="text-green-300 hover:text-green-200">study timer that logs each subject</Link>.
+          </p>
+        </section>
+
         {/* Body doubling explained */}
         <section className="mb-16 rounded-2xl border border-green-500/15 bg-green-950/10 p-8">
           <h2 className="mb-4 text-xl font-bold text-white">What Is Body Doubling?</h2>
@@ -176,8 +197,8 @@ export default function StudyWithMePage() {
             <p>
               Body doubling is a productivity technique where you work in the presence of another
               person — not necessarily working on the same task, just being in the same space.
-              It was originally developed as a tool for people with ADHD, but research shows it
-              benefits nearly everyone.
+              The term comes from the ADHD community, and plenty of people without ADHD like
+              working this way too.
             </p>
             <p>
               The mechanism: humans are social creatures. When another person is present, we
@@ -222,7 +243,7 @@ export default function StudyWithMePage() {
           <div className="space-y-4">
             {[
               { step: '1', title: 'Open your study room', body: 'Choose a room that matches your vibe — anime room, coding room, or the classic online study room. No sign-up needed.' },
-              { step: '2', title: 'Set your intention', body: 'Before starting the Pomodoro timer, write your focus task for this session in the to-do list. Specific intentions outperform vague goals by 3x.' },
+              { step: '2', title: 'Set your intention', body: 'Before starting the Pomodoro timer, write your focus task for this session in the to-do list. “Finish exercise 4” is easier to start than “study maths”.' },
               { step: '3', title: 'Start the timer', body: '25 minutes, full focus. No phone, no tabs, no email. The ambient sounds and music run automatically.' },
               { step: '4', title: 'Take your break', body: 'When the timer rings — actually stop. Stand up, stretch, look away from the screen. 5 minutes away from the desk makes the next Pomodoro stronger.' },
               { step: '5', title: 'Track your streak', body: 'After 4 Pomodoros you\'ve done 2 hours of real focused work. Your XP grows, your streak extends. Come back tomorrow.' },
@@ -268,6 +289,7 @@ export default function StudyWithMePage() {
         </div>
 
         <RelatedPages exclude="/study-with-me" />
+        <LocalizedLinks lang="en" path="/study-with-me" cluster={LANDING_HREFLANG.withme} />
       </div>
     </>
   )

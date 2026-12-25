@@ -1,14 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Nhạc Tập Trung Miễn Phí — Không Lời, Không Xao Nhãng',
+  title: { absolute: 'Nhạc Tập Trung Miễn Phí: Không Lời, Không Xao Nhãng' },
   description:
-    'Nghe nhạc tập trung miễn phí: lofi, chillhop, synthwave, ambient — chọn theo thể loại và mức năng lượng phù hợp với công việc. Không quảng cáo, không cần đăng ký.',
+    'Nghe nhạc tập trung miễn phí: lofi, chillhop, synthwave, ambient — chọn theo thể loại và mức năng lượng phù hợp với công việc. Miễn phí, không cần đăng ký.',
   keywords: [
     'nhạc tập trung', 'nhạc không lời tập trung', 'nhạc giúp tập trung học tập',
     'nhạc concentration', 'nhạc nền làm việc', 'nhạc ambient tập trung',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
     images: ['/opengraph-image'],
     title: 'Nhạc Tập Trung Miễn Phí | LofiSpace',
-    description: 'Nghe nhạc không lời giúp tập trung — lofi, chillhop, synthwave, ambient. Miễn phí, không quảng cáo.',
+    description: 'Nghe nhạc không lời giúp tập trung — lofi, chillhop, synthwave, ambient. Miễn phí, không cần đăng ký.',
     url: 'https://www.focusworkspace.app/vi/nhac-tap-trung',
     type: 'website',
   },
@@ -238,7 +238,7 @@ export default function NhacTapTrungPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/focus-music" />
+        <RelatedPagesVi current="/vi/nhac-tap-trung" />
       </div>
     </>
   )

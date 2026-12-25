@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Forest Sounds for Focus & Relaxation — Free Online',
+  title: { absolute: 'Forest Sounds for Focus & Relaxation: Free Online' },
   description:
     'Free forest sounds online — birds, rustling leaves, and wind through trees. Natural ambience for studying, relaxation, and sleep. No sign-up.',
   keywords: [

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { BLOG_POSTS, getPostBySlug, categorySlug } from '@/lib/blogPosts'
 import { BlogPostingJsonLd, BreadcrumbJsonLd, FaqJsonLd } from '@/components/seo/JsonLd'

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 
 /**
  * A real screenshot of the workspace at the top of a landing page, linking into the same room.

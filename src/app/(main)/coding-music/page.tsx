@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Coding Music for Programmers — Focus Beats & Synthwave',
+  title: { absolute: 'Coding Music for Programmers: Focus Beats & Synthwave' },
   description:
     'Free coding music for programmers. Synthwave, lofi hip-hop, and chillhop beats to keep you in flow state while you code. No sign-up, runs in any browser.',
   keywords: [

@@ -1,13 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
-import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { StudyTimer } from '@/components/timer/StudyTimer'
+import { EN_TIMER } from '@/lib/landings/en'
 
 export const metadata: Metadata = {
-  title: 'Lofi Pomodoro Timer — Focus Sessions with Lofi Music',
+  title: { absolute: 'Lofi Pomodoro Timer: Focus Sessions with Lofi Music' },
   description:
     'A Pomodoro timer built around lofi music, not bolted onto it. 25-minute focus sessions, ambient sound layers, XP and streaks — free, no sign-up.',
   keywords: [
@@ -101,6 +102,7 @@ export default function LofiPomodoroPage() {
             A Pomodoro timer that starts your lofi music with it, instead of asking you to juggle
             two tabs. 25-minute sessions, ambient layers, XP and streaks — free, forever.
           </p>
+          <div className="mb-8"><StudyTimer t={EN_TIMER} scene="room" roomHref={workspaceUrl} /></div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={workspaceUrl}
@@ -115,7 +117,6 @@ export default function LofiPomodoroPage() {
               View My Dashboard
             </Link>
           </div>
-          <LandingSoundBar />
         </div>
 
         <section className="mb-16">

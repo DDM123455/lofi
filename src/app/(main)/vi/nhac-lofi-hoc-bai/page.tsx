@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Nhạc Lofi Học Bài Miễn Phí — Nghe Trực Tuyến Giúp Tập Trung',
+  title: { absolute: 'Nhạc Lofi Học Bài Miễn Phí: Nghe Trực Tuyến Giúp Tập Trung' },
   description:
     'Nghe nhạc lofi học bài miễn phí, không quảng cáo. Kết hợp sẵn tiếng mưa, tiếng quán cà phê và đồng hồ Pomodoro để tập trung học tập, làm việc hiệu quả hơn.',
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
     images: ['/opengraph-image'],
     title: 'Nhạc Lofi Học Bài Miễn Phí | LofiSpace',
-    description: 'Nghe nhạc lofi học bài trực tuyến, kết hợp tiếng mưa và đồng hồ Pomodoro. Miễn phí, không quảng cáo.',
+    description: 'Nghe nhạc lofi học bài trực tuyến, kết hợp tiếng mưa và đồng hồ Pomodoro. Miễn phí, không cần đăng ký.',
     url: 'https://www.focusworkspace.app/vi/nhac-lofi-hoc-bai',
     type: 'website',
   },
@@ -55,7 +55,7 @@ const FAQ = [
   },
   {
     q: 'Nghe nhạc lofi học bài có mất phí không?',
-    a: 'Không, nhạc lofi trên LofiSpace hoàn toàn miễn phí, phát liên tục không quảng cáo chen ngang, không cần đăng nhập.',
+    a: 'Không, nhạc lofi trên LofiSpace miễn phí và không cần đăng nhập. Luồng lofi phát từ YouTube nên đôi khi có thể có quảng cáo của YouTube; tiếng mưa, quán cà phê và các âm thanh nền khác thì không.',
   },
   {
     q: 'Có nên vừa nghe lofi vừa dùng Pomodoro không?',
@@ -198,7 +198,7 @@ export default function NhacLofiHocBaiPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/lofi-music" />
+        <RelatedPagesVi current="/vi/nhac-lofi-hoc-bai" />
       </div>
     </>
   )

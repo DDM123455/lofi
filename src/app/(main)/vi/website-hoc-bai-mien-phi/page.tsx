@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Website Học Bài Miễn Phí — Góc Học Tập Có Nhạc Lofi',
+  title: { absolute: 'Website Học Bài Miễn Phí: Góc Học Tập Có Nhạc Lofi' },
   description:
     'LofiSpace là website học bài miễn phí tốt nhất online. Nhạc lofi, âm thanh môi trường, đồng hồ Pomodoro và hơn 15 scene học tập — tất cả trong một tab. Không đăng ký.',
   keywords: [
@@ -249,7 +249,7 @@ export default function WebsiteHocBaiMienPhiPage() {
           </div>
         </div>
 
-        <RelatedPages exclude="/website-for-studying" />
+        <RelatedPagesVi current="/vi/website-hoc-bai-mien-phi" />
       </div>
     </>
   )

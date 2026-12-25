@@ -1,14 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Nhạc Lập Trình Cho Dev — Synthwave Giữ Flow Cả Buổi',
+  title: { absolute: 'Nhạc Lập Trình Cho Dev: Synthwave Giữ Flow Cả Buổi' },
   description:
-    'Nhạc lập trình miễn phí cho dev. Synthwave, lofi hip-hop, chillhop giúp giữ flow state khi code. Không quảng cáo, không cần đăng ký, chạy trên mọi trình duyệt.',
+    'Nhạc lập trình miễn phí cho dev. Synthwave, lofi hip-hop, chillhop giúp giữ flow state khi code. Miễn phí, không cần đăng ký, chạy trên mọi trình duyệt.',
   keywords: [
     'nhạc lập trình', 'nhạc code', 'nhạc cho dev', 'nhạc synthwave',
     'nhạc lofi lập trình', 'playlist code', 'nhạc giúp flow state',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
     images: ['/opengraph-image'],
     title: 'Nhạc Lập Trình Cho Dev — Synthwave Giữ Flow Cả Buổi | LofiSpace',
-    description: 'Nhạc lập trình miễn phí — synthwave và lofi giúp dev giữ flow state khi code. Không quảng cáo.',
+    description: 'Nhạc lập trình miễn phí — synthwave và lofi giúp dev giữ flow state khi code. Miễn phí.',
     url: 'https://www.focusworkspace.app/vi/nhac-lap-trinh',
     type: 'website',
   },
@@ -198,7 +198,7 @@ export default function NhacLapTrinhPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/coding-music" />
+        <RelatedPagesVi current="/vi/nhac-lap-trinh" />
       </div>
     </>
   )

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { BlogPostCard } from '@/lib/blogPosts'
 
 interface Props {

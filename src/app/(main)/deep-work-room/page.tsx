@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -8,7 +8,7 @@ import { EmbedThis } from '@/components/seo/EmbedThis'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Deep Work Room — Online Workspace for Maximum Concentration',
+  title: { absolute: 'Deep Work Room: Online Workspace for Maximum Concentration' },
   description:
     'An online deep work room with rain ambience, minimal UI and Pomodoro timer. Designed for solving hard problems, writing and long focus sessions. Free.',
   keywords: [

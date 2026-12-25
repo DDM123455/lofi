@@ -1,8 +1,8 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
@@ -200,7 +200,7 @@ export default function TiengMuaHocBaiPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/rain-sounds" />
+        <RelatedPagesVi current="/vi/tieng-mua-hoc-bai" />
       </div>
     </>
   )

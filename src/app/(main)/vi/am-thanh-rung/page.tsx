@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Âm Thanh Rừng Miễn Phí — Tập Trung & Thư Giãn Cùng Thiên Nhiên',
+  title: { absolute: 'Âm Thanh Rừng Miễn Phí: Tập Trung & Thư Giãn' },
   description:
     'Nghe âm thanh rừng miễn phí — tiếng chim hót, lá xào xạc, gió qua tán cây. Âm thanh thiên nhiên cho học tập, thư giãn và giấc ngủ. Không cần đăng ký.',
   keywords: [
@@ -208,7 +208,7 @@ export default function AmThanhRungPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/forest-sounds" />
+        <RelatedPagesVi current="/vi/am-thanh-rung" />
       </div>
     </>
   )

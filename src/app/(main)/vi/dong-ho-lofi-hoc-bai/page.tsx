@@ -1,15 +1,16 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
-import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { StudyTimer } from '@/components/timer/StudyTimer'
+import { VI_TIMER } from '@/lib/landings/en'
 
 export const metadata: Metadata = {
-  title: 'Đồng Hồ Lofi Học Bài — Đếm Giờ Học Kèm Nhạc Lofi Và Theo Dõi Môn Học',
+  title: { absolute: 'Đồng Hồ Học Bài Online: Bấm Giờ Học Cute, Có Nhạc Lofi' },
   description:
-    'Đồng hồ học bài dành riêng cho học sinh, sinh viên: nhạc lofi, âm thanh nền, chu kỳ Pomodoro và danh sách việc cần làm theo dõi số phiên mỗi môn học. Miễn phí.',
+    'Đồng hồ học bài online miễn phí: bấm giờ học đếm lên, đếm ngược hoặc Pomodoro, có mèo cute học cùng, tiếng mưa, nhạc lofi và nhật ký từng môn.',
   keywords: [
     'đồng hồ lofi học bài', 'timer học bài', 'đếm giờ học lofi', 'đồng hồ học bài có nhạc',
     'pomodoro cho học sinh sinh viên', 'nhạc lofi học bài', 'timer học bài online',
@@ -101,12 +102,13 @@ export default function DongHoLofiHocBaiPage() {
             📚 Xây Dựng Cho Buổi Học Bài
           </span>
           <h1 className="mb-5 text-4xl font-bold text-white sm:text-5xl leading-tight">
-            Đồng Hồ Lofi <span className="text-pink-400">Học Bài</span>
+            Đồng Hồ <span className="text-pink-400">Học Bài</span> Lofi
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
-            Một đồng hồ học bài kết hợp nhạc lofi với danh sách việc cần làm — để bạn thấy rõ mỗi
-            môn học hay bài tập thực sự đã tốn bao nhiêu phiên tập trung.
+            Bấm giờ khi ngồi vào bàn, tạm dừng khi cầm điện thoại. Tối nhìn lại là biết mỗi môn
+            thực sự được học bao nhiêu phút.
           </p>
+          <div className="mb-8"><StudyTimer t={VI_TIMER} mode="stopwatch" scene="cat" roomHref={workspaceUrl} /></div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={workspaceUrl}
@@ -121,8 +123,23 @@ export default function DongHoLofiHocBaiPage() {
               Xem Tiến Độ Của Tôi
             </Link>
           </div>
-          <LandingSoundBar lang="vi" />
         </div>
+
+        <section className="mx-auto mb-16 max-w-2xl space-y-4 leading-relaxed text-white/60">
+          <h2 className="text-2xl font-bold text-white">Bấm giờ học, đếm ngược hay Pomodoro?</h2>
+          <p>
+            <strong className="text-white/85">Bấm giờ</strong> đếm lên từ 0, dùng để đếm giờ học thật. Bạn ngồi ở bàn ba tiếng nhưng
+            có khi chỉ học một tiếng rưỡi, và con số này cho bạn biết điều đó. Học xong bấm Tạm dừng rồi Lưu vào nhật ký.
+          </p>
+          <p>
+            <strong className="text-white/85">Đếm ngược</strong> hợp với luyện đề: đặt 60 hoặc 90 phút, làm một mạch đến khi chuông
+            reo. Có riêng một trang <Link href="/vi/dong-ho-dem-nguoc" className="text-pink-300 hover:text-pink-200">đồng hồ đếm ngược có nhạc chill</Link> nếu bạn chỉ cần kiểu này.
+          </p>
+          <p>
+            <strong className="text-white/85">Pomodoro</strong> chia buổi học thành từng hiệp 25 phút, nghỉ 5 phút, dành cho lúc khó bắt
+            đầu. Thích giao diện dễ thương hơn nữa thì thử <Link href="/vi/dong-ho-pomodoro-cute" className="text-pink-300 hover:text-pink-200">đồng hồ Pomodoro cute</Link>.
+          </p>
+        </section>
 
         <section className="mb-16">
           <h2 className="mb-6 text-center text-2xl font-bold text-white">Xây Dựng Riêng Cho Việc Học</h2>
@@ -182,7 +199,7 @@ export default function DongHoLofiHocBaiPage() {
 
         <PomodoroCompare exclude="/lofi-timer-for-studying" lang="vi" />
 
-        <RelatedPages exclude="/lofi-timer-for-studying" />
+        <RelatedPagesVi current="/vi/dong-ho-lofi-hoc-bai" />
       </div>
     </>
   )

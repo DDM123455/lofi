@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -8,7 +8,7 @@ import { EmbedThis } from '@/components/seo/EmbedThis'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Anime Study Room — Japanese Aesthetic Study Space',
+  title: { absolute: 'Anime Study Room: Japanese Aesthetic Study Space' },
   description:
     'Study in a cosy anime-inspired room with Japanese lofi music, rain sounds, cherry blossom backgrounds and a Pomodoro timer. Free online aesthetic study room.',
   keywords: [
@@ -185,6 +185,9 @@ export default function AnimeStudyRoomPage() {
           </Link>
         </div>
 
+        <p className="mb-4 text-center text-white/60">
+          Only need the clock? Use the <Link href="/anime-pomodoro-timer" className="text-pink-300 hover:text-pink-200">anime Pomodoro timer</Link>. It runs right on the page, over the same kind of scenes.
+        </p>
         <RelatedPages exclude="/anime-study-room" />
       </div>
     </>

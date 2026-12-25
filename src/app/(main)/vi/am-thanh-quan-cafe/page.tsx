@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Âm Thanh Quán Cà Phê Học Bài Miễn Phí — Tập Trung Như Ở Quán',
+  title: { absolute: 'Âm Thanh Quán Cà Phê Học Bài Miễn Phí: Tập Trung Như Ở Quán' },
   description:
     'Nghe âm thanh quán cà phê miễn phí để học tập, làm việc, tập trung. Tiếng rì rào chân thực kết hợp nhạc lofi. Không cần đăng ký, chạy trên mọi trình duyệt.',
   keywords: [
@@ -212,7 +212,7 @@ export default function AmThanhQuanCafePage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/coffee-shop-sounds" />
+        <RelatedPagesVi current="/vi/am-thanh-quan-cafe" />
       </div>
     </>
   )

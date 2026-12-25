@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Free Brown Noise Online — Focus, ADHD & Deep Work',
+  title: { absolute: 'Free Brown Noise Online: Focus, ADHD & Deep Work' },
   description:
     'Free brown noise online for ADHD focus, deep work, and anxiety relief. Combine with lofi music and ambient sounds. No ads, no sign-up.',
   keywords: [

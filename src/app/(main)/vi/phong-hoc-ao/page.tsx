@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Phòng Học Ảo — Không Gian Học Online Miễn Phí Cùng Nhạc Lofi',
+  title: { absolute: 'Phòng Học Ảo: Không Gian Học Online Miễn Phí Cùng Nhạc Lofi' },
   description:
     'Phòng học ảo miễn phí với nhạc lofi, âm thanh nền, đồng hồ Pomodoro và hệ thống streak XP. Nhiều hình nền động — anime, phòng ấm cúng, không gian lập trình. Không cần đăng ký.',
   keywords: [
@@ -83,7 +83,7 @@ const FEATURES = [
   {
     emoji: '🎵',
     title: 'Nhạc lofi trực tuyến',
-    desc: 'Lofi hip hop, chillhop, synthwave và nhạc ambient — được chọn lọc kỹ càng cho việc tập trung. Không quảng cáo, không bị gián đoạn.',
+    desc: 'Lofi hip hop, chillhop, synthwave và nhạc ambient — được chọn lọc kỹ càng cho việc tập trung. Đổi luồng nhạc bất cứ lúc nào.',
   },
   {
     emoji: '🎚️',
@@ -291,7 +291,7 @@ export default function PhongHocAoPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/virtual-study-room" />
+        <RelatedPagesVi current="/vi/phong-hoc-ao" />
       </div>
     </>
   )

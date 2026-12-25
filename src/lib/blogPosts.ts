@@ -166,6 +166,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'aesthetic-desk-setup-guide',
     title: 'Aesthetic Desk Setup Guide 2026 — From Lighting to Ambient Sound',
+    seoTitle: 'Aesthetic Desk Setup Guide: Lighting to Ambient Sound',
     excerpt: 'A complete, evergreen guide to building an aesthetic home desk setup that actually improves your focus: lighting, plants, cable management, monitor placement, and the ambient sound layer most people forget.',
     author: 'LofiSpace Team',
     category: 'Lifestyle',
@@ -248,6 +249,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'pomodoro-technique-guide',
     title: 'The Pomodoro Technique: How to Study 4 Hours and Achieve More Than 8',
+    seoTitle: 'The Pomodoro Technique: How to Study with It, Step by Step',
     excerpt: 'A complete guide to the Pomodoro Technique — how it works, the science behind it, common mistakes, and how to combine it with ambient sound for maximum focus.',
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -320,6 +322,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'lofi-pomodoro-timer',
     title: 'Why Lofi Music Is the Best Soundtrack for the Pomodoro Technique',
+    seoTitle: 'Lofi Pomodoro Timer: Why Lofi Fits the Method',
     excerpt: 'Not all background music works the same way with timed work sessions. Here is why lofi hip hop specifically pairs so well with the Pomodoro method — BPM ranges, lyric interference, and how to build the habit.',
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -431,6 +434,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'aesthetic-pomodoro-timer',
     title: 'What Makes a Pomodoro Timer "Aesthetic" — And Why It Actually Helps You Focus',
+    seoTitle: 'What Makes a Pomodoro Timer Aesthetic (and Useful)',
     excerpt: 'Aesthetic Pomodoro timers are not just decoration. The visual design of a timer changes how consistently people actually use it — here is the psychology behind it and a checklist for picking one.',
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -482,6 +486,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'pomodoro-timer-for-students',
     title: 'How Students Should Use the Pomodoro Timer Differently Than Office Workers',
+    seoTitle: 'Pomodoro for Students: How to Use It Differently',
     excerpt: 'Class schedules, exam cramming, and study groups do not map cleanly onto a standard 25/5 office Pomodoro. Here is how to adapt the technique for actual student workloads.',
     author: 'LofiSpace Team',
     category: 'Study Tips',
@@ -529,6 +534,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'pomodoro-timer-for-coding',
     title: 'The Pomodoro Technique for Programmers: When 25 Minutes Is Too Short',
+    seoTitle: 'Pomodoro for Programmers: When 25 Minutes Is Too Short',
     excerpt: 'Debugging and flow state do not respect a 25-minute buzzer. Here is how developers actually adapt Pomodoro intervals, and when the standard timing still works.',
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -576,6 +582,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'notion-study-widget',
     title: 'The Notion Study Widget Stack: What Actually Belongs on a Study Dashboard',
+    seoTitle: 'Notion Study Widgets: What Belongs on Your Dashboard',
     excerpt: 'A single embedded timer is not a study dashboard. Here is the full set of widgets students actually use inside Notion, and how they fit together on one page.',
     author: 'LofiSpace Team',
     category: 'Notion Tips',
@@ -627,6 +634,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'notion-focus-widget',
     title: 'A Notion Focus Widget for Deep Work: Setup for Remote Workers and Knowledge Workers',
+    seoTitle: 'Notion Focus Widget: A Deep Work Setup',
     excerpt: 'Study dashboards and focus dashboards solve different problems. Here is how to build a Notion focus widget aimed at deep work blocks, meeting-free time, and long-term output tracking.',
     author: 'LofiSpace Team',
     category: 'Notion Tips',
@@ -689,6 +697,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'brown-noise-vs-white-noise-for-focus',
     title: 'Brown Noise vs. White Noise for Focus: Which One Actually Works Better?',
+    seoTitle: 'Brown Noise vs White Noise for Focus: Which Works Better?',
     excerpt: "Both are sold as focus hacks online, but they have genuinely different frequency spectrums — and that difference determines which one suits your task.",
     author: 'LofiSpace Team',
     category: 'Music',
@@ -701,6 +710,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'rain-ambience-for-focus',
     title: 'Rain Ambience for Focus: Designing a Sound Environment, Not Just Playing a Track',
+    seoTitle: 'Rain Ambience for Focus: How to Build Your Mix',
     excerpt: "There's a difference between playing rain sounds to mask noise and building a rain ambience that puts your brain into focus mode. Here's how to do the second one.",
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -713,6 +723,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'white-noise-for-studying',
     title: 'White Noise for Studying: How Much, When, and Why It Works (or Doesn’t)',
+    seoTitle: 'White Noise for Studying: How Much, When, and Why',
     excerpt: "White noise is a go-to study aid, but volume and timing matter more than most people realize. Here's the mechanism behind it and when it can actually backfire.",
     author: 'LofiSpace Team',
     category: 'Study Tips',
@@ -725,6 +736,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'ambient-sound-mixer-online',
     title: 'How to Build Your Own Focus Soundscape With an Online Ambient Sound Mixer',
+    seoTitle: 'Ambient Sound Mixer Online: Build a Focus Soundscape',
     excerpt: "A single ambient sound loop fatigues fast. Here's how layering multiple sounds with an online mixer builds a soundscape that actually holds up over a long work session.",
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -737,6 +749,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'lofi-music-for-studying',
     title: 'Why Lofi Music Actually Helps You Study: The Psychology Behind the Beats',
+    seoTitle: 'Lofi Music for Studying: Why It Helps',
     excerpt: "Lofi didn't become the study genre by accident. Here's the actual psychology — tempo, texture, and repetition — behind why it works for focus.",
     author: 'LofiSpace Team',
     category: 'Music',
@@ -762,6 +775,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'best-lofi-study-room-online',
     title: `What Actually Makes the Best Lofi Study Room Online? A Practical Checklist`,
+    seoTitle: 'Best Lofi Study Room Online: A Practical Checklist',
     excerpt: `Not every lofi study room online is built the same. Here's what actually separates a room you'll use for months from one you'll close in ten minutes.`,
     author: 'LofiSpace Team',
     category: 'Study Tips',
@@ -813,6 +827,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'study-with-me-website',
     title: `The Psychology Behind "Study With Me" Websites (And Why They Actually Work)`,
+    seoTitle: 'Study With Me Websites: Why They Work',
     excerpt: `Study-with-me videos turned into a genre almost by accident. Here's the research on why sitting alongside a stranger — even a virtual one — makes you more likely to finish your work.`,
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -854,6 +869,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'virtual-study-room-for-students',
     title: `Virtual Study Rooms for Students: What Actually Helps at Each Stage`,
+    seoTitle: 'Virtual Study Rooms for Students: What Actually Helps',
     excerpt: `A high schooler doing homework, a college student juggling five classes, and a grad student writing a thesis need different things from a virtual study room. Here's how the needs actually differ.`,
     author: 'LofiSpace Team',
     category: 'Study Tips',
@@ -893,6 +909,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'coding-music-for-developers',
     title: `How Developers Actually Choose Music While Coding: A Field Guide`,
+    seoTitle: 'Coding Music: How Developers Choose What to Play',
     excerpt: `Not all code benefits from the same soundtrack. Here's why lyrics wreck some coding tasks but not others, and how flow state, working memory and task type shape what actually helps.`,
     author: 'LofiSpace Team',
     category: 'Music',
@@ -932,6 +949,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'online-study-room-with-lofi-music',
     title: `Anatomy of an Online Study Room With Lofi Music: How the Pieces Fit Together`,
+    seoTitle: 'Online Study Room with Lofi Music: How It Fits Together',
     excerpt: `An online study room isn't just a beat and a background video. Here's how the environment, the timer, the task list and the progress tracking actually work as one system.`,
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -963,6 +981,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'free-focus-workspace',
     title: `How to Build a Free Focus Workspace From Scratch (No Paid Apps Required)`,
+    seoTitle: 'How to Build a Free Focus Workspace (No Paid Apps)',
     excerpt: `A lot of focus tools have quietly started paywalling streak tracking and sound packs. Here's how to put together a genuinely free focus workspace, piece by piece.`,
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -999,6 +1018,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'adhd-study-room-tools',
     title: 'ADHD and Studying: The Tools and Techniques That Actually Help',
+    seoTitle: 'ADHD and Studying: Tools and Techniques That Help',
     excerpt: 'Standard study advice assumes a brain that starts tasks easily and tunes out background noise. For ADHD, both of those assumptions are usually backwards — here is what tends to help instead.',
     author: 'LofiSpace Team',
     category: 'Study Tips',
@@ -1032,6 +1052,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'gamification-studying-xp-streaks',
     title: 'How Gamification Helps You Study: XP, Streaks, and Why Game Mechanics Work',
+    seoTitle: 'Gamification for Studying: Do XP and Streaks Help?',
     excerpt: 'Streaks and XP bars look like decoration, but they exploit a real, well-documented gap in how studying normally gets rewarded. Here is the actual mechanism, and where gamification stops helping.',
     author: 'LofiSpace Team',
     category: 'Productivity',
@@ -1062,6 +1083,7 @@ const CORE_POSTS: BlogPost[] = [
   {
     slug: 'best-free-online-study-rooms-2026',
     title: '15 Best Free Online Study Rooms in 2026 (No Sign-Up Required)',
+    seoTitle: '15 Best Free Online Study Rooms in 2026 (No Sign-Up)',
     excerpt: 'An honest, no-affiliate roundup of the online study rooms and virtual co-working tools worth trying in 2026 — what each one actually does well, and where it falls short.',
     author: 'LofiSpace Team',
     category: 'Study Tips',

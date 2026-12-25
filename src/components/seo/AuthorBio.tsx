@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 
 export const AUTHOR_NAME = 'LofiSpace Team'
 export const AUTHOR_TITLE = 'The people who build LofiSpace'

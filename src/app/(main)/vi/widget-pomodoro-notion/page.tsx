@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 
 export const metadata: Metadata = {
-  title: 'Widget Pomodoro Cho Notion — Nhúng Đồng Hồ Đếm Giờ Thật Vào Trang Notion',
+  title: { absolute: 'Widget Pomodoro Cho Notion: Nhúng Đồng Hồ Thật' },
   description:
     'Nhúng một đồng hồ Pomodoro hoạt động thật — có nhạc lofi và âm thanh nền — thẳng vào trang Notion của bạn. Tuỳ chỉnh thời lượng, âm thanh, màu sắc rồi sao chép URL nhúng cho Notion.',
   keywords: [
@@ -178,7 +178,7 @@ export default function WidgetPomodoroNotionPage() {
 
         <PomodoroCompare exclude="/notion-pomodoro-widget" lang="vi" />
 
-        <RelatedPages exclude="/notion-pomodoro-widget" />
+        <RelatedPagesVi current="/vi/widget-pomodoro-notion" />
       </div>
     </>
   )

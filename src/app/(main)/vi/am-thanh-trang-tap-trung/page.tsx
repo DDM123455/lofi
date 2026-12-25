@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Tiếng Ồn Trắng Tập Trung Miễn Phí — White Noise Học Tập Online',
+  title: { absolute: 'Tiếng Ồn Trắng Học Bài: White Noise Miễn Phí' },
   description:
     'Nghe tiếng ồn trắng (white noise) miễn phí để tập trung học tập, làm việc. So sánh với tiếng ồn nâu, kết hợp sẵn đồng hồ Pomodoro. Không quảng cáo, không cần đăng ký.',
   keywords: [
@@ -199,7 +199,7 @@ export default function AmThanhTrangTapTrungPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/white-noise" />
+        <RelatedPagesVi current="/vi/am-thanh-trang-tap-trung" />
       </div>
     </>
   )

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Free Focus Music Online — Music to Study, Work & Concentrate',
+  title: { absolute: 'Free Focus Music Online: Music to Study, Work & Concentrate' },
   description:
     'Free focus music for studying and deep work. Lofi beats and ambient soundscapes designed to help you concentrate. Free, no sign-up.',
   keywords: [

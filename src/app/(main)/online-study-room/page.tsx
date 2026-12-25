@@ -1,5 +1,6 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
+import { LocalizedLinks } from '@/components/seo/LocalizedLinks'
 import { STUDY_ROOM_HREFLANG } from '@/lib/studyRoomLocales'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -9,7 +10,7 @@ import { EmbedThis } from '@/components/seo/EmbedThis'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Study Room Online — Free Aesthetic Lofi Study Room (No Sign-Up)',
+  title: { absolute: 'Study Room Online: Free Aesthetic Lofi Room, No Sign-Up' },
   description:
     'Free online study room with aesthetic scenes, lofi music, rain and café sounds, a Pomodoro timer and to-do list. One click, no account — study on any device.',
   keywords: [
@@ -192,6 +193,7 @@ export default function OnlineStudyRoomPage() {
         </div>
 
         <RelatedPages exclude="/online-study-room" />
+        <LocalizedLinks lang="en" path="/online-study-room" cluster={STUDY_ROOM_HREFLANG} />
       </div>
     </>
   )

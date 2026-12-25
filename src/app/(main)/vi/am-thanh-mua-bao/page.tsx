@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Âm Thanh Mưa Bão Miễn Phí — Ngủ Ngon & Tập Trung Sâu',
+  title: { absolute: 'Âm Thanh Mưa Bão Miễn Phí: Ngủ Ngon & Tập Trung Sâu' },
   description:
     'Nghe âm thanh mưa bão miễn phí để ngủ ngon, tập trung sâu và thư giãn. Mưa lớn cùng tiếng sấm xa kết hợp nhạc lofi. Không cần đăng ký.',
   keywords: [
@@ -208,7 +208,7 @@ export default function AmThanhMuaBaoPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/thunderstorm-sounds" />
+        <RelatedPagesVi current="/vi/am-thanh-mua-bao" />
       </div>
     </>
   )

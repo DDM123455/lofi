@@ -4,6 +4,7 @@
 // plural-free ("Streak: 3") so one form works in every language, and never guilt-tripping.
 
 import type { Lang } from '@/lib/i18n'
+import { ar, fa, tr } from './copy.extra'
 
 export interface RetentionCopy {
   nudge_focus: string
@@ -487,7 +488,7 @@ const th: RetentionCopy = {
   wb_home_plain: 'ดีใจที่ได้เจอกันอีก',
 }
 
-export const RETENTION_COPY: Record<Lang, RetentionCopy> = { en, vi, es, pt, fr, de, ru, ja, ko, zh, id, th }
+export const RETENTION_COPY: Record<Lang, RetentionCopy> = { en, vi, es, pt, fr, de, ru, ja, ko, zh, id, th, tr, ar, fa }
 
 export const fill = (s: string, vars: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m))

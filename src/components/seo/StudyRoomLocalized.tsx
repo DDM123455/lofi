@@ -1,16 +1,18 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { LangHtml } from '@/components/seo/LangHtml'
+import { LocalizedLinks } from '@/components/seo/LocalizedLinks'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { packOf } from '@/lib/landings'
 import { SITE_URL, STUDY_ROOM_HREFLANG, studyRoomLocale, type StudyRoomLocale } from '@/lib/studyRoomLocales'
 
 export function studyRoomMetadata(lang: StudyRoomLocale['lang']): Metadata {
   const l = studyRoomLocale(lang)
   const url = `${SITE_URL}${l.path}`
   return {
-    title: { absolute: `${l.metaTitle} | LofiSpace` },
+    title: { absolute: l.metaTitle },
     description: l.metaDesc,
     keywords: l.keywords,
     alternates: { canonical: url, languages: STUDY_ROOM_HREFLANG },
@@ -25,7 +27,7 @@ export function StudyRoomLocalized({ lang }: { lang: StudyRoomLocale['lang'] }) 
   const app = `/workspace?lang=${l.lang}`
   const crumbs = [{ name: l.crumbHome, url: SITE_URL }, { name: l.crumb, url }]
   return (
-    <div lang={l.lang}>
+    <div lang={l.lang} dir={l.lang === 'ar' || l.lang === 'fa' ? 'rtl' : 'ltr'}>
       <LangHtml lang={l.lang} />
       <BreadcrumbJsonLd items={crumbs} />
       <FaqJsonLd items={l.faq} />
@@ -51,7 +53,7 @@ export function StudyRoomLocalized({ lang }: { lang: StudyRoomLocale['lang'] }) 
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-white/60">{l.intro}</p>
           <Link href={app} className="inline-block rounded-full bg-violet-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-violet-500">
-            {l.cta} →
+            {l.cta} <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
           </Link>
           <p className="mt-4 text-xs text-white/40">{l.fine}</p>
           <LandingSoundBar lang={l.lang} />
@@ -98,12 +100,10 @@ export function StudyRoomLocalized({ lang }: { lang: StudyRoomLocale['lang'] }) 
         <section className="text-center">
           <p className="mb-5 text-lg text-white/70">{l.closing}</p>
           <Link href={app} className="inline-block rounded-full bg-violet-600 px-8 py-3 font-semibold text-white transition-colors hover:bg-violet-500">
-            {l.cta} →
+            {l.cta} <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
           </Link>
-          <p className="mt-6 text-xs text-white/35">
-            <Link href="/online-study-room" hrefLang="en" className="underline underline-offset-4 hover:text-white/60">English</Link>
-          </p>
         </section>
+        <LocalizedLinks lang={l.lang} path={l.path} heading={packOf(l.lang)?.related} cluster={STUDY_ROOM_HREFLANG} />
       </div>
     </div>
   )

@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Phòng Tập Trung ADHD — Không Gian Học/Làm Việc Với Brown Noise & Lofi',
+  title: { absolute: 'Phòng Tập Trung ADHD: Học Cùng Brown Noise & Lofi' },
   description:
     'Phòng tập trung miễn phí cho người ADHD với brown noise, tiếng mưa, nhạc lofi và đồng hồ Pomodoro. Cấu trúc rõ ràng, không gây quá tải giác quan. Không cần đăng ký.',
   keywords: [
@@ -244,7 +244,7 @@ export default function PhongTapTrungAdhdPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/adhd-focus-room" />
+        <RelatedPagesVi current="/vi/phong-tap-trung-adhd" />
       </div>
     </>
   )

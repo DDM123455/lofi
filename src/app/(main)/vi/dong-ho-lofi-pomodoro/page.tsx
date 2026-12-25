@@ -1,13 +1,13 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Đồng Hồ Lofi Pomodoro — Nhạc Lofi Tích Hợp Sẵn Trong Bộ Đếm Giờ',
+  title: { absolute: 'Đồng Hồ Lofi Pomodoro: Hẹn Giờ Có Sẵn Nhạc Lofi' },
   description:
     'Đồng hồ Pomodoro có nhạc lofi phát ngay trong widget, không cần mở tab riêng. Chu kỳ 25 phút, lớp âm thanh nền, XP và streak — miễn phí, không cần đăng ký.',
   keywords: [
@@ -186,7 +186,7 @@ export default function DongHoLofiPomodoroPage() {
 
         <PomodoroCompare exclude="/lofi-pomodoro" lang="vi" />
 
-        <RelatedPages exclude="/lofi-pomodoro" />
+        <RelatedPagesVi current="/vi/dong-ho-lofi-pomodoro" />
       </div>
     </>
   )

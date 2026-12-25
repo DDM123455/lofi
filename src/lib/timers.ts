@@ -394,7 +394,7 @@ export const TIMERS: TimerInfo[] = [
   },
   {
     minutes: 20, emoji: '🌿',
-    seoTitle: '20 Minute Timer with Alarm: Free Online Countdown | LofiSpace',
+    seoTitle: '20 Minute Timer with Alarm: Free Online Countdown',
     seoDescription: 'Free 20 minute timer with alarm: an online countdown that keeps running in background tabs, with fullscreen digits and optional lofi or rain sounds.',
     tagline: 'A full nap, a full workout, a full focus block.',
     intro: 'Twenty minutes is one of the most practical timer lengths: the top of the power-nap range, a full workout or yoga session, and a focus block that works well with the 20-20-20 eye rule (every 20 minutes, look 20 feet away for 20 seconds).',

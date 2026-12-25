@@ -1,12 +1,15 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
-import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
+import { StudyTimer } from '@/components/timer/StudyTimer'
+import { VI_TIMER } from '@/lib/landings/en'
+import { LANDING_HREFLANG } from '@/lib/landings'
+import { LocalizedLinks } from '@/components/seo/LocalizedLinks'
 
 export const metadata: Metadata = {
-  title: 'Học Cùng Nhau Online — Không Gian Study With Me Miễn Phí',
+  title: { absolute: 'Study With Me Online: Học Cùng Nhau, Miễn Phí' },
   description:
     'Học cùng nhau online trong một phòng học ảo miễn phí. Nhạc lofi, âm thanh nền, đồng hồ Pomodoro, streak XP và không khí ấm cúng. Không cần đăng ký.',
   keywords: [
@@ -16,11 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.focusworkspace.app/vi/hoc-cung-nhau-online',
-    languages: {
-      en: 'https://www.focusworkspace.app/study-with-me',
-      vi: 'https://www.focusworkspace.app/vi/hoc-cung-nhau-online',
-      'x-default': 'https://www.focusworkspace.app/study-with-me',
-    },
+    languages: LANDING_HREFLANG.withme,
   },
   openGraph: {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
@@ -124,13 +123,14 @@ export default function HocCungNhauOnlinePage() {
             📚 Học cùng nhau · Body doubling · Miễn phí
           </span>
           <h1 className="mb-5 text-4xl font-bold text-white sm:text-5xl leading-tight">
-            <span className="text-green-400">Học Cùng Nhau</span> Online — Miễn Phí
+            <span className="text-green-400">Study With Me</span>: Học Cùng Nhau Online
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
             Một không gian học ảo miễn phí tái tạo lại động lực và sự tập trung của việc học cùng
             bạn bè. Nhạc lofi, âm thanh nền, đồng hồ Pomodoro, streak XP hàng ngày và một không
             gian đẹp mắt — mọi thứ bạn cần để ngừng trì hoãn và bắt đầu học.
           </p>
+          <div className="mb-8"><StudyTimer t={VI_TIMER} scene="cat" roomHref={workspaceUrl} /></div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={workspaceUrl}
@@ -145,7 +145,6 @@ export default function HocCungNhauOnlinePage() {
               Xem Các Phòng Học
             </Link>
           </div>
-          <LandingSoundBar lang="vi" />
         </div>
 
         {/* Why it works */}
@@ -264,7 +263,8 @@ export default function HocCungNhauOnlinePage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/study-with-me" />
+        <RelatedPagesVi current="/vi/hoc-cung-nhau-online" />
+        <LocalizedLinks lang="vi" path="/vi/hoc-cung-nhau-online" cluster={LANDING_HREFLANG.withme} />
       </div>
     </>
   )

@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Tiếng Ồn Nâu Miễn Phí — Tập Trung, ADHD & Làm Việc Sâu',
+  title: { absolute: 'Tiếng Ồn Nâu Miễn Phí: Tập Trung, ADHD & Làm Việc Sâu' },
   description:
     'Nghe tiếng ồn nâu (brown noise) miễn phí, giúp tập trung cho người dễ mất tập trung (ADHD), giảm lo âu và làm việc sâu. Kết hợp sẵn nhạc lofi. Không quảng cáo.',
   keywords: [
@@ -232,7 +232,7 @@ export default function TiengOnNauPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/brown-noise" />
+        <RelatedPagesVi current="/vi/tieng-on-nau" />
       </div>
     </>
   )

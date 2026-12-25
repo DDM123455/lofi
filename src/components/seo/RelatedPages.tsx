@@ -38,6 +38,10 @@ const ALL_STUDY_ROOMS: RelatedPage[] = [
   { href: '/notion-pomodoro-widget', emoji: '📝', title: 'Notion Pomodoro Widget', description: 'A real timer embedded in Notion' },
   { href: '/lofi-timer-for-studying', emoji: '📚', title: 'Lofi Study Timer',  description: 'Study timer with task-linked Pomodoros' },
   { href: '/ambient-focus-timer',  emoji: '🌿', title: 'Ambient Focus Timer',  description: 'Layered ambient sound + Pomodoro' },
+  { href: '/anime-pomodoro-timer', emoji: '🏮', title: 'Anime Pomodoro Timer', description: '25/5 cycles over anime scenes' },
+  { href: '/cute-pomodoro-timer',  emoji: '🐱', title: 'Cute Pomodoro Timer',  description: 'With a cat that naps on your breaks' },
+  { href: '/aesthetic-pomodoro-timer', emoji: '🕯️', title: 'Aesthetic Pomodoro Timer', description: 'Full-screen timer for your desk' },
+  { href: '/study-timer',          emoji: '✏️', title: 'Study Timer',          description: 'Stopwatch and log for each subject' },
   { href: '/timers',               emoji: '⏲️', title: 'Online Timers',        description: 'Countdown timers from 1 minute to 2 hours' },
 ]
 

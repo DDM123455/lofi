@@ -1,10 +1,13 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
-import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { StudyTimer } from '@/components/timer/StudyTimer'
+import { EN_TIMER } from '@/lib/landings/en'
+import { LANDING_HREFLANG } from '@/lib/landings'
+import { LocalizedLinks } from '@/components/seo/LocalizedLinks'
 
 export const metadata: Metadata = {
   title: { absolute: 'Pomodoro Timer with Lofi Music, Free Online | LofiSpace' },
@@ -17,11 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.focusworkspace.app/pomodoro-timer',
-    languages: {
-      en: 'https://www.focusworkspace.app/pomodoro-timer',
-      vi: 'https://www.focusworkspace.app/vi/dong-ho-pomodoro',
-      'x-default': 'https://www.focusworkspace.app/pomodoro-timer',
-    },
+    languages: LANDING_HREFLANG.pomodoro,
   },
   openGraph: {
     title: 'Free Pomodoro Timer Online with Lofi Music | LofiSpace',
@@ -55,15 +54,15 @@ const FAQ = [
   },
   {
     q: 'What happens when a Pomodoro session completes?',
-    a: 'You earn 25 XP, your daily session count increases, and your study streak is extended. A sound notification plays and the timer automatically switches to a 5-minute break countdown.',
+    a: 'A chime rings and the session is added to today’s list. Press Stop alarm and the break starts: five minutes, or fifteen after the fourth round. In the full workspace you also earn XP and extend your streak.',
   },
   {
     q: 'How many Pomodoros should I do per day?',
-    a: 'Most productivity experts recommend 8-12 Pomodoros (4-6 hours of deep work) as a sustainable daily maximum. Start with 4 and build up. Quality of focus matters more than quantity.',
+    a: 'Start with four and build up. Eight to twelve (roughly four to six hours of real work) is a full day for most people. How well you focus matters more than the count.',
   },
   {
     q: 'Can I change the Pomodoro duration?',
-    a: 'Yes. Inside the workspace you can adjust the focus duration (15-60 minutes) and break length to match your preferences and work style.',
+    a: 'Yes. On this page you can choose 25, 45 or 50 minutes. The full workspace lets you set your own focus, short-break and long-break lengths.',
   },
   {
     q: 'Does it work on mobile?',
@@ -79,7 +78,7 @@ const HOW_IT_WORKS = [
 ]
 
 const SCIENCE_POINTS = [
-  { emoji: '🧠', title: 'Prevents cognitive fatigue', desc: 'Forced breaks stop your prefrontal cortex from becoming overwhelmed. You maintain consistent output across the day instead of trailing off after hour 2.' },
+  { emoji: '🧠', title: 'Prevents cognitive fatigue', desc: 'Regular breaks give you a chance to rest before you are worn out, so the third hour goes better than it would after two hours without stopping.' },
   { emoji: '⚡', title: 'Creates urgency', desc: 'A visible countdown activates mild time pressure — enough to override procrastination without triggering anxiety.' },
   { emoji: '🎯', title: 'Defeats perfectionism', desc: 'Each session is just 25 minutes. You cannot perfect anything in 25 minutes, so your brain stops trying and just does the work.' },
   { emoji: '📈', title: 'Makes progress visible', desc: 'Counting Pomodoros is more motivating than counting hours. "I did 8 Pomodoros today" feels concrete and achievable.' },
@@ -122,6 +121,7 @@ export default function PomodoroTimerPage() {
             system. Work in 25-minute focused sessions, take structured breaks, and build your
             daily study streak — completely free, no account needed.
           </p>
+          <div className="mb-8"><StudyTimer t={EN_TIMER} scene="room" roomHref={workspaceUrl} /></div>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={workspaceUrl}
@@ -136,7 +136,6 @@ export default function PomodoroTimerPage() {
               See Study Rooms
             </Link>
           </div>
-          <LandingSoundBar />
         </div>
 
         {/* How it works */}
@@ -182,7 +181,7 @@ export default function PomodoroTimerPage() {
 
         {/* Science */}
         <section className="mb-16">
-          <h2 className="mb-8 text-center text-2xl font-bold text-white">The Science Behind the Pomodoro Technique</h2>
+          <h2 className="mb-8 text-center text-2xl font-bold text-white">Why the Pomodoro Technique Helps</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {SCIENCE_POINTS.map(s => (
               <div key={s.title} className="flex gap-4 rounded-2xl border border-white/8 bg-white/4 p-5">
@@ -265,6 +264,7 @@ export default function PomodoroTimerPage() {
         </section>
 
         <RelatedPages exclude="/pomodoro-timer" />
+        <LocalizedLinks lang="en" path="/pomodoro-timer" cluster={LANDING_HREFLANG.pomodoro} />
       </div>
     </>
   )

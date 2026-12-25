@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 
 export const metadata: Metadata = {
-  title: 'Notion Pomodoro Widget — Run a Timer Inside Your Notion Page',
+  title: { absolute: 'Notion Pomodoro Widget: Run a Timer Inside Your Notion Page' },
   description:
     'Embed a working Pomodoro timer — with lofi music and ambient sounds — directly into your Notion workspace. Customize duration, sound and theme, then copy the Notion embed URL.',
   keywords: [

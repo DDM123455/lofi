@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { ALARM_SOUNDS, previewAlarm, scheduleAlarm, type AlarmSound, type ScheduledAlarm } from './alarm'
 import { LOFI_STREAMS } from '@/lib/lofiStreams'
 import type { SynthNode } from '@/lib/ambientSynth'

@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Không Gian Tập Trung Online Miễn Phí — Phòng Tập Trung Cho Deep Work',
+  title: { absolute: 'Không Gian Tập Trung Online Miễn Phí Cho Deep Work' },
   description:
     'Tạo không gian tập trung online miễn phí cho deep work, làm việc sâu. Giảm xao nhãng với nhạc lofi, tiếng mưa và đồng hồ Pomodoro. Dành cho freelancer, người đi làm.',
   keywords: [
@@ -203,7 +203,7 @@ export default function KhongGianTapTrungPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/focus-room" />
+        <RelatedPagesVi current="/vi/khong-gian-tap-trung" />
       </div>
     </>
   )

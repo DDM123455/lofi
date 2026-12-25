@@ -39,6 +39,10 @@ export function Footer() {
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/40">Focus Tools</h3>
             <ul className="space-y-2 text-xs text-white/30">
               <li><Link href="/pomodoro-timer"     className="hover:text-white/70 transition-colors">Pomodoro Timer</Link></li>
+              <li><Link href="/study-timer" className="hover:text-white/70 transition-colors">Study Timer</Link></li>
+              <li><Link href="/anime-pomodoro-timer" className="hover:text-white/70 transition-colors">Anime Pomodoro Timer</Link></li>
+              <li><Link href="/cute-pomodoro-timer" className="hover:text-white/70 transition-colors">Cute Pomodoro Timer</Link></li>
+              <li><Link href="/aesthetic-pomodoro-timer" className="hover:text-white/70 transition-colors">Aesthetic Pomodoro Timer</Link></li>
               <li><Link href="/timers"             className="hover:text-white/70 transition-colors">Online Timers</Link></li>
               <li><Link href="/come-home"          className="hover:text-white/70 transition-colors">Come Home — Unwind After Work</Link></li>
               <li><Link href="/good-things"        className="hover:text-white/70 transition-colors">Good Things Happen</Link></li>

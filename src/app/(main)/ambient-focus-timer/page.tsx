@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -7,7 +7,7 @@ import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Ambient Focus Timer — Pomodoro Timer with Layered Ambient Sound',
+  title: { absolute: 'Ambient Focus Timer: Pomodoro with Layered Sounds' },
   description:
     'A focus timer built around ambient sound — rain, forest, café, fire, thunder and more — layered under a Pomodoro cycle. For work, not just study. Free.',
   keywords: [

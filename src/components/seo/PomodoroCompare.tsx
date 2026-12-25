@@ -1,13 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 
 interface ClusterItem {
   enHref: string
-  viHref: string
+  /** Omitted while a page has no Vietnamese version. */
+  viHref?: string
   emoji: string
   enLabel: string
-  viLabel: string
+  viLabel?: string
   enDesc: string
-  viDesc: string
+  viDesc?: string
 }
 
 const CLUSTER: ClusterItem[] = [
@@ -47,6 +48,24 @@ const CLUSTER: ClusterItem[] = [
     enDesc: 'Built for students — link tasks to sessions, track time per subject.',
     viDesc: 'Dành cho học sinh, sinh viên — gắn task theo từng môn học để theo dõi thời gian.',
   },
+  {
+    enHref: '/cute-pomodoro-timer', viHref: '/vi/dong-ho-pomodoro-cute', emoji: '🐱',
+    enLabel: 'Cute Pomodoro Timer', viLabel: 'Đồng Hồ Pomodoro Cute',
+    enDesc: 'A little cat reads while you focus and naps on your breaks.',
+    viDesc: 'Chú mèo đọc sách khi bạn học và ngủ khi bạn nghỉ.',
+  },
+  {
+    enHref: '/anime-pomodoro-timer', emoji: '🏮',
+    enLabel: 'Anime Pomodoro Timer', enDesc: '25/5 or Animedoro sessions over anime scenes.',
+  },
+  {
+    enHref: '/aesthetic-pomodoro-timer', emoji: '🕯️',
+    enLabel: 'Aesthetic Pomodoro Timer', enDesc: 'A calm full-screen clock for a second monitor or tablet.',
+  },
+  {
+    enHref: '/study-timer', emoji: '✏️',
+    enLabel: 'Study Timer', enDesc: 'Stopwatch, countdown or Pomodoro with a log for each subject.',
+  },
 ]
 
 interface Props {
@@ -56,7 +75,7 @@ interface Props {
 }
 
 export function PomodoroCompare({ exclude, lang = 'en' }: Props) {
-  const items = CLUSTER.filter(c => c.enHref !== exclude)
+  const items = CLUSTER.filter(c => c.enHref !== exclude && (lang === 'en' || c.viHref))
   const heading = lang === 'vi' ? 'So Sánh Các Đồng Hồ Pomodoro Khác' : 'Compare the Other Pomodoro Timers'
   const sub = lang === 'vi'
     ? 'Cùng là đồng hồ Pomodoro nhưng mỗi trang tối ưu cho một nhu cầu khác nhau — chọn đúng trang cho việc bạn đang làm.'
@@ -70,7 +89,7 @@ export function PomodoroCompare({ exclude, lang = 'en' }: Props) {
         {items.map(item => (
           <Link
             key={item.enHref}
-            href={lang === 'vi' ? item.viHref : item.enHref}
+            href={(lang === 'vi' && item.viHref) || item.enHref}
             className="flex items-start gap-3 rounded-xl border border-white/8 bg-white/4 p-4 hover:border-violet-500/30 hover:bg-white/6 transition-all"
           >
             <span className="text-xl">{item.emoji}</span>

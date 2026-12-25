@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Virtual Study Room — Free Online Study Space with Lofi Music',
+  title: { absolute: 'Virtual Study Room: Free Online Study Space with Lofi Music' },
   description:
     'Free virtual study room with lofi music, ambient sounds, Pomodoro timer, and XP streaks. Animated backgrounds — anime, cottage, coding space. No sign-up.',
   keywords: [
@@ -87,7 +87,7 @@ const FEATURES = [
   {
     emoji: '🎵',
     title: 'Lofi music streams',
-    desc: 'Lofi hip hop, chillhop, synthwave, and ambient music — handpicked for focus. No ads, no interruptions.',
+    desc: 'Lofi hip hop, chillhop, synthwave, and ambient music — handpicked for focus. Switch streams whenever you like.',
   },
   {
     emoji: '🎚️',

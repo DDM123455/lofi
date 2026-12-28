@@ -40,11 +40,11 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Vì sao âm thanh quán cà phê lại giúp học tập tốt hơn?',
-    a: 'Tiếng ồn quán cà phê thường ở mức khoảng 65-70 dB — đúng vùng "tiếng ồn vừa phải" mà nhiều nghiên cứu tâm lý học cho thấy giúp kích thích tư duy sáng tạo và khả năng giải quyết vấn đề linh hoạt hơn. Tiếng rì rào không rõ lời của quán cà phê che đi những tiếng động bất ngờ, đồng thời cung cấp vừa đủ kích thích để não bộ không bị "chìm" vào sự đơn điệu. Đây chính là nền tảng của cái gọi là "hiệu ứng quán cà phê".',
+    a: 'Tiếng rì rào che bớt những tiếng động bất ngờ, mà lại không có lời để bạn nghe theo. Một số người cũng thấy đỡ trống trải hơn so với phòng im lặng.',
   },
   {
     q: '"Hiệu ứng quán cà phê" là gì?',
-    a: 'Hiệu ứng quán cà phê nói đến việc tiếng ồn môi trường ở mức vừa phải (khoảng 70 dB) — giống mức âm thanh trong một quán cà phê đông khách — giúp tăng khả năng sáng tạo và tư duy trừu tượng, tốt hơn cả sự im lặng tuyệt đối lẫn tiếng ồn quá lớn. Tiếng rì rào nền ngăn bạn bị phân tâm bởi chính suy nghĩ của mình, nhưng vẫn chưa đủ mạnh để lấn át sự tập trung.',
+    a: 'Tên này bắt nguồn từ một nghiên cứu năm 2012 trên Journal of Consumer Research. Người tham gia làm bài sáng tạo tốt hơn khi tiếng ồn nền khoảng 70 dB so với 50 dB, và kém đi ở 85 dB. Nghiên cứu đo việc nghĩ ý tưởng, không đo việc học thuộc hay ôn thi.',
   },
   {
     q: 'Tiếng ồn quán cà phê có tốt hơn sự im lặng khi học bài không?',
@@ -154,19 +154,19 @@ export default function AmThanhQuanCafePage() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Tiếng ồn vừa phải kích thích sáng tạo</h3>
-              <p>Một nghiên cứu đăng trên Journal of Consumer Research cho thấy tiếng ồn môi trường ở mức khoảng 70 dB — mức âm thanh điển hình của một quán cà phê đông khách — giúp tăng khả năng tư duy sáng tạo và trừu tượng. Sự im lặng thường quá tĩnh; tiếng ồn lớn thì lại gây quá tải. Mức âm thanh quán cà phê nằm đúng ở giữa.</p>
+              <p>Trong <a href="https://academic.oup.com/jcr/article-abstract/39/4/784/1798283" target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">năm thí nghiệm công bố năm 2012</a>, tiếng ồn nền khoảng 70 dB cho kết quả sáng tạo tốt hơn 50 dB, còn 85 dB thì kém đi. Các thí nghiệm này đo việc nghĩ ý tưởng, không đo việc học thuộc.</p>
             </div>
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Cảm giác ấm áp xã hội giảm cô lập</h3>
-              <p>Làm việc một mình trong im lặng đôi khi gây cảm giác cô lập và tăng lo âu. Âm thanh quán cà phê tạo ra cảm giác có người xung quanh — đủ để cảm thấy kết nối nhưng không đủ để gây xao nhãng bởi những cuộc trò chuyện thực sự.</p>
+              <p>Có người thấy phòng im lặng quá trống trải. Tiếng quán cà phê cho cảm giác có người xung quanh mà không ai làm phiền bạn.</p>
             </div>
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Tiếng nói không rõ lời giúp che xao nhãng</h3>
-              <p>Tiếng rì rào của quán cà phê chỉ rõ vừa đủ để không gây cảm giác đe doạ, nhưng lại không đủ rõ để có thể theo dõi được nội dung. Não bộ xếp nó vào loại &ldquo;âm thanh nền an toàn&rdquo; và ngừng theo dõi nó — nhờ vậy giải phóng sự chú ý cho công việc của bạn.</p>
+              <p>Một giọng nói rõ lời rất dễ kéo bạn nghe theo. Tiếng rì rào làm nhoè giọng nói đó, nên bạn ít bị phân tâm hơn.</p>
             </div>
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Môi trường quen thuộc tạo thói quen</h3>
-              <p>Việc sử dụng lặp lại cùng một không gian âm thanh có thể tạo ra một trạng thái tập trung có điều kiện. Sau vài lần sử dụng, chỉ cần nghe âm thanh quán cà phê là não bộ đã tự động chuyển sang chế độ học tập nhờ cơ chế phản xạ có điều kiện.</p>
+              <p>Dùng một âm thanh cố định cho việc học có thể thành tín hiệu bắt đầu. Bạn cũng đỡ mất thời gian chọn nhạc mỗi ngày.</p>
             </div>
           </div>
         </section>

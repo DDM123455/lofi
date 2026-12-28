@@ -453,6 +453,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
       rain: 'Rain', wave: 'Ocean Waves', cafe: 'Café',
       fire: 'Campfire', wind: 'Wind', thunder: 'Thunder',
       forest: 'Forest', city: 'City',
+      brown: 'Brown noise', white: 'White noise',
     },
 
     dn_labels: {
@@ -687,6 +688,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
       rain: 'Mưa rơi', wave: 'Sóng biển', cafe: 'Quán cafe',
       fire: 'Lửa trại', wind: 'Gió thổi', thunder: 'Sấm sét',
       forest: 'Rừng cây', city: 'Thành phố',
+      brown: 'Tiếng ồn nâu', white: 'Tiếng ồn trắng',
     },
 
     dn_labels: {

@@ -172,6 +172,7 @@ const ar: Translations = {
     rain: 'مطر', wave: 'أمواج البحر', cafe: 'مقهى',
     fire: 'نار المخيّم', wind: 'رياح', thunder: 'رعد',
     forest: 'غابة', city: 'مدينة',
+    brown: 'ضوضاء بنية', white: 'ضوضاء بيضاء',
   },
 
   dn_labels: {

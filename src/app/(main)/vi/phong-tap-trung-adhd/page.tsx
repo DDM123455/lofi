@@ -40,23 +40,23 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Vì sao brown noise (tiếng ồn nâu) lại giúp ích cho người ADHD?',
-    a: 'Brown noise tạo ra một luồng kích thích giác quan ổn định, tần số thấp — đúng loại kích thích mà não bộ ADHD thường tìm kiếm. Khi không được kích thích đủ, não sẽ tự đi tìm nó ở nơi khác, dẫn đến xao nhãng. Brown noise "lấp đầy" nhu cầu đó, giúp giảm bớt việc chốc chốc lại muốn cầm điện thoại lên hay bắt chuyện.',
+    a: 'Chưa ai chứng minh được là nó giúp. Nhiều người ADHD nói âm ù trầm làm họ dễ ngồi yên hơn. Một tổng hợp năm 2024 thấy tiếng ồn trắng và hồng có lợi một chút cho người trẻ ADHD, nhưng không tìm được nghiên cứu nào về tiếng ồn nâu. Nghe thử thì không mất gì.',
   },
   {
     q: 'Brown noise có tốt hơn white noise cho người ADHD không?',
-    a: 'Nhiều người ADHD thấy brown noise dễ chịu hơn white noise. Brown noise có nhiều năng lượng ở tần số thấp hơn (âm trầm, ù ù), nghe "ấm" hơn và ít gây mệt tai khi nghe trong thời gian dài. So sánh dễ hình dung: white noise nghe như tiếng nhiễu ti vi cũ, còn brown noise nghe gần giống tiếng thác nước ở xa hoặc mưa lớn.',
+    a: 'Chưa có so sánh đàng hoàng. White noise được nghiên cứu nhiều hơn, brown noise êm tai hơn. Cả hai đều có trong bộ trộn, bạn chọn loại nghe xong là quên.',
   },
   {
     q: 'Kỹ thuật Pomodoro có thực sự hiệu quả với người ADHD không?',
-    a: 'Có — Pomodoro là một trong những phương pháp được khuyến nghị nhiều nhất cho ADHD. Nó giải quyết hai khó khăn cốt lõi: khởi động nhiệm vụ (đồng hồ đếm ngược tạo ra một điểm bắt đầu rõ ràng, giúp dễ bắt tay vào việc hơn) và "mù thời gian" (đồng hồ hiển thị trực quan bù đắp cho khả năng cảm nhận thời gian trôi qua thường yếu ở người ADHD).',
+    a: 'Hợp với nhiều người, vì phiên ngắn dễ bắt đầu và đồng hồ cho thấy thời gian đang trôi. Nếu 25 phút là dài, hãy bắt đầu với 10 hoặc 15 phút. Nếu chuông làm bạn mất mạch, hãy đặt phiên dài hơn.',
   },
   {
     q: 'Nhạc lofi có giúp ích cho ADHD không?',
-    a: 'Có. Nhạc lofi tạo ra kích thích nhịp điệu nhẹ nhàng, không lời, nên không cạnh tranh với vùng xử lý ngôn ngữ trong não. Tempo khoảng 65-90 BPM có thể tạo trạng thái vừa tỉnh táo vừa bình tĩnh. Nhiều người ADHD thấy có nhạc nền hiệu quả hơn im lặng hoàn toàn — miễn là nhạc không lời.',
+    a: 'Nó có thể làm việc chán dễ chịu hơn. Khi đọc và viết, bạn chọn nhạc không lời. Nếu nhạc bắt đầu cuốn bạn, hãy đổi sang mưa hoặc brown noise.',
   },
   {
     q: 'Âm thanh nào phù hợp nhất cho người ADHD?',
-    a: 'Brown noise và tiếng mưa thường được báo cáo là hiệu quả nhất. Mưa lớn tạo lớp âm thanh che phủ rộng gần giống brown noise nhưng có kết cấu tự nhiên hơn. Bạn có thể thử kết hợp mưa + brown noise (nếu có) ở các mức âm lượng khác nhau trong LofiSpace để tìm ra combo phù hợp với mình.',
+    a: 'Không có một đáp án chung. White noise có nghiên cứu ủng hộ phần nào, brown noise và tiếng mưa thì được nhiều người thích. Bạn dùng một loại vài ngày rồi hãy đổi.',
   },
   {
     q: 'Một phiên học/làm việc cho người ADHD nên kéo dài bao lâu?',
@@ -72,7 +72,7 @@ const ADHD_TIPS = [
   {
     emoji: '🔊',
     title: 'Bắt đầu với brown noise hoặc mưa lớn',
-    desc: 'Mở panel Âm Thanh. Chỉnh Mưa lên 70-80% hoặc thử Brown Noise nếu có. Đây là "điểm neo" giác quan của bạn — nó thoả mãn nhu cầu kích thích của não trước khi não kịp đi tìm xao nhãng khác.',
+    desc: 'Mở bảng Âm thanh, bật Tiếng ồn nâu 50–60% hoặc Mưa 70%. Giữ nguyên vài buổi để nó thành một phần của thói quen.',
   },
   {
     emoji: '📝',
@@ -82,22 +82,22 @@ const ADHD_TIPS = [
   {
     emoji: '⏱️',
     title: 'Luôn bật đồng hồ Pomodoro',
-    desc: 'Bật đồng hồ ngay cả khi bạn nghĩ mình không cần. Đồng hồ đếm ngược trực quan giúp bạn cảm nhận thời gian tốt hơn. Khi chuông reo, hãy dừng lại — kể cả đang trong trạng thái hyperfocus. Phá vỡ cấu trúc phiên học sẽ làm giảm hiệu quả của những phiên sau.',
+    desc: 'Đồng hồ đếm ngược cho bạn thấy thời gian đang trôi. Khi chuông reo, ít nhất hãy đứng dậy và tự hỏi có còn muốn làm việc này không.',
   },
   {
     emoji: '📱',
     title: 'Để điện thoại ở phòng khác',
-    desc: 'Chỉ cần điện thoại nằm trên bàn thôi cũng đã làm giảm khả năng tập trung, kể cả khi bạn không động vào nó. Hiệu ứng này còn rõ rệt hơn với não bộ ADHD. Để xa hẳn hiệu quả hơn nhiều so với việc "cố không mở lên xem".',
+    desc: 'Phải đi mới lấy được thì bạn sẽ ít cầm lên hơn. Cách này dễ hơn việc phải cố nhịn vài phút một lần.',
   },
   {
     emoji: '🌡️',
     title: 'Giữ phòng hơi mát',
-    desc: 'Khoảng 24-26°C là nhiệt độ lý tưởng để tập trung. Phòng quá ấm dễ gây buồn ngủ — đặc biệt là sau bữa trưa. Điều này càng quan trọng với ADHD vì mức dopamine vốn đã dao động theo năng lượng và độ tỉnh táo.',
+    desc: 'Phòng bí và nóng làm ai cũng buồn ngủ, nhất là sau bữa trưa. Bạn mở cửa sổ hoặc bật quạt.',
   },
   {
     emoji: '🔄',
     title: 'Nghỉ thật sự khi hết giờ',
-    desc: 'Khi chuông reo — dừng lại. Đứng dậy. Uống nước. Nhìn ra ngoài cửa sổ. Nghỉ giải lao không phải là tuỳ chọn. Nó giúp "reset" dopamine và cho vùng vỏ não trước trán được phục hồi trước phiên tiếp theo.',
+    desc: 'Khi chuông reo, bạn đứng dậy, uống nước, nhìn ra cửa sổ. Bỏ giờ nghỉ thấy năng suất được một tiếng, rồi mệt cả buổi chiều.',
   },
 ]
 
@@ -153,31 +153,26 @@ export default function PhongTapTrungAdhdPage() {
               Không Gian Deep Work
             </Link>
           </div>
-          <LandingSoundBar lang="vi" />
+          <LandingSoundBar lang="vi" lead={['brown', 'white']} />
         </div>
 
         {/* Why sounds help ADHD */}
         <section className="mb-16 rounded-2xl border border-amber-500/15 bg-amber-950/10 p-8">
-          <h2 className="mb-4 text-xl font-bold text-white">Vì Sao Âm Thanh Nền Có Tác Dụng Với Não Bộ ADHD</h2>
+          <h2 className="mb-4 text-xl font-bold text-white">Âm thanh và đồng hồ giúp được gì</h2>
           <div className="space-y-3 text-white/60 text-sm leading-relaxed">
             <p>
-              Não bộ ADHD thường có mức dopamine nền thấp hơn ở vùng vỏ não trước trán — khu vực
-              chịu trách nhiệm cho sự chú ý bền vững, trí nhớ làm việc và khả năng kiểm soát hành
-              vi bốc đồng. Khi dopamine thấp, não sẽ tự bù đắp bằng cách tìm kiếm kích thích từ môi
-              trường xung quanh. Đây chính là cơ chế đằng sau tình trạng dễ xao nhãng ở người ADHD.
+              Âm thanh đều che bớt những tiếng động nhỏ kéo bạn đi. Với một số người ADHD, nó có thể giúp
+              thêm một chút: <a href="https://pubmed.ncbi.nlm.nih.gov/38428577/" target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">một tổng hợp năm 2024 từ 13 nghiên cứu</a> thấy tiếng ồn
+              trắng hoặc hồng giúp trẻ em và người trẻ ADHD làm bài tốt hơn đôi chút.
             </p>
             <p>
-              Brown noise và tiếng mưa cung cấp đúng loại kích thích bên ngoài mà não ADHD đang tìm
-              kiếm — nhưng theo cách có kiểm soát, không gây xao nhãng. Luồng kích thích ổn định này
-              thoả mãn nhu cầu của não mà không kích hoạt phản ứng "tìm cái mới" vốn khiến mạng xã
-              hội trở nên cuốn hút đến vậy.
+              Mức cải thiện nhỏ, brown noise chưa được nghiên cứu, và người không ADHD lại làm kém đi một
+              chút. Vì vậy hãy tự thử: một buổi có âm thanh, một buổi không, cùng một loại việc.
             </p>
             <p>
-              Đồng hồ Pomodoro giải quyết thách thức lớn thứ hai của ADHD: mù thời gian. Không có
-              tín hiệu thời gian từ bên ngoài, não bộ ADHD thường cảm nhận rất kém về việc thời gian
-              đang trôi qua. Đồng hồ đếm ngược hiển thị rõ ràng biến thời gian thành thứ cụ thể, giảm
-              cảm giác lo lắng khi né tránh nhiệm vụ ("mình chỉ cần làm việc này trong 25 phút thôi"),
-              đồng thời tạo ra một điểm bắt đầu rõ ràng giúp dễ khởi động công việc hơn.
+              Đồng hồ giúp theo cách khác. Nhiều người ADHD khó cảm nhận thời gian trôi, và đồng hồ đếm
+              ngược đưa nó ra trước mắt. “Chỉ làm đến khi chuông reo” cũng dễ hứa hơn “làm đến khi xong”.
+              Trang này là công cụ học tập, không phải lời khuyên y tế.
             </p>
           </div>
         </section>

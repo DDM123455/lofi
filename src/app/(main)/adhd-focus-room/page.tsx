@@ -38,23 +38,23 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Why does brown noise help ADHD?',
-    a: 'Brown noise provides consistent, low-frequency sensory stimulation that the ADHD brain seeks. Without adequate stimulation, the brain looks for it elsewhere — which leads to distraction. Brown noise satisfies that craving, reducing the urge to seek stimulation from social media, conversations, or other interruptions.',
+    a: 'We don’t know that it does. Many people with ADHD say the low rumble helps them settle. A 2024 review found a small benefit from white and pink noise in young people with ADHD, and found no studies of brown noise. It costs nothing to try.',
   },
   {
     q: 'Is brown noise better than white noise for ADHD?',
-    a: 'Many people with ADHD find brown noise more effective than white noise. Brown noise has more energy in the low frequencies (deeper rumble), which is subjectively warmer and less fatiguing over long sessions. A common comparison: white noise sounds like static; brown noise sounds like a distant waterfall or strong rain.',
+    a: 'Nobody has compared them properly. White noise has more research behind it; brown noise is softer on the ears. Both are in the mixer, so use the one you can forget about.',
   },
   {
     q: 'Does the Pomodoro technique work for ADHD?',
-    a: 'Yes — the Pomodoro technique is one of the most recommended productivity methods for ADHD. It addresses two core ADHD challenges: task initiation (the timer creates a defined start point, making it easier to begin) and time blindness (the visible countdown provides external time awareness that ADHD brains often lack internally).',
+    a: 'It suits many people with ADHD, because a short round is easier to start and the countdown shows time passing. If 25 minutes feels long, begin with 10 or 15. If the bell breaks your concentration, use longer rounds.',
   },
   {
     q: 'Can lofi music help with ADHD?',
-    a: 'Yes. Lofi music provides mild, rhythmic stimulation without lyrics, which reduces cognitive competition. The tempo (65-90 BPM) can promote a calm, alert state. Many people with ADHD find music more effective than silence for maintaining focus, but only when the music is instrumental and non-lyrical.',
+    a: 'It can make a dull task easier to sit through. Choose tracks without lyrics for reading and writing. If the music itself becomes interesting, switch to rain or brown noise.',
   },
   {
     q: 'What is the best ambient sound for ADHD?',
-    a: 'Brown noise and rain are consistently the most reported effective sounds for ADHD focus. Heavy rain provides broad-spectrum masking similar to brown noise but with more natural texture. Experiment with layering rain + brown noise at different volumes in LofiSpace to find your ideal combination.',
+    a: 'There isn’t one answer. White noise has some research behind it, and brown noise and rain are common favourites. Try one sound for a few days before changing it.',
   },
   {
     q: 'How long should an ADHD study session be?',
@@ -70,7 +70,7 @@ const ADHD_TIPS = [
   {
     emoji: '🔊',
     title: 'Start with brown noise or heavy rain',
-    desc: 'Open the Sounds panel. Set Rain to 70-80% or try Brown Noise if available. This is your sensory anchor — it satisfies the brain\'s stimulation-seeking before it starts looking for distractions.',
+    desc: 'Open the Sounds panel. Try Brown noise at 50–60% or Rain at 70%. Keep the same sound for a few sessions so it becomes part of the routine.',
   },
   {
     emoji: '📝',
@@ -80,22 +80,22 @@ const ADHD_TIPS = [
   {
     emoji: '⏱️',
     title: 'Use the Pomodoro timer — always',
-    desc: 'Start the timer even if you don\'t think you need it. The visual countdown provides external time awareness. When the bell rings, stop — even in hyperfocus. Breaking the session structure undermines future sessions.',
+    desc: 'Start the timer even if you don\'t think you need it. The countdown lets you see time passing. When it rings, at least stand up and check whether you still want to be doing this.',
   },
   {
     emoji: '📱',
     title: 'Put your phone in another room',
-    desc: 'The presence of a phone on your desk reduces cognitive capacity even if you don\'t use it. This effect is stronger for ADHD brains. Physical distance is more effective than "just not checking it".',
+    desc: 'If you have to walk to reach it, you will check it less. That is easier than relying on willpower every few minutes.',
   },
   {
     emoji: '🌡️',
     title: 'Keep the room slightly cool',
-    desc: '65-68°F (18-20°C) is the ideal focus temperature. Warm rooms increase drowsiness — especially after lunch. This is especially important for ADHD, where dopamine levels fluctuate with energy and alertness.',
+    desc: 'A stuffy, warm room makes anyone sleepy, especially after lunch. Open a window or take off a layer.',
   },
   {
     emoji: '🔄',
     title: 'Actually take the break',
-    desc: 'When the timer rings — stop. Stand up. Drink water. Look out the window. The break is not optional. It resets dopamine and lets the prefrontal cortex recover before the next session.',
+    desc: 'When the timer rings — stop. Stand up. Drink water. Look out the window. Skipping breaks feels productive for an hour and costs you the afternoon.',
   },
 ]
 
@@ -132,8 +132,8 @@ export default function AdhdFocusRoomPage() {
             <span className="text-amber-400">ADHD Focus Room</span>
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
-            A study space built around how ADHD brains actually work. Heavy rain or brown noise
-            for sensory grounding, lofi music without distracting lyrics, Pomodoro timer for
+            A plain study space with fewer things to pull you away. Rain, brown noise or white noise,
+            lofi music without distracting lyrics, Pomodoro timer for
             external time awareness, and a visual environment calm enough to let you focus.
             Free, no sign-up, no time limits.
           </p>
@@ -151,31 +151,26 @@ export default function AdhdFocusRoomPage() {
               Deep Work Room
             </Link>
           </div>
-          <LandingSoundBar />
+          <LandingSoundBar lead={['brown', 'white']} />
         </div>
 
         {/* Why sounds help ADHD */}
         <section className="mb-16 rounded-2xl border border-amber-500/15 bg-amber-950/10 p-8">
-          <h2 className="mb-4 text-xl font-bold text-white">Why Ambient Sounds Work for ADHD Brains</h2>
+          <h2 className="mb-4 text-xl font-bold text-white">What sound and a timer can do</h2>
           <div className="space-y-3 text-white/60 text-sm leading-relaxed">
             <p>
-              ADHD brains are characterised by lower baseline dopamine in the prefrontal cortex —
-              the region responsible for sustained attention, working memory, and impulse control.
-              When dopamine is low, the brain compensates by seeking stimulation from the
-              environment. This is the mechanism behind ADHD distraction.
+              A steady sound covers the small noises that pull you away. For some people with ADHD it
+              may do a little more: <a href="https://pubmed.ncbi.nlm.nih.gov/38428577/" target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">a 2024 review of 13 studies</a> found
+              a small improvement on tasks with white or pink noise in children and young adults with ADHD.
             </p>
             <p>
-              Brown noise and rain sounds provide the external stimulation the ADHD brain is
-              searching for — but they provide it in a controlled, non-distracting form. The
-              consistent sensory input satisfies the brain&apos;s demand without triggering
-              the novelty-seeking response that makes social media so powerful.
+              The effect was small, brown noise hasn’t been studied, and people without ADHD did slightly
+              worse with noise. So test it on yourself: one session with sound, one without, same kind of task.
             </p>
             <p>
-              The Pomodoro timer addresses the second major ADHD challenge: time blindness.
-              Without external time cues, ADHD brains have poor access to their internal sense
-              of time passing. The visible countdown makes time concrete, reduces task-avoidance
-              anxiety (&quot;I only have to do this for 25 minutes&quot;), and creates a
-              defined start point that helps with task initiation.
+              The timer helps in a different way. Many people with ADHD lose track of time, and a visible
+              countdown puts it back in view. “Only until the bell” is also an easier promise than
+              “until it’s finished”. This page is a study tool, not medical advice.
             </p>
           </div>
         </section>

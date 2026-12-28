@@ -171,6 +171,7 @@ const pt: Translations = {
     rain: 'Chuva', wave: 'Ondas do mar', cafe: 'Café',
     fire: 'Fogueira', wind: 'Vento', thunder: 'Trovão',
     forest: 'Floresta', city: 'Cidade',
+    brown: 'Ruído marrom', white: 'Ruído branco',
   },
 
   dn_labels: {

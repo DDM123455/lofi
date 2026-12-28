@@ -38,10 +38,10 @@ export const metadata: Metadata = {
 }
 
 const SCIENCE = [
-  { title: 'Giảm lo âu và căng thẳng', body: 'Nhạc quen thuộc, dễ chịu giúp hạ nồng độ cortisol. Học sinh nghe nhạc không lời êm dịu trước và trong khi học thường báo cáo mức lo âu thi cử thấp hơn và khả năng ghi nhớ tốt hơn.' },
-  { title: 'Tăng động lực và tâm trạng', body: 'Nhạc yêu thích kích hoạt dopamine, giúp bạn có động lực hơn và cảm thấy việc học "dễ chịu" hơn. Kết quả là bạn dễ ngồi vào bàn học hơn, ngồi lâu hơn, và quay lại vào ngày hôm sau.' },
-  { title: 'Tạo "mỏ neo" cho việc học', body: 'Nếu bạn luôn dùng cùng một playlist khi học, não bộ dần hình thành liên kết: nghe nhạc đó là tín hiệu để vào trạng thái học tập. Đây là lý do nhiều bạn thấy dễ tập trung hơn với "nhạc học bài" cố định thay vì playlist ngẫu nhiên.' },
-  { title: 'Che tiếng ồn xung quanh', body: 'Khi kết hợp với âm thanh môi trường, nhạc lofi phủ lên dải tần của những tiếng ồn gây xao nhãng — tiếng nói chuyện, xe cộ, tiếng gõ bàn phím — tạo thành một lớp "kén âm thanh" riêng cho bạn.' },
+  { title: 'Nhạc có lời gây cản trở', body: <>Trong một <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10162369/" target="_blank" rel="noopener noreferrer" className="text-violet-300 hover:text-violet-200">nghiên cứu năm 2023</a>, sinh viên nhớ và đọc hiểu kém hơn khi nghe bài hát có lời. Lofi không lời thì không khác im lặng là mấy.</> },
+  { title: 'Tâm trạng cũng đáng kể', body: 'Nhạc bạn thích giúp dễ ngồi vào bàn hơn. Với đa số người, đó mới là lợi ích thật.' },
+  { title: 'Cùng nhạc, cùng việc', body: 'Giữ một playlist riêng cho việc học, lâu dần nó thành tín hiệu bắt đầu. Bạn cũng đỡ phải chọn nhạc mỗi ngày.' },
+  { title: 'Che tiếng ồn xung quanh', body: 'Thêm mưa hoặc tiếng quán cà phê dưới nền nhạc để che tiếng nói chuyện, xe cộ và tiếng gõ phím.' },
 ]
 
 const COMBOS = [
@@ -54,15 +54,15 @@ const COMBOS = [
 const FAQ = [
   {
     q: 'Nghe nhạc có giúp học bài không?',
-    a: 'Còn tùy loại nhạc và loại bài. Nhạc không lời — đặc biệt là lofi hip-hop, nhạc cổ điển và ambient — thường cải thiện tâm trạng và giảm lo âu khi học mà không cạnh tranh với việc xử lý ngôn ngữ. Nhạc nhiều lời dễ ảnh hưởng đến khả năng đọc hiểu và viết, vì ca từ "chen ngang" giọng nói nội tâm khi bạn đang suy nghĩ.',
+    a: 'Nhạc làm việc học dễ chịu hơn, nên bạn dễ bắt đầu và ngồi lâu hơn. Nó không chắc giúp nhớ bài tốt hơn. Điều rõ nhất là nên tránh nhạc có lời: trong một nghiên cứu năm 2023, nhạc có lời làm giảm điểm ghi nhớ và đọc hiểu.',
   },
   {
     q: 'Nhạc nào tốt nhất để học bài?',
-    a: 'Phần lớn nghiên cứu ủng hộ nhạc không lời ở âm lượng vừa phải (60-70 dB): lofi hip-hop, piano cổ điển, ambient điện tử. Các đặc điểm quan trọng: không lời, tempo ổn định (80-120 BPM là phổ biến cho playlist tập trung), và độ phức tạp vừa đủ — đủ để "giữ tai" bạn nhưng không đòi hỏi chú ý.',
+    a: 'Nhạc không lời, mở nhỏ, và không khiến bạn muốn bấm chuyển bài. Lofi, piano, ambient hay nhạc phim đều được. Nếu nhận ra mình đang nghe nhạc thay vì học, hãy đổi bài hoặc tắt đi.',
   },
   {
     q: 'Nhạc lofi có tốt cho việc học không?',
-    a: 'Có — lofi hip-hop là thể loại phổ biến nhất để học bài không phải ngẫu nhiên. Các đặc điểm của nó phù hợp với sự tập trung: tempo khoảng 60-90 BPM (gần với nhịp tim khi thư giãn), hòa âm chịu ảnh hưởng jazz đủ thú vị để không nhàm chán, và chất âm "mộc" đặc trưng mà nhiều người thấy dễ chịu, không gây mệt mỏi khi nghe lâu.',
+    a: 'Đây là lựa chọn an toàn vì chậm, đều và không lời. Trong nghiên cứu năm 2023, lofi không lời không giúp cũng không hại so với im lặng, nên hãy bật vì bạn thích.',
   },
   {
     q: 'Hiệu ứng Mozart là gì?',
@@ -70,7 +70,7 @@ const FAQ = [
   },
   {
     q: 'Nên dùng tai nghe hay loa khi học bài?',
-    a: 'Tai nghe thường tốt hơn khi học ở không gian chung — chặn tiếng ồn bên ngoài và giúp bạn kiểm soát môi trường âm thanh của riêng mình. Tai nghe chụp tai (over-ear) đỡ mỏi hơn tai nghe nhét tai khi dùng lâu. Nên giữ âm lượng ở mức 65-70 dB trở xuống (tương đương một cuộc trò chuyện bình thường) để bảo vệ thính giác trong những buổi học dài.',
+    a: 'Ở chung phòng với người khác thì dùng tai nghe, ở một mình thì dùng loa. Khi học lâu, để âm lượng đủ nhỏ để vẫn nghe được người khác gọi, và cho tai nghỉ trong giờ giải lao.',
   },
   {
     q: 'Nhạc học bài trên LofiSpace có miễn phí không?',

@@ -7,6 +7,7 @@ import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { EmbedThis } from '@/components/seo/EmbedThis'
+import { SceneRooms, type SceneRoom } from '@/components/seo/SceneRooms'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
@@ -36,36 +37,32 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: 'What is an online study room?',
-    a: 'An online study room is a virtual workspace with ambient music, focus timers and productivity tools that simulate the atmosphere of studying in a library or café — without leaving your home.',
+    q: 'Is anyone else in the study room?',
+    a: 'No. This is a room for one: no camera, no chat, no strangers. If you want company, send the room link to a friend. You both open the same scene and sounds, and each of you runs your own timer.',
   },
   {
-    q: 'Is this free to use?',
-    a: 'Yes, LofiSpace is completely free. No account or subscription needed. Open the workspace and start studying immediately.',
+    q: 'What happens to my timer and to-do list when I close the tab?',
+    a: 'Your tasks, streak and saved rooms stay in this browser on this device. Nothing is sent to an account, because there isn’t one. If you clear your browser data, they are cleared too.',
   },
   {
-    q: 'Does it work on mobile?',
-    a: 'Yes, LofiSpace is fully responsive and works on phones and tablets. All widgets are touch-friendly.',
+    q: 'Can I keep a room I like?',
+    a: 'Yes. Save up to six rooms inside the workspace, each with its own scene, music and sound levels. You can also bookmark the link: the whole setup is stored in the address.',
   },
   {
-    q: 'Can I embed it in Notion?',
-    a: 'Yes. Open the workspace, customise it, then copy the link and paste it into a Notion /embed block.',
+    q: 'Does it work on a school Chromebook or a phone?',
+    a: 'It runs in a normal browser tab, so there is nothing to install. The music comes from YouTube, which some schools block. The rain, café and fireplace sounds are made by the page and still play.',
   },
   {
-    q: 'What is the Pomodoro timer?',
-    a: 'The Pomodoro technique splits study sessions into 25-minute focused intervals with 5-minute breaks. LofiSpace has a built-in Pomodoro timer that awards XP when a session completes.',
+    q: 'Do I have to pay at some point?',
+    a: 'No. Every scene, sound and timer setting is free, and there is no trial that runs out.',
   },
 ]
 
-const FEATURES = [
-  { emoji: '🎵', title: 'Lofi Music Player', desc: 'Curated lofi streams from different genres — jazz hop, synthwave, chill beats.' },
-  { emoji: '🌧️', title: 'Ambient Sound Mixer', desc: 'Layer rain, café noise, fire crackling, wind — create your perfect soundscape.' },
-  { emoji: '🍅', title: 'Pomodoro Timer', desc: '25-minute focus sessions with XP rewards. Build streaks and level up.' },
-  { emoji: '✅', title: 'To-Do List', desc: 'Add tasks, check them off, auto-log completions to your daily calendar.' },
-  { emoji: '📅', title: 'Daily Calendar', desc: 'Track what you accomplished each day. Completed tasks appear automatically.' },
-  { emoji: '⭐', title: 'XP & Achievements', desc: 'Earn XP for every Pomodoro. Level up and unlock achievements.' },
-  { emoji: '🌤️', title: 'Weather Widget', desc: 'Live weather for your city. Background auto-adapts to current conditions.' },
-  { emoji: '🌙', title: 'Come Home Mode', desc: 'When the study session ends, switch to a calm evening mode to unwind before bed.' },
+const ROOMS: SceneRoom[] = [
+  { bg: 'study-nook', name: 'The desk by the window', mix: 'ls=lofi1&lv=45&at=rain:35', desc: 'Open notebook, warm lamp, a stack of books. The calmest room here and a good first pick for homework or revision.' },
+  { bg: 'street-scene', name: 'The café street', mix: 'ls=lofi4&lv=50&at=cafe:45', desc: 'People at tables under green trees, with café murmur underneath. For the days when studying at home feels too quiet.' },
+  { bg: 'balcony-twilight', name: 'The evening balcony', mix: 'ls=lofi1&lv=50&at=city:20,wind:15', desc: 'String lights, plants and a purple skyline. It suits the last hour of the day, when you only have reading left.' },
+  { bg: 'cabin-winter', name: 'The cabin in the snow', mix: 'ls=lofi1&lv=40&at=fire:50,wind:20', desc: 'A lit window by a frozen river and a crackling fire. Dark enough for late nights.' },
 ]
 
 export default function OnlineStudyRoomPage() {
@@ -102,8 +99,8 @@ export default function OnlineStudyRoomPage() {
             <span className="text-violet-400">Online Study Room</span>
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
-            Study online with lofi music, ambient sounds, a built-in Pomodoro timer, to-do list
-            and XP rewards — everything you need in one beautiful workspace.
+            Choose a cosy room, press play and study. The scene, soft lofi, rain or café sounds and a
+            timer are already there, and nobody asks for your camera or your email.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
@@ -124,43 +121,47 @@ export default function OnlineStudyRoomPage() {
           <EmbedThis src={workspaceUrl} creditHref="/online-study-room" creditText="Online study room" />
         </div>
 
-        {/* Feature grid */}
-        <section className="mb-16">
-          <h2 className="mb-8 text-center text-2xl font-bold text-white">
-            Everything in One Place
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FEATURES.map(f => (
-              <div
-                key={f.title}
-                className="rounded-2xl border border-white/8 bg-white/4 p-5 transition-all hover:border-violet-500/30 hover:bg-white/6"
-              >
-                <div className="mb-3 text-3xl">{f.emoji}</div>
-                <h3 className="mb-1 font-semibold text-white text-sm">{f.title}</h3>
-                <p className="text-xs text-white/45 leading-relaxed">{f.desc}</p>
-              </div>
-            ))}
-          </div>
+        <SceneRooms
+          title="Pick a place to study"
+          intro="Four rooms people can settle into straight away. Each one opens with its scene, sounds and a 25-minute timer already set, and you can change any of it."
+          rooms={ROOMS}
+        />
+
+        <section className="mx-auto mb-16 max-w-2xl space-y-4 leading-relaxed text-white/60">
+          <h2 className="text-2xl font-bold text-white">What an hour in here looks like</h2>
+          <p>
+            Open a room and write one line in the to-do list. Make it something you can finish: “problem set 3,
+            questions 1 to 6” beats “maths”. Turn the music down until you stop noticing it, then press Start.
+          </p>
+          <p>
+            Twenty-five minutes later the timer rings. Tick the task off, stand up, leave the screen for five
+            minutes. The second round is usually easier, because the room is already set up and you know what
+            comes next. Two rounds and a break fill the hour.
+          </p>
+          <p>
+            Come back tomorrow and open the same room. Using one scene for one kind of work is a simple habit,
+            and it saves you ten minutes of choosing a playlist.
+          </p>
         </section>
 
-        {/* How it works */}
-        <section className="mb-16 rounded-2xl border border-white/8 bg-white/3 p-8">
-          <h2 className="mb-6 text-center text-2xl font-bold text-white">How It Works</h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {[
-              { step: '1', title: 'Open the Workspace', desc: 'No account needed. Click the button above and start immediately.' },
-              { step: '2', title: 'Customise Your Vibe', desc: 'Choose lofi music, layer ambient sounds, pick a background scene.' },
-              { step: '3', title: 'Start a Pomodoro', desc: 'Hit Start, focus for 25 minutes, earn XP. Build your streak.' },
-            ].map(s => (
-              <div key={s.step} className="flex flex-col items-center text-center">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 text-lg font-bold text-white">
-                  {s.step}
-                </div>
-                <h3 className="mb-1 font-semibold text-white">{s.title}</h3>
-                <p className="text-sm text-white/50">{s.desc}</p>
-              </div>
-            ))}
-          </div>
+        <section className="mx-auto mb-16 max-w-2xl space-y-4 leading-relaxed text-white/60">
+          <h2 className="text-2xl font-bold text-white">A quiet room, a video room or a stream?</h2>
+          <p>
+            “Online study room” can mean three different things. <strong className="text-white">Video rooms</strong> such
+            as StudyStream or Study Together put you on camera with other students. They are good when you need
+            someone to notice that you left. <strong className="text-white">Lofi streams</strong> on YouTube give you music
+            and a picture, and nothing to set.
+          </p>
+          <p>
+            This one is the third kind: a <strong className="text-white">quiet room of your own</strong>, with a timer, a
+            task list and sounds you can adjust. Choose it if a camera makes you tense, if you share a room and
+            can’t talk, or if you just want to start within ten seconds. We compare the options, including the
+            ones we didn’t build, in <Link href="/blog/best-free-online-study-rooms-2026" className="text-violet-300 hover:text-violet-200">15 free online study rooms</Link>.
+          </p>
+          <p>
+            Want a stronger theme? There is an <Link href="/anime-study-room" className="text-violet-300 hover:text-violet-200">anime study room</Link>, and
+            the <Link href="/virtual-study-room" className="text-violet-300 hover:text-violet-200">virtual study room</Link> page shows how to build one and share it with a class.
+          </p>
         </section>
 
         {/* FAQ */}

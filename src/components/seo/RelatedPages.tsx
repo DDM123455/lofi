@@ -45,13 +45,37 @@ const ALL_STUDY_ROOMS: RelatedPage[] = [
   { href: '/timers',               emoji: '⏲️', title: 'Online Timers',        description: 'Countdown timers from 1 minute to 2 hours' },
 ]
 
+// Every page used to end with all 35 links, the same block of text on 30 pages. Now each page gets
+// its closest neighbours plus a few from the other groups. Both picks walk round the lists, so
+// every page here still receives links from several others.
+const GROUP: Record<string, number> = {
+  '/online-study-room': 0, '/anime-study-room': 0, '/coding-room': 0, '/focus-room': 0, '/deep-work-room': 0,
+  '/adhd-focus-room': 0, '/virtual-study-room': 0, '/study-with-me': 0, '/website-for-studying': 0,
+  '/coffee-shop-sounds': 1, '/study-music': 1, '/coding-music': 1, '/thunderstorm-sounds': 1, '/forest-sounds': 1,
+  '/fireplace-sounds': 1, '/lofi-music': 1, '/rain-sounds': 1, '/white-noise': 1, '/brown-noise': 1,
+  '/ambient-sounds': 1, '/focus-music': 1,
+}
+const TOOLS = 2 // timers, Notion widgets and progress pages: everything not listed above
+const groupOf = (href: string) => GROUP[href] ?? TOOLS
+const take = <T,>(list: T[], start: number, n: number) =>
+  Array.from({ length: Math.min(n, list.length) }, (_, i) => list[(start + i) % list.length])
+
+export function relatedFor(current?: string): RelatedPage[] {
+  const at = Math.max(0, ALL_STUDY_ROOMS.findIndex(p => p.href === current))
+  const mine = groupOf(current ?? '/online-study-room')
+  const same = ALL_STUDY_ROOMS.filter(p => groupOf(p.href) === mine)
+  const others = ALL_STUDY_ROOMS.filter(p => groupOf(p.href) !== mine)
+  const pos = same.findIndex(p => p.href === current)
+  return [...take(same.filter(p => p.href !== current), Math.max(0, pos), 5), ...take(others, at * 3, 3)]
+}
+
 interface Props {
   exclude?: string      // href to exclude (the current page)
   title?: string
 }
 
-export function RelatedPages({ exclude, title = 'Explore Other Study Rooms' }: Props) {
-  const pages = ALL_STUDY_ROOMS.filter(p => p.href !== exclude)
+export function RelatedPages({ exclude, title = 'Keep exploring' }: Props) {
+  const pages = relatedFor(exclude)
 
   return (
     <section className="mt-16 border-t border-white/5 pt-12">

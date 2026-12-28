@@ -51,7 +51,7 @@ const FAQ = [
   },
   {
     q: 'Tiếng ồn trắng có phù hợp cho người dễ mất tập trung (ADHD) không?',
-    a: 'Có, nhiều nghiên cứu và trải nghiệm thực tế cho thấy tiếng ồn trắng hoặc nâu có thể giúp người dễ mất tập trung duy trì sự chú ý tốt hơn, vì nó cung cấp một mức kích thích nền ổn định, giảm bớt việc não bộ "tìm kiếm" kích thích khác từ môi trường xung quanh.',
+    a: 'Có thể. Một tổng hợp năm 2024 từ 13 nghiên cứu thấy tiếng ồn trắng hoặc hồng giúp trẻ em và người trẻ ADHD làm bài tốt hơn một chút, còn người không ADHD thì kém đi một chút. Bạn nên thử một buổi có và một buổi không để so sánh.',
   },
   {
     q: 'Nên kết hợp tiếng ồn trắng với gì khi học tập?',
@@ -64,7 +64,7 @@ const FAQ = [
 ]
 
 export default function AmThanhTrangTapTrungPage() {
-  const workspaceUrl = '/workspace?at=rain:70,wind:30&clk=1'
+  const workspaceUrl = '/workspace?at=white:50&clk=1'
 
   return (
     <>
@@ -114,7 +114,7 @@ export default function AmThanhTrangTapTrungPage() {
               Thử Tiếng Mưa
             </Link>
           </div>
-          <LandingSoundBar lang="vi" />
+          <LandingSoundBar lang="vi" lead={['white', 'brown']} />
         </div>
 
         {/* Section 1 */}

@@ -22,6 +22,8 @@ export const AMBIENT_SOUNDS = [
   { id: 'thunder', label: 'Thunder',     icon: '⛈️' },
   { id: 'forest',  label: 'Forest',      icon: '🌳' },
   { id: 'city',    label: 'City',        icon: '🏙️' },
+  { id: 'brown',   label: 'Brown noise', icon: '🟤' },
+  { id: 'white',   label: 'White noise', icon: '⚪' },
 ] as const
 
 export type AmbientId = typeof AMBIENT_SOUNDS[number]['id']
@@ -29,4 +31,5 @@ export type AmbientId = typeof AMBIENT_SOUNDS[number]['id']
 export const AMBIENT_ICONS: Record<string, string> = {
   rain: '🌧️', wave: '🌊', cafe: '☕', fire: '🔥',
   wind: '🍃', thunder: '⛈️', forest: '🌳', city: '🏙️',
+  brown: '🟤', white: '⚪',
 }

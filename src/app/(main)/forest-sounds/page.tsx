@@ -8,7 +8,7 @@ import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 export const metadata: Metadata = {
   title: { absolute: 'Forest Sounds for Focus & Relaxation: Free Online' },
   description:
-    'Free forest sounds online — birds, rustling leaves, and wind through trees. Natural ambience for studying, relaxation, and sleep. No sign-up.',
+    'Free forest sounds online: rustling leaves and wind through trees for studying, reading and relaxing. Mix with rain or lofi. No sign-up.',
   keywords: [
     'forest sounds', 'forest sounds for studying', 'nature sounds forest',
     'forest ambient sounds', 'forest sounds online', 'forest background noise',
@@ -40,23 +40,23 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Why are forest sounds good for studying?',
-    a: 'Forest sounds work through two mechanisms. First, they mask unpredictable distractions with consistent natural ambient sound. Second, they trigger Attention Restoration Theory (ART) effects — exposure to natural soundscapes, even recorded ones, has been shown to reduce mental fatigue and restore directed attention. This is why a walk in the woods feels refreshing: the natural environment gives your voluntary attention system a rest.',
+    a: 'Rustling leaves are soft, even and free of words, so they cover small noises without asking for attention. Many people find them gentler than static or music.',
   },
   {
     q: 'What is Attention Restoration Theory?',
-    a: 'Attention Restoration Theory (ART), developed by Rachel and Stephen Kaplan, proposes that natural environments replenish directed attention capacity. Natural sounds — birdsong, wind, water — engage "soft fascination" that allows the voluntary attention system to rest and recover. Research shows that even brief exposure to recorded nature sounds reduces stress and improves subsequent focus performance.',
+    a: 'It is an idea from psychologists Rachel and Stephen Kaplan: time in nature lets tired attention recover, because natural scenes hold our interest without effort. Most of the evidence is about being outdoors or looking at nature. A recording is a smaller dose, so take the real walk when you can.',
   },
   {
     q: 'Are forest sounds good for sleep?',
-    a: 'Yes. Forest sounds are among the most effective natural sleep aids. Birdsong specifically is processed by the brain as a safety signal — birds only sing when the environment is safe and predator-free. Soft wind and rustling leaves provide gentle broadband masking. For sleep, use forest sounds without any music at a low-to-moderate volume.',
+    a: 'Some people like them at night. Use a low volume and no music. If any sound keeps you awake, silence is better.',
   },
   {
     q: 'Do nature sounds reduce stress?',
-    a: 'Multiple studies confirm nature sounds lower cortisol levels, reduce heart rate, and decrease activity in the amygdala (the brain\'s threat-detection centre). One University of Sussex study found that nature sounds shifted brain connectivity away from inward-focused worry toward outward-focused processing — effectively reducing rumination and anxiety.',
+    a: 'They can help you relax for a while. In a small 2017 brain-imaging study from Brighton and Sussex Medical School, people’s heart activity looked more relaxed with natural sounds than with artificial ones. That is not a treatment for stress or anxiety.',
   },
   {
     q: 'What is the best nature sound for studying?',
-    a: 'For studying specifically, forest sounds with birdsong and a gentle stream tend to outperform ocean sounds (too variable) and pure silence (no masking). Combining forest sounds with lofi music at a lower volume creates a layered environment with both the masking benefit of ambient noise and the motivational benefit of gentle music.',
+    a: 'The one you forget about. Leaves are light and airy, rain is better at covering voices, and waves rise and fall more, which some people find distracting.',
   },
   {
     q: 'Is LofiSpace forest sounds free?',
@@ -85,7 +85,7 @@ export default function ForestSoundsPage() {
       <JsonLd
         type="WebApplication"
         name="LofiSpace Forest Sounds"
-        description="Free forest sounds online for studying, relaxation, and sleep. Natural ambient sounds — birds, wind, rustling leaves."
+        description="Free forest sounds online for studying, relaxation, and sleep. Rustling leaves and wind."
         url="https://www.focusworkspace.app/forest-sounds"
         keywords={['forest sounds', 'nature sounds', 'forest ambient', 'birdsong sounds']}
       />
@@ -143,23 +143,23 @@ export default function ForestSoundsPage() {
 
         {/* ART section */}
         <section className="mb-16 rounded-2xl border border-green-500/15 bg-green-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">The Science: Why Nature Sounds Restore Focus</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">What we know about nature sounds</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Attention Restoration Theory (ART)</h3>
-              <p>Natural environments engage "soft fascination" — effortless attention that lets the voluntary attention system recover. Even recorded forest sounds trigger partial ART benefits, reducing mental fatigue during long study sessions.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Relaxing, in a small study</h3>
+              <p>Researchers in Brighton <a href="https://www.nature.com/articles/srep45273" target="_blank" rel="noopener noreferrer" className="text-green-300 hover:text-green-200">compared natural and artificial sounds</a> in 2017. With natural sounds, people’s heart activity pointed to rest rather than alertness.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Birdsong as a safety signal</h3>
-              <p>Birds only sing when they feel safe. Evolutionary psychology suggests your brain interprets birdsong as confirmation that no predators are nearby — reducing ambient vigilance and freeing cognitive resources for focused work.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Attention and nature</h3>
+              <p>The Kaplans’ theory says nature lets tired attention recover. Outdoors is where that is best supported, so use these sounds at the desk and go outside in the break.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Cortisol reduction</h3>
-              <p>Multiple studies show that listening to nature sounds lowers cortisol (the stress hormone) more effectively than urban sounds. Lower cortisol means less anxiety and better working memory — direct benefits for studying.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Softer than static</h3>
+              <p>Leaves swell and thin out a little all the time. If white noise sounds harsh to you, this is a gentler way to cover a room.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Consistent masking without monotony</h3>
-              <p>Unlike pure white noise, forest sounds have micro-variations — a bird call here, a gust of wind there — that prevent listener fatigue while still providing consistent masking. This makes them more sustainable over long study sessions.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">What you will hear here</h3>
+              <p>Leaves and a light breeze. There is no birdsong in our forest sound, which keeps it even enough to work with.</p>
             </div>
           </div>
         </section>

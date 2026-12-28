@@ -57,7 +57,7 @@ const FAQ = [
 ]
 
 const FEATURES = [
-  { emoji: '🌧️', label: '8 lớp âm thanh nền, chỉnh âm lượng độc lập' },
+  { emoji: '🌧️', label: '10 lớp âm thanh nền, chỉnh âm lượng độc lập' },
   { emoji: '🍅', label: 'Chu kỳ Pomodoro với thời lượng tuỳ chỉnh' },
   { emoji: '🎵', label: 'Nhạc lofi tuỳ chọn — không bắt buộc' },
   { emoji: '🔥', label: 'Streak + bản đồ nhiệt trên Focus Dashboard' },

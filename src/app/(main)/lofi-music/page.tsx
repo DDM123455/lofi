@@ -40,7 +40,7 @@ const GENRES = [
     emoji: '🎵',
     name: 'Lofi Hip Hop',
     bpm: '65–85 BPM',
-    desc: 'Warm, dusty beats with vinyl crackle and jazz samples. The quintessential study music genre. Triggers flow states without lyrical distraction.',
+    desc: 'Warm, dusty beats with vinyl crackle and jazz samples. The sound most people mean by study beats, with no lyrics to follow.',
     best: 'General studying, homework, reading',
     color: 'violet',
   },
@@ -64,7 +64,7 @@ const GENRES = [
     emoji: '🌊',
     name: 'Ambient',
     bpm: '55–70 BPM',
-    desc: 'Textures, drones, and slow-evolving pads. Minimal rhythm. Puts the brain in a receptive, meditative state.',
+    desc: 'Textures, drones, and slow-evolving pads. Minimal rhythm. Good when even a beat feels like too much.',
     best: 'Meditation, deep reading, heavy thinking',
     color: 'teal',
   },
@@ -73,7 +73,7 @@ const GENRES = [
 const FAQ = [
   {
     q: 'Why does lofi music help with studying?',
-    a: 'Lofi music sits in a productivity sweet spot: it is structured enough to provide rhythmic stimulation (which increases arousal and alertness), but lacks lyrics and melodic hooks that would compete for language-processing resources. The result is gentle background activation without cognitive interference.',
+    a: 'It is slow, repetitive and has no words, so there is little to listen to. It covers small noises and makes a long session feel less empty. It won’t raise your scores by itself.',
   },
   {
     q: 'What is lofi music exactly?',
@@ -81,7 +81,7 @@ const FAQ = [
   },
   {
     q: 'Is lofi music better than silence for studying?',
-    a: 'For most people, yes — moderate background music (~50-70 dB) outperforms silence on creative tasks and tasks requiring sustained attention. However, for tasks requiring heavy verbal processing (writing, reading dense text), silence or instrumental-only music is better. Lofi hits the right balance for most study scenarios.',
+    a: 'Not by much, if at all. A 2023 study found that instrumental lofi neither helped nor hurt memory and reading compared with silence, while songs with lyrics did hurt. So play it if you enjoy it, and turn it off when a task gets hard.',
   },
   {
     q: 'What is the difference between lofi and chillhop?',
@@ -206,10 +206,10 @@ export default function LofiMusicPage() {
           <h2 className="mb-6 text-2xl font-bold text-white text-center">Best Lofi Music + Ambient Sound Combos</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              { title: '📚 Classic Study Mix', recipe: 'Lofi hip hop 70% + Rain 50% + Café 25%', desc: 'The most popular combination. Timeless. Works for nearly every type of study session.' },
+              { title: '📚 Classic Study Mix', recipe: 'Lofi hip hop 70% + Rain 50% + Café 25%', desc: 'A good place to start: music in front, rain behind it, a little café murmur.' },
               { title: '💻 Late-Night Code Mix', recipe: 'Synthwave 75% + City Night 40% + Rain 30%', desc: 'High-energy lofi for extended coding or writing sessions after dark.' },
               { title: '🔥 Cosy Winter Mix', recipe: 'Lofi hip hop 65% + Fire 50% + Rain 35%', desc: 'Warm and intimate. For journaling, reading, or creative projects on rainy days.' },
-              { title: '🌿 Nature Study Mix', recipe: 'Chillhop 60% + Forest 45% + Ocean 25%', desc: 'Biophilic soundscape. Reduces cortisol and anxiety during high-stress study periods.' },
+              { title: '🌿 Nature Study Mix', recipe: 'Chillhop 60% + Forest 45% + Ocean 25%', desc: 'Leaves and waves under a warm beat, for calmer days.' },
               { title: '🎷 Jazz Study Mix', recipe: 'Chillhop 70% + Café 40%', desc: 'Live jazz instruments over the ambient murmur of a coffee shop.' },
               { title: '🌊 Minimal Focus Mix', recipe: 'Ambient music 50% + Rain 70%', desc: 'Almost silent but never silent. For tasks requiring maximum verbal processing.' },
             ].map(item => (

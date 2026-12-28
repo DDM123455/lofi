@@ -17,7 +17,7 @@ export interface TimerInfo {
   intro: string
   uses: TimerUse[]
   tips: string[]
-  /** Page-specific questions; shared ones are appended by `timerFaq`. */
+  /** Questions about this length only; shared ones are on /timers. */
   faq: TimerFaq[]
   emoji: string
   /** Search title / meta description for this timer only (else the shared pattern below). */
@@ -581,16 +581,8 @@ export const TIMER_MINUTES = TIMERS.map(t => t.minutes)
 export const getTimer = (m: number) => TIMERS.find(t => t.minutes === m)
 
 /** Shared questions, worded for this length and appended after the page-specific ones. */
-export function timerFaq(t: TimerInfo): TimerFaq[] {
-  const m = t.minutes
-  const d = fmtDuration(m)
-  const shared: TimerFaq[] = [
-    { q: `How do I set a ${m} minute timer?`, a: `It is already set. This page opens with ${d} on the clock, so just press Start (or the Space bar). Use +1 min or −1 min to adjust, R to reset, and F for fullscreen.` },
-    { q: 'Does it work if I switch tabs?', a: `Yes. The timer counts against the exact end time instead of counting ticks, so it stays accurate in a background tab, and the time left is shown in the tab title. The alarm is scheduled when you press Start, so it rings on time even if the browser slows down background tabs.` },
-    { q: 'Can I use it in fullscreen?', a: 'Yes. Press F or the fullscreen button to fill the screen with large, high-contrast digits. That makes it easy to read from across a classroom, gym or kitchen.' },
-  ]
-  return [...t.faq, ...shared].slice(0, 4)
-}
+/** Only questions about this length. The shared ones (background tabs, fullscreen) are answered once, on /timers. */
+export const timerFaq = (t: TimerInfo): TimerFaq[] => t.faq
 
 /** Neighbours first (N−1, N+1 when they exist), then the popular lengths. */
 export const POPULAR_TIMERS = [5, 10, 15, 20, 25, 30, 45, 60]

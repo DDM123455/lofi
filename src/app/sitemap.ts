@@ -119,12 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return d > acc ? d : acc
   }, new Date('2026-06-29'))
 
-  const categoryRoutes: MetadataRoute.Sitemap = BLOG_CATEGORIES.map(c => ({
-    url: `${BASE}/blog/category/${c.slug}`,
-    lastModified: newestBlog,
-    changeFrequency: 'weekly',
-    priority: 0.6,
-  }))
+  // Category pages repeat the /blog cards and are noindexed, so they stay out of the sitemap.
 
   // /workspace/p/* preset pages are noindexed (doorway-page avoidance) — excluded from sitemap
 
@@ -146,5 +141,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const d = dates[r.url.slice(BASE.length) || '/']
     return d ? { ...r, lastModified: D(d) } : r
   })
-  return [...dated, ...categoryRoutes, ...blogRoutes]
+  return [...dated, ...blogRoutes]
 }

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'What type of music is best for focus?',
-    a: 'Instrumental music without lyrics is consistently the most effective for cognitive work. Lyrics compete with the verbal processing systems you use for reading and writing. Within instrumental music, lofi hip hop and ambient music are the most commonly cited genres for sustained focus, owing to their consistent tempo and non-demanding melodic structure.',
+    a: 'Music without words is the safest choice for reading and writing. In a 2023 study, songs with lyrics lowered memory and reading scores, while instrumental lofi made no clear difference compared with silence.',
   },
   {
     q: 'Does music improve focus and productivity?',
@@ -47,15 +47,15 @@ const FAQ = [
   },
   {
     q: 'Should I listen to music while studying?',
-    a: 'It depends on the task. For reading, note-taking, or problem-solving: instrumental lofi or ambient music is beneficial. For tasks requiring you to mentally formulate language (writing essays, editing, composing): silence or non-melodic ambient sounds (rain, brown noise) are better. Use LofiSpace to switch between music and pure ambient depending on your task.',
+    a: 'Try it and compare. Instrumental music is fine for many people during routine work. For writing or learning something difficult, rain, brown noise or silence may suit you better.',
   },
   {
     q: 'What is the Mozart Effect?',
-    a: 'The Mozart Effect refers to a 1993 study suggesting that listening to Mozart temporarily improved spatial reasoning. The effect was small and specific — it has since been largely debunked as a generalised "music makes you smarter" claim. However, the broader principle holds: appropriate music modulates arousal and creates conditions for better focus. The effect is about the environment, not the specific composer.',
+    a: 'It comes from a 1993 study in which people did slightly better on a spatial task just after hearing Mozart. The effect was small and short, and later studies often failed to repeat it. Music doesn’t make you smarter.',
   },
   {
     q: 'Is lofi music the same as focus music?',
-    a: 'Lofi hip hop is the most popular genre within the focus music category, but focus music is broader. LofiSpace offers lofi hip hop, chillhop, synthwave, and ambient music — all without lyrics and all designed to support focused work. Each genre has different energy levels suitable for different tasks.',
+    a: 'Lofi is one kind of focus music. LofiSpace plays lofi hip hop, chillhop and synthwave, and you can paste any YouTube link if you prefer something else.',
   },
   {
     q: 'Can I listen to focus music and ambient sounds together?',
@@ -100,20 +100,20 @@ const MUSIC_TYPES = [
 
 const HOW_IT_AFFECTS_BRAIN = [
   {
-    title: 'Arousal regulation',
+    title: 'Matching your energy',
     body: 'Some people prefer steady, low-volume music while working. Try it alongside silence and see which makes your task easier.',
   },
   {
     title: 'Masking distracting noise',
-    body: 'Background noise — office chatter, traffic, HVAC — triggers involuntary attention responses. Focus music covers these auditory interruptions, reducing the number of times your attention is pulled away from your task.',
+    body: 'Quiet music can cover chatter, traffic or a noisy fan, so fewer small sounds catch your ear. Keep it only as loud as it needs to be.',
   },
   {
-    title: 'Pavlovian conditioning',
+    title: 'A starting signal',
     body: 'Starting the same playlist can be a cue to begin studying. Keep it if it helps you settle in, or switch to silence when it distracts you.',
   },
   {
-    title: 'Mood elevation',
-    body: 'Music activates the brain\'s reward system, releasing dopamine. A small mood boost improves creative performance and reduces the resistance to starting difficult tasks. This is separate from the masking effect and explains why music helps even in quiet environments.',
+    title: 'Mood',
+    body: 'Music you like can make a dull task easier to begin. That is a good reason to use it, even though it doesn’t improve your memory.',
   },
 ]
 
@@ -203,7 +203,7 @@ export default function FocusMusicPage() {
 
         {/* How music affects the brain */}
         <section className="mb-16 rounded-2xl border border-cyan-500/15 bg-cyan-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">How Focus Music Affects Your Brain</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">What focus music can and can’t do</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {HOW_IT_AFFECTS_BRAIN.map(item => (
               <div key={item.title}>

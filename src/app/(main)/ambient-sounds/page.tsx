@@ -36,11 +36,11 @@ export const metadata: Metadata = {
 }
 
 const SOUNDS = [
-  { emoji: '🌧️', name: 'Rain', desc: 'Light or heavy rain — the most effective sound for masking distractions and entering deep focus.' },
-  { emoji: '☕', name: 'Café', desc: 'Coffee shop murmur — moderate ambient noise proven to enhance creative performance.' },
+  { emoji: '🌧️', name: 'Rain', desc: 'Steady and even, so it covers voices and small noises well. A good first sound to try.' },
+  { emoji: '☕', name: 'Café', desc: 'A low murmur with no words you can follow. Nice for writing and brainstorming.' },
   { emoji: '🔥', name: 'Fire crackling', desc: 'Warm hearth crackling — perfect for cosy evening study sessions and a calm atmosphere.' },
   { emoji: '🌊', name: 'Ocean waves', desc: 'Rhythmic wave pattern — deeply relaxing, ideal for creative work and meditation sessions.' },
-  { emoji: '🌿', name: 'Forest', desc: 'Birds, leaves, gentle wind — nature sounds reduce cortisol and stress while maintaining alertness.' },
+  { emoji: '🌿', name: 'Forest', desc: 'Leaves moving in a light breeze. Airy and quiet, for reading.' },
   { emoji: '⛈️', name: 'Thunderstorm', desc: 'Dramatic rain and distant thunder — intense masking for deep work in noisy environments.' },
   { emoji: '🌬️', name: 'Wind', desc: 'Gentle breeze or strong wind — adds subtle movement to your soundscape.' },
   { emoji: '🌃', name: 'City at night', desc: 'Distant traffic, occasional voices — the urban background hum that many people find energising.' },
@@ -57,7 +57,7 @@ const FAQ = [
   },
   {
     q: 'What is the best ambient sound for studying?',
-    a: 'It depends on the task. For deep focus work: rain or brown noise. For creative work: café sounds at moderate volume (~70 dB). For reading: soft nature sounds. For ADHD: brown noise or rain. Experiment with LofiSpace\'s mixer to find your ideal combination.',
+    a: 'Try rain or brown noise first if you need to cover voices, café murmur for writing, and leaves or waves for reading. People differ, so keep the one you stop noticing.',
   },
   {
     q: 'Can I mix multiple ambient sounds together?',
@@ -172,7 +172,7 @@ export default function AmbientSoundsPage() {
               { title: '🧠 Deep Focus Mix', sounds: 'Heavy Rain 80% + Lofi music 50%', desc: 'Minimal. Powerful masking. No social cues — just you and the work.' },
               { title: '🔥 Cosy Evening Mix', sounds: 'Fire 50% + Rain 35% + Lofi 60%', desc: 'Warm, intimate, perfect for journaling, reading, or creative writing.' },
               { title: '💻 Developer Flow Mix', sounds: 'City Night 40% + Rain 30% + Synthwave 70%', desc: 'Urban energy with rain in the background — perfect for late-night coding.' },
-              { title: '🌿 Nature Calm Mix', sounds: 'Forest 50% + Ocean 30% + Lofi 65%', desc: 'Biophilic sounds reduce cortisol. Great for high-anxiety days.' },
+              { title: '🌿 Nature Calm Mix', sounds: 'Forest 50% + Ocean 30% + Lofi 65%', desc: 'Leaves and waves under soft music, for days when you feel wound up.' },
               { title: '⛈️ Storm Deadline Mix', sounds: 'Thunderstorm 70% + Rain 60%', desc: 'Maximum drama. When you have 3 hours and a deadline at midnight.' },
             ].map(item => (
               <div key={item.title} className="rounded-xl border border-white/8 bg-white/4 p-5">

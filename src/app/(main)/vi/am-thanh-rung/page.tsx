@@ -40,23 +40,23 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Vì sao âm thanh rừng lại tốt cho việc học tập?',
-    a: 'Âm thanh rừng hoạt động theo hai cơ chế. Thứ nhất, chúng che đi các yếu tố gây xao nhãng bất ngờ bằng một lớp âm thanh thiên nhiên ổn định. Thứ hai, chúng kích hoạt hiệu ứng của Thuyết Phục Hồi Sự Chú Ý (Attention Restoration Theory) — việc tiếp xúc với không gian âm thanh thiên nhiên, kể cả khi chỉ là bản ghi âm, đã được chứng minh giúp giảm mệt mỏi tinh thần và phục hồi khả năng tập trung có chủ đích. Đây là lý do vì sao một buổi đi dạo trong rừng luôn khiến ta cảm thấy sảng khoái — môi trường tự nhiên cho hệ thống chú ý chủ động của bạn một khoảng nghỉ.',
+    a: 'Tiếng lá xào xạc nhẹ, đều và không có lời, nên che được tiếng động nhỏ mà không đòi bạn chú ý. Nhiều người thấy dễ chịu hơn tiếng ồn trắng.',
   },
   {
     q: 'Thuyết Phục Hồi Sự Chú Ý (Attention Restoration Theory) là gì?',
-    a: 'Thuyết này, do Rachel và Stephen Kaplan phát triển, cho rằng môi trường tự nhiên giúp phục hồi khả năng chú ý có chủ đích. Âm thanh thiên nhiên — tiếng chim hót, tiếng gió, tiếng nước — tạo ra trạng thái "cuốn hút nhẹ nhàng" (soft fascination), cho phép hệ thống chú ý chủ động được nghỉ ngơi và hồi phục. Nhiều nghiên cứu cho thấy chỉ cần tiếp xúc ngắn với âm thanh thiên nhiên đã ghi âm cũng đủ để giảm căng thẳng và cải thiện khả năng tập trung sau đó.',
+    a: 'Đây là ý tưởng của hai nhà tâm lý học Rachel và Stephen Kaplan: thiên nhiên giúp sự chú ý đã mệt được nghỉ, vì cảnh thiên nhiên thu hút ta mà không cần gắng sức. Phần lớn bằng chứng là về việc ra ngoài trời hoặc ngắm cảnh. Bản ghi âm chỉ là liều nhỏ, nên lúc nghỉ bạn hãy ra ngoài đi dạo nếu được.',
   },
   {
     q: 'Âm thanh rừng có tốt cho giấc ngủ không?',
-    a: 'Có. Âm thanh rừng nằm trong nhóm âm thanh thiên nhiên hỗ trợ giấc ngủ hiệu quả nhất. Đặc biệt, tiếng chim hót được não bộ xử lý như một tín hiệu an toàn — chim chỉ hót khi môi trường an toàn, không có kẻ săn mồi rình rập. Gió nhẹ và tiếng lá xào xạc tạo lớp che tiếng ồn phổ rộng, dịu nhẹ. Để hỗ trợ giấc ngủ, hãy dùng âm thanh rừng không kèm nhạc, ở mức âm lượng thấp đến vừa.',
+    a: 'Có người thích nghe ban đêm. Bạn để âm lượng nhỏ và tắt nhạc. Nếu có tiếng là khó ngủ thì im lặng vẫn tốt hơn.',
   },
   {
     q: 'Âm thanh thiên nhiên có giúp giảm căng thẳng thật không?',
-    a: 'Nhiều nghiên cứu xác nhận âm thanh thiên nhiên giúp hạ mức cortisol, giảm nhịp tim và giảm hoạt động ở hạch hạnh nhân (trung tâm phát hiện đe doạ của não bộ). Một nghiên cứu của Đại học Sussex cho thấy âm thanh thiên nhiên làm dịch chuyển kết nối não bộ từ trạng thái lo lắng hướng nội sang xử lý hướng ngoại — giúp giảm hiệu quả việc suy nghĩ luẩn quẩn và lo âu.',
+    a: 'Có thể giúp bạn thư giãn một lúc. Một nghiên cứu nhỏ năm 2017 ở Brighton (Anh) thấy nhịp tim của người nghe âm thanh thiên nhiên ở trạng thái nghỉ ngơi hơn so với khi nghe âm thanh nhân tạo. Đó không phải cách chữa căng thẳng hay lo âu.',
   },
   {
     q: 'Âm thanh thiên nhiên nào tốt nhất để học tập?',
-    a: 'Riêng cho việc học, âm thanh rừng với tiếng chim hót và dòng suối nhỏ thường hiệu quả hơn âm thanh biển (biến đổi nhiều hơn) và sự im lặng tuyệt đối (không có khả năng che tiếng ồn). Kết hợp âm thanh rừng với nhạc lofi ở âm lượng thấp hơn sẽ tạo ra một không gian nhiều lớp, vừa có lợi ích che tiếng ồn của âm thanh nền, vừa có lợi ích tạo động lực nhẹ nhàng từ âm nhạc.',
+    a: 'Loại mà bạn quên mất là nó đang bật. Tiếng lá nhẹ và thoáng, tiếng mưa che giọng nói tốt hơn, còn tiếng sóng lên xuống nhiều nên có người thấy phân tâm.',
   },
   {
     q: 'Nghe âm thanh rừng trên LofiSpace có mất phí không?',
@@ -143,23 +143,23 @@ export default function AmThanhRungPage() {
 
         {/* ART section */}
         <section className="mb-16 rounded-2xl border border-green-500/15 bg-green-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Khoa Học: Vì Sao Âm Thanh Thiên Nhiên Phục Hồi Sự Tập Trung</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">Những gì đã biết về âm thanh thiên nhiên</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Thuyết Phục Hồi Sự Chú Ý (ART)</h3>
-              <p>Môi trường tự nhiên tạo ra trạng thái &ldquo;cuốn hút nhẹ nhàng&rdquo; — sự chú ý không cần cố gắng, cho phép hệ thống chú ý chủ động được nghỉ ngơi. Ngay cả âm thanh rừng đã ghi âm cũng kích hoạt một phần lợi ích của ART, giúp giảm mệt mỏi tinh thần trong những phiên học dài.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Thư giãn hơn, trong một nghiên cứu nhỏ</h3>
+              <p>Năm 2017, nhóm nghiên cứu ở Brighton <a href="https://www.nature.com/articles/srep45273" target="_blank" rel="noopener noreferrer" className="text-green-300 hover:text-green-200">so sánh âm thanh thiên nhiên với âm thanh nhân tạo</a>. Khi nghe âm thanh thiên nhiên, nhịp tim cho thấy cơ thể nghỉ ngơi hơn.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Tiếng chim hót như tín hiệu an toàn</h3>
-              <p>Chim chỉ hót khi chúng cảm thấy an toàn. Tâm lý học tiến hoá cho rằng não bộ diễn giải tiếng chim hót như một xác nhận rằng không có nguy hiểm gần đó — giúp giảm sự cảnh giác nền và giải phóng nguồn lực nhận thức cho công việc tập trung.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Chú ý và thiên nhiên</h3>
+              <p>Thuyết của vợ chồng Kaplan nói thiên nhiên giúp sự chú ý hồi phục. Bằng chứng rõ nhất là khi ở ngoài trời, nên hãy nghe lúc ngồi bàn và ra ngoài lúc nghỉ.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Giảm cortisol</h3>
-              <p>Nhiều nghiên cứu cho thấy nghe âm thanh thiên nhiên giúp giảm cortisol (hormone căng thẳng) hiệu quả hơn so với âm thanh đô thị. Cortisol thấp hơn đồng nghĩa với lo âu ít hơn và trí nhớ làm việc tốt hơn — lợi ích trực tiếp cho việc học.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Êm hơn tiếng ồn trắng</h3>
+              <p>Tiếng lá lúc dày lúc thưa. Nếu tiếng ồn trắng làm bạn thấy gắt, đây là cách nhẹ hơn để che tiếng ồn.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Che tiếng ồn ổn định mà không đơn điệu</h3>
-              <p>Khác với tiếng ồn trắng thuần tuý, âm thanh rừng có những biến đổi nhỏ — một tiếng chim gọi ở đây, một cơn gió thoảng ở kia — giúp tránh cảm giác mỏi mệt khi nghe lâu mà vẫn duy trì khả năng che tiếng ồn ổn định. Điều này khiến chúng bền vững hơn cho những phiên học kéo dài.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Bạn sẽ nghe thấy gì</h3>
+              <p>Tiếng lá và gió nhẹ. Âm thanh rừng ở đây không có tiếng chim, nhờ vậy đủ đều để làm việc.</p>
             </div>
           </div>
         </section>

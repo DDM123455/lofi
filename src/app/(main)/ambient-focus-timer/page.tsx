@@ -55,7 +55,7 @@ const FAQ = [
 ]
 
 const FEATURES = [
-  { emoji: '🌧️', label: '8 ambient sound layers, independently mixed' },
+  { emoji: '🌧️', label: '10 ambient sound layers, independently mixed' },
   { emoji: '🍅', label: 'Pomodoro cycle with custom duration' },
   { emoji: '🎵', label: 'Optional lofi music — not required' },
   { emoji: '🔥', label: 'Streak + heatmap on the Focus Dashboard' },

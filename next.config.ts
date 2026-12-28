@@ -90,6 +90,14 @@ const nextConfig: NextConfig = {
         destination: '/blog-og/:slug',
         permanent: true,
       },
+      // Blog posts merged (2026-12-28) into the page that answers the same search.
+      { source: '/blog/online-study-room-with-lofi-music', destination: '/online-study-room', permanent: true },
+      { source: '/blog/best-lofi-study-room-online', destination: '/blog/best-free-online-study-rooms-2026', permanent: true },
+      { source: '/blog/lofi-music-for-studying', destination: '/blog/best-lofi-music-for-studying', permanent: true },
+      { source: '/blog/lofi-pomodoro-timer', destination: '/lofi-pomodoro', permanent: true },
+      { source: '/blog/study-with-me-website', destination: '/study-with-me', permanent: true },
+      { source: '/blog/aesthetic-pomodoro-timer', destination: '/aesthetic-pomodoro-timer', permanent: true },
+      { source: '/blog/coding-music-for-developers', destination: '/coding-music', permanent: true },
       // Phase 1: /embed → /workspace (308 permanent, preserves query params)
       {
         source: '/embed',

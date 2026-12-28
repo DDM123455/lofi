@@ -39,15 +39,15 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Why do coffee shop sounds help with studying?',
-    a: 'Coffee shop sounds sit at roughly 65-70 dB — the "moderate ambient noise" sweet spot identified by consumer research to boost creative thinking and divergent problem-solving. The unintelligible background murmur masks spiky distractions while providing just enough stimulation to keep your brain engaged. Psychologists call this the "coffee shop effect."',
+    a: 'A café murmur covers sudden sounds nearby, and there are no words in it to follow. Some people also find it less lonely than a silent room.',
   },
   {
     q: 'What is the coffee shop effect?',
-    a: 'The coffee shop effect refers to the finding (popularised by a 2012 Journal of Consumer Research study) that moderate ambient noise (~70 dB) — the kind you hear in a café — enhances creativity and abstract thinking compared to both silence and loud noise. The background murmur prevents you from getting distracted by your own thoughts while stopping short of overwhelming focus.',
+    a: 'The name comes from a 2012 study in the Journal of Consumer Research. People did better on creative tasks with about 70 dB of background noise than with 50 dB, and worse at 85 dB. It tested creative tasks, not memorising or exam revision.',
   },
   {
     q: 'Is café noise better than silence for studying?',
-    a: 'For most people, yes. Complete silence can actually feel uncomfortable during long study sessions — every small sound becomes distracting and your mind wanders more easily. Café ambient noise provides a consistent auditory background that grounds your attention. It is especially effective for reading comprehension and writing tasks.',
+    a: 'It depends on you and on the task. If small noises keep pulling you away, a steady murmur can help. If you are memorising or reading something hard, try silence too and compare.',
   },
   {
     q: 'Can I mix coffee shop sounds with music?',
@@ -55,7 +55,7 @@ const FAQ = [
   },
   {
     q: 'Does coffee shop noise help with ADHD?',
-    a: 'Many people with ADHD find café sounds effective because they provide consistent, non-threatening stimulation that satisfies the brain\'s need for input. The social background prevents the anxiety of complete isolation. Pair café sounds with brown noise or rain at a lower volume for maximum ADHD focus benefit.',
+    a: 'Some people with ADHD like it. Research on background noise and ADHD has looked at white and pink noise rather than café sounds, so treat it as something to test for yourself.',
   },
   {
     q: 'Is LofiSpace coffee shop sounds free?',
@@ -149,23 +149,23 @@ export default function CoffeeShopSoundsPage() {
 
         {/* Coffee shop effect */}
         <section className="mb-16 rounded-2xl border border-amber-500/15 bg-amber-950/10 p-8">
-          <h2 className="mb-4 text-xl font-bold text-white">The Coffee Shop Effect — Science</h2>
+          <h2 className="mb-4 text-xl font-bold text-white">The coffee shop effect: what was tested</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Moderate noise boosts creativity</h3>
-              <p>A Journal of Consumer Research study found that ~70 dB of ambient noise — typical of a busy café — enhances creative and abstract thinking. Silence is often too quiet; loud noise overwhelms. The café sweet spot is just right.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">A moderate level, for creative tasks</h3>
+              <p>In <a href="https://academic.oup.com/jcr/article-abstract/39/4/784/1798283" target="_blank" rel="noopener noreferrer" className="text-violet-300 hover:text-violet-200">five experiments published in 2012</a>, about 70 dB of background noise beat 50 dB on creative tasks. At 85 dB creativity dropped.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Social warmth prevents isolation</h3>
-              <p>Working alone in silence can feel isolating and increase anxiety. Café sounds create a sense of ambient human presence — enough to feel connected without the distraction of actual conversations.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">It isn’t a rule for all studying</h3>
+              <p>Those experiments were about coming up with ideas. For memorising or careful reading, quieter is a sensible starting point.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Unintelligible speech masks distraction</h3>
-              <p>The murmur of a coffee shop is just intelligible enough to be non-threatening, yet too indistinct to follow. Your brain classifies it as safe background noise and stops monitoring it — freeing attention for your work.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">No words to follow</h3>
+              <p>A murmur hides the one voice across the room that you would otherwise listen to. That is the practical reason it works for many people.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Consistent environment builds habits</h3>
-              <p>Using the same soundscape repeatedly can create a conditioned focus state. After a few sessions, hearing café sounds may automatically shift your brain into study mode through classical conditioning.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Keep it low</h3>
+              <p>You don’t need café volume at your desk. Turn it up until nearby sounds fade, then stop.</p>
             </div>
           </div>
         </section>

@@ -26,17 +26,41 @@ export function getPinkBuffer(ctx:AudioContext):AudioBuffer {
   return b
 }
 
+// Plain noise for the "brown" and "white" sounds. The last second is cross-faded into the first so
+// the loop has no click: brown noise drifts, and its two ends never meet on their own.
+const plainCache = new WeakMap<AudioContext,Record<string,AudioBuffer>>()
+function getPlainNoise(ctx:AudioContext,kind:'brown'|'white',secs=12):AudioBuffer {
+  const cache=plainCache.get(ctx)??{}
+  if(cache[kind])return cache[kind]
+  const n=Math.floor(ctx.sampleRate*secs),fade=Math.floor(ctx.sampleRate),buf=ctx.createBuffer(2,n,ctx.sampleRate)
+  const target=kind==='brown'?0.16:0.08 // RMS: low rumble needs more level than hiss to sound as loud
+  for(let ch=0;ch<2;ch++){
+    const raw=new Float32Array(n+fade);let last=0
+    for(let i=0;i<raw.length;i++){const w=Math.random()*2-1;last=kind==='brown'?(last+0.02*w)/1.02:w;raw[i]=last}
+    const d=buf.getChannelData(ch);let sum=0
+    for(let i=0;i<n;i++){
+      const k=i<fade?i/fade:1
+      d[i]=k<1?raw[i]*Math.sqrt(k)+raw[n+i]*Math.sqrt(1-k):raw[i]
+      sum+=d[i]*d[i]
+    }
+    const g=target/Math.sqrt(sum/n)
+    for(let i=0;i<n;i++)d[i]*=g
+  }
+  cache[kind]=buf;plainCache.set(ctx,cache)
+  return buf
+}
+
 export type SynthNode={gain:GainNode;stop:()=>void}
 export function buildSynthGraph(ctx:AudioContext,id:string,dest:AudioNode=ctx.destination):SynthNode {
   const master=ctx.createGain();master.gain.value=0;master.connect(dest)
   const stops:Array<()=>void>=[]
-  const pink=getPinkBuffer(ctx)
-  const ns=(_s?:number)=>{const src=ctx.createBufferSource();src.buffer=pink;src.loop=true;return src}
+  const ns=(_s?:number)=>{const src=ctx.createBufferSource();src.buffer=getPinkBuffer(ctx);src.loop=true;return src}
   const flt=(t:BiquadFilterType,f:number,q=1)=>{const n=ctx.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;return n}
   const gn=(v:number)=>{const g=ctx.createGain();g.gain.value=v;return g}
   const lfo=(r:number,dv:number,tgt:AudioParam)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=r;g.gain.value=dv;o.connect(g);g.connect(tgt);o.start();stops.push(()=>{try{o.stop()}catch(_){}})}
   const go=(src:AudioBufferSourceNode)=>{src.start();stops.push(()=>{try{src.stop()}catch(_){}})}
-  if(id==='rain'){const s=ns(8),hp=flt('highpass',600),lp=flt('lowpass',8000);s.connect(hp);hp.connect(lp);lp.connect(master);go(s);const s2=ns(6),hp2=flt('highpass',4000),g2=gn(0.25);s2.connect(hp2);hp2.connect(g2);g2.connect(master);go(s2)}
+  if(id==='brown'||id==='white'){const s=ctx.createBufferSource();s.buffer=getPlainNoise(ctx,id);s.loop=true;s.connect(master);go(s)}
+  else if(id==='rain'){const s=ns(8),hp=flt('highpass',600),lp=flt('lowpass',8000);s.connect(hp);hp.connect(lp);lp.connect(master);go(s);const s2=ns(6),hp2=flt('highpass',4000),g2=gn(0.25);s2.connect(hp2);hp2.connect(g2);g2.connect(master);go(s2)}
   else if(id==='wave'){const s=ns(8),lp=flt('lowpass',420),cg=gn(0.65);s.connect(lp);lp.connect(cg);cg.connect(master);go(s);lfo(0.10,230,lp.frequency);lfo(0.07,130,lp.frequency);lfo(0.10,0.22,cg.gain)}
   else if(id==='cafe'){const cg=gn(0.7);cg.connect(master);const s1=ns(8),bp1=flt('bandpass',550,0.3),g1=gn(1.0);s1.connect(bp1);bp1.connect(g1);g1.connect(cg);go(s1);const s2=ns(7),bp2=flt('bandpass',2100,0.25),g2=gn(0.35);s2.connect(bp2);bp2.connect(g2);g2.connect(cg);go(s2);const s3=ns(5),hp3=flt('highpass',3800),g3=gn(0.0);s3.connect(hp3);hp3.connect(g3);g3.connect(cg);go(s3);lfo(0.35,0.06,g3.gain);lfo(0.13,0.18,cg.gain)}
   else if(id==='fire'){const cg=gn(0.65);cg.connect(master);const s1=ns(8),lp1=flt('lowpass',260);s1.connect(lp1);lp1.connect(cg);go(s1);const s2=ns(5),bp=flt('bandpass',1500,0.6),crk=gn(0.04);s2.connect(bp);bp.connect(crk);crk.connect(master);go(s2);lfo(8.7,0.18,crk.gain);lfo(13.1,0.11,crk.gain);lfo(0.18,0.20,cg.gain)}

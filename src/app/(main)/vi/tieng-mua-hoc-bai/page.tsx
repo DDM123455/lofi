@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: 'Tiếng mưa có giúp thư giãn không hay chỉ để tập trung?',
-    a: 'Cả hai. Với nhiều người, tiếng mưa còn gắn với cảm giác an toàn, ấm cúng (như ngồi trong nhà nhìn mưa rơi ngoài cửa sổ), nên ngoài tác dụng che tiếng ồn, nó còn giúp hạ nhịp tim, giảm căng thẳng — rất phù hợp để thư giãn sau giờ học hoặc trước khi ngủ.',
+    a: 'Cả hai. Với nhiều người, tiếng mưa còn gắn với cảm giác an toàn, ấm cúng (như ngồi trong nhà nhìn mưa rơi ngoài cửa sổ), nên ngoài tác dụng che tiếng ồn, nó còn dễ làm bạn thấy dịu lại, phù hợp để thư giãn sau giờ học hoặc trước khi ngủ.',
   },
   {
     q: 'Khi nào nên dùng tiếng mưa?',
@@ -51,7 +51,7 @@ const FAQ = [
   },
   {
     q: 'Nên kết hợp tiếng mưa với gì để học hiệu quả hơn?',
-    a: 'Combo phổ biến nhất là tiếng mưa + nhạc lofi + đồng hồ Pomodoro. Tiếng mưa che tiếng ồn, nhạc lofi tạo giai điệu nhẹ nhàng dễ chịu, còn Pomodoro giữ kỷ luật thời gian học. Bạn có thể chỉnh mưa ở mức 50-70%, lofi khoảng 40-50%, rồi bật Pomodoro chu kỳ 25/5 để bắt đầu.',
+    a: 'Bạn có thể bắt đầu với tiếng mưa + nhạc lofi + đồng hồ Pomodoro. Tiếng mưa che tiếng ồn, nhạc lofi tạo giai điệu nhẹ nhàng dễ chịu, còn Pomodoro giữ kỷ luật thời gian học. Bạn có thể chỉnh mưa ở mức 50-70%, lofi khoảng 40-50%, rồi bật Pomodoro chu kỳ 25/5 để bắt đầu.',
   },
   {
     q: 'Tiếng mưa và tiếng ồn trắng (white noise) khác nhau thế nào khi đọc sách?',

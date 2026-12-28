@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Vì sao âm thanh mưa bão lại giúp ngủ ngon?',
-    a: 'Âm thanh mưa bão kết hợp hai yếu tố hỗ trợ giấc ngủ mạnh mẽ: tiếng ồn phổ rộng (mưa) che đi các tiếng động môi trường xung quanh, và âm ù tần số thấp (sấm) có tác dụng làm dịu về mặt sinh lý. Kiểu âm thanh liên tục này, xét theo góc độ tiến hoá, gắn liền với việc trú ẩn an toàn — tổ tiên chúng ta có thể ngừng cảnh giác khi trời đang mưa lớn bên ngoài. Đây là lý do vì sao âm thanh ASMR mưa bão lại hiệu quả đến vậy cho giấc ngủ.',
+    a: 'Tiếng mưa đều che các tiếng động khác, còn sấm xa cho cảm giác ấm cúng khi ở trong nhà. Không phải ai cũng hợp: nếu tiếng sấm làm bạn căng, chỉ bật mưa thôi.',
   },
   {
     q: 'Âm thanh mưa bão có tốt cho việc tập trung và học tập không?',
@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: 'Âm thanh mưa bão có giúp ích cho người ADHD không?',
-    a: 'Nhiều người ADHD chia sẻ rằng âm thanh mưa bão hiệu quả hơn cả tiếng mưa thông thường. Sự kết hợp giữa tiếng ồn phổ rộng (che xao nhãng) và nội dung tần số thấp (kích thích nền tương tự tiếng ồn nâu) đáp ứng đúng nhu cầu kích thích của não bộ ADHD mà không tạo ra nội dung dễ hiểu hoặc gây phân tâm.',
+    a: 'Có người thích vì âm dày và trầm. Nghiên cứu mới chỉ xem xét tiếng ồn trắng và hồng, mức lợi cũng nhỏ, nên bạn cứ dựa vào trải nghiệm của mình.',
   },
   {
     q: 'Nên chọn tiếng mưa thường hay mưa bão để ngủ?',

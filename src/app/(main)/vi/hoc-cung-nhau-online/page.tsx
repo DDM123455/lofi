@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: 'Body doubling (học có "người đồng hành") là gì?',
-    a: 'Body doubling là kỹ thuật làm việc/học tập với sự hiện diện của một người khác bên cạnh để tăng khả năng tập trung. Ban đầu đây là kỹ thuật dành cho người ADHD, nhưng nghiên cứu cho thấy nó có ích với hầu hết mọi người. Sự hiện diện của người khác — kể cả ảo — kích hoạt một dạng nhận thức xã hội nhẹ giúp giảm trì hoãn.',
+    a: 'Body doubling là kỹ thuật làm việc/học tập với sự hiện diện của một người khác bên cạnh để tăng khả năng tập trung. Ban đầu đây là kỹ thuật dành cho người ADHD, nhưng nhiều người khác cũng thấy có ích. Sự hiện diện của người khác — kể cả ảo — kích hoạt một dạng nhận thức xã hội nhẹ giúp giảm trì hoãn.',
   },
   {
     q: 'LofiSpace thay thế "bạn học" như thế nào nếu không có ai online cùng?',
@@ -59,7 +59,7 @@ const FAQ = [
   },
   {
     q: 'Phòng học nào phù hợp nhất cho việc học cùng nhau?',
-    a: 'Phòng Học Online và Phòng Học Anime là hai lựa chọn phổ biến nhất — chúng có không khí ấm áp, gần gũi nhất. Phòng Học Lập Trình được nhiều lập trình viên ưa chuộng khi làm các phiên "pair focus" cùng đồng nghiệp.',
+    a: 'Phòng Học Online và Phòng Học Anime là hai phòng nên thử trước vì không khí ấm áp, gần gũi. Phòng Học Lập Trình được nhiều lập trình viên ưa chuộng khi làm các phiên "pair focus" cùng đồng nghiệp.',
   },
 ]
 

@@ -171,6 +171,7 @@ const tr: Translations = {
     rain: 'Yağmur', wave: 'Dalgalar', cafe: 'Kafe',
     fire: 'Kamp ateşi', wind: 'Rüzgâr', thunder: 'Gök gürültüsü',
     forest: 'Orman', city: 'Şehir',
+    brown: 'Kahverengi gürültü', white: 'Beyaz gürültü',
   },
 
   dn_labels: {

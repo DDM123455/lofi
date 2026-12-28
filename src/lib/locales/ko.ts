@@ -171,6 +171,7 @@ const ko: Translations = {
     rain: '빗소리', wave: '파도', cafe: '카페',
     fire: '모닥불', wind: '바람', thunder: '천둥',
     forest: '숲', city: '도시',
+    brown: '브라운 노이즈', white: '백색소음',
   },
 
   dn_labels: {

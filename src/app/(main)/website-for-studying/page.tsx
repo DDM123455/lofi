@@ -59,7 +59,7 @@ const FAQ = [
   },
   {
     q: 'What are the best study scenes on LofiSpace?',
-    a: 'The most popular scenes are: Tokyo Café Rain (rain, café sounds, lofi beats), Thunderstorm Focus (heavy rain and thunder for deadline sessions), Cozy Cabin Winter (fireplace and wind — perfect for winter evenings), and Study Corner (clean, minimal — music and light rain). Browse all 15 scenes in the Scene Gallery and open any in one click.',
+    a: 'Start with Tokyo Café Rain for homework, Thunderstorm Focus for a deadline, Cozy Cabin Winter for evenings, or Study Corner if you want something plain. All 15 scenes are in the Scene Gallery and open in one click.',
   },
 ]
 

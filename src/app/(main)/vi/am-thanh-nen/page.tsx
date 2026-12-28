@@ -38,11 +38,11 @@ export const metadata: Metadata = {
 }
 
 const SOUNDS = [
-  { emoji: '🌧️', name: 'Mưa', desc: 'Mưa nhẹ hoặc mưa lớn — âm thanh hiệu quả nhất để che tiếng ồn và đi vào trạng thái tập trung sâu.' },
-  { emoji: '☕', name: 'Quán cà phê', desc: 'Tiếng rì rào của quán cà phê — mức ồn vừa phải, được chứng minh giúp tăng khả năng sáng tạo.' },
+  { emoji: '🌧️', name: 'Mưa', desc: 'Đều và liền mạch nên che tiếng nói chuyện khá tốt. Nên nghe thử đầu tiên.' },
+  { emoji: '☕', name: 'Quán cà phê', desc: 'Tiếng rì rào nhỏ, không nghe ra lời. Hợp khi viết hoặc nghĩ ý tưởng.' },
   { emoji: '🔥', name: 'Lửa trại', desc: 'Tiếng lửa nổ lách tách ấm áp — hoàn hảo cho những buổi học buổi tối cần cảm giác dễ chịu.' },
   { emoji: '🌊', name: 'Sóng biển', desc: 'Nhịp sóng vỗ đều đặn — cực kỳ thư giãn, phù hợp cho công việc sáng tạo và thiền định.' },
-  { emoji: '🌿', name: 'Rừng', desc: 'Tiếng chim hót, lá xào xạc, gió nhẹ — âm thanh thiên nhiên giúp giảm cortisol mà vẫn giữ được sự tỉnh táo.' },
+  { emoji: '🌿', name: 'Rừng', desc: 'Lá xào xạc trong gió nhẹ. Thoáng và yên, hợp khi đọc sách.' },
   { emoji: '⛈️', name: 'Mưa bão', desc: 'Mưa lớn kèm sấm sét từ xa — khả năng che tiếng ồn mạnh, phù hợp làm việc sâu trong môi trường ồn ào.' },
   { emoji: '🌬️', name: 'Gió', desc: 'Gió nhẹ hoặc gió mạnh — thêm một lớp chuyển động tinh tế vào bức tranh âm thanh của bạn.' },
   { emoji: '🌃', name: 'Thành phố về đêm', desc: 'Tiếng xe cộ xa xa, thỉnh thoảng có tiếng người — nhịp sống đô thị mà nhiều người thấy tràn năng lượng.' },
@@ -174,7 +174,7 @@ export default function AmThanhNenPage() {
               { title: '🧠 Mix tập trung sâu', sounds: 'Mưa lớn 80% + Nhạc lofi 50%', desc: 'Tối giản nhưng mạnh mẽ. Không có yếu tố xã hội gây xao nhãng — chỉ có bạn và công việc.' },
               { title: '🔥 Mix tối ấm cúng', sounds: 'Lửa trại 50% + Mưa 35% + Lofi 60%', desc: 'Ấm áp, gần gũi, hoàn hảo cho việc viết nhật ký, đọc sách hoặc viết lách sáng tạo.' },
               { title: '💻 Mix lập trình', sounds: 'Thành phố đêm 40% + Mưa 30% + Synthwave 70%', desc: 'Năng lượng đô thị pha lẫn tiếng mưa nền — phù hợp cho những đêm code muộn.' },
-              { title: '🌿 Mix thiên nhiên tĩnh lặng', sounds: 'Rừng 50% + Biển 30% + Lofi 65%', desc: 'Âm thanh thiên nhiên giúp giảm cortisol. Rất hợp những ngày đầu óc căng thẳng.' },
+              { title: '🌿 Mix thiên nhiên tĩnh lặng', sounds: 'Rừng 50% + Biển 30% + Lofi 65%', desc: 'Tiếng lá và sóng dưới nền nhạc nhẹ, cho những ngày đầu óc căng thẳng.' },
               { title: '⛈️ Mix bão deadline', sounds: 'Mưa bão 70% + Mưa 60%', desc: 'Cường độ tối đa. Dành cho những đêm chỉ còn vài tiếng trước deadline.' },
             ].map(item => (
               <div key={item.title} className="rounded-xl border border-white/8 bg-white/4 p-5">

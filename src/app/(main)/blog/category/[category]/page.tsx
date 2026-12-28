@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     title: { absolute: title },
     description,
     alternates: { canonical: url },
+    // The same cards as /blog, filtered. Useful for readers, a duplicate for search.
+    robots: { index: false, follow: true },
     openGraph: {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
     images: ['/opengraph-image'], title, description, url, type: 'website' },

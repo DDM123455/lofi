@@ -172,6 +172,7 @@ const fa: Translations = {
     rain: 'باران', wave: 'موج دریا', cafe: 'کافه',
     fire: 'آتش', wind: 'باد', thunder: 'رعد',
     forest: 'جنگل', city: 'شهر',
+    brown: 'نویز قهوه‌ای', white: 'نویز سفید',
   },
 
   dn_labels: {

@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Why do thunderstorm sounds help you sleep?',
-    a: 'Thunderstorm sounds combine two powerful sleep aids: broadband noise (rain) that masks environmental disturbances, and low-frequency rumble (thunder) that has a physiologically calming effect. The consistent sound pattern is evolutionarily associated with safe shelter — your ancestors could stop scanning for threats when it was raining heavily outside. This is why thunderstorm ASMR is so effective for sleep.',
+    a: 'Steady rain covers other noises, and low thunder feels cosy when you are indoors. It doesn’t work for everyone: if thunder makes you tense, use rain alone.',
   },
   {
     q: 'Are thunderstorm sounds good for focus and studying?',
@@ -48,11 +48,11 @@ const FAQ = [
   },
   {
     q: 'Do thunderstorm sounds help with ADHD?',
-    a: 'Many people with ADHD report thunderstorm sounds as highly effective — even more so than rain alone. The combination of broadband noise (masking distraction) and low-frequency content (grounding stimulation similar to brown noise) satisfies the ADHD brain\'s need for input without providing intelligible or distracting content.',
+    a: 'Some people like the depth of it. Research has only looked at white and pink noise, where the benefit was small, so go by your own experience.',
   },
   {
     q: 'Is rain or thunderstorm better for sleep?',
-    a: 'Both work, but thunderstorm sounds are often better for people who find plain rain too mild to mask their environment. The additional low-frequency energy from thunder covers more of the acoustic spectrum and provides a deeper masking effect. For very light sleepers in noisy environments, thunderstorm sounds at moderate volume tend to be more effective.',
+    a: 'Plain rain is more even. Add thunder if you need to cover traffic or a loud neighbour, and keep it low so that no rumble wakes you.',
   },
   {
     q: 'Can I mix thunderstorm sounds with music?',

@@ -171,6 +171,7 @@ const th: Translations = {
     rain: 'เสียงฝน', wave: 'คลื่นทะเล', cafe: 'คาเฟ่',
     fire: 'กองไฟ', wind: 'ลม', thunder: 'ฟ้าร้อง',
     forest: 'ป่า', city: 'เมือง',
+    brown: 'บราวน์นอยส์', white: 'ไวท์นอยส์',
   },
 
   dn_labels: {

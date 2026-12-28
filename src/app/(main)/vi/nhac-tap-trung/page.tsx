@@ -70,31 +70,31 @@ const MUSIC_TYPES = [
 
 const HOW_IT_AFFECTS_BRAIN = [
   {
-    title: 'Điều tiết mức độ hưng phấn',
-    body: 'Nhạc điều chỉnh mức độ kích hoạt của não bộ. Nhạc chậm, đều giúp làm dịu một bộ não đang quá tải; nhịp nhanh hơn một chút lại giúp tỉnh táo khi bạn mệt mỏi. Dải 65-90 BPM của lofi nằm đúng vùng tối ưu cho công việc trí óc kéo dài.',
+    title: 'Hợp với sức của bạn',
+    body: 'Nhạc chậm khi bạn đang căng, nhạc nhanh hơn một chút khi bạn uể oải. So với im lặng rồi giữ lại cách nào dễ làm việc hơn.',
   },
   {
     title: 'Che lấp tiếng ồn gây xao nhãng',
-    body: 'Tiếng ồn nền — người nói chuyện, xe cộ, máy điều hòa — kích hoạt phản xạ chú ý ngoài ý muốn. Nhạc tập trung phủ lên những gián đoạn âm thanh này, giảm số lần bạn bị kéo khỏi công việc.',
+    body: 'Nhạc nhỏ có thể che tiếng nói chuyện, xe cộ hay quạt máy, nên ít tiếng động lọt vào tai hơn. Chỉ mở to vừa đủ.',
   },
   {
-    title: 'Phản xạ có điều kiện',
-    body: 'Nếu bạn luôn học cùng một loại nhạc, não bộ dần liên kết bản nhạc đó với trạng thái tập trung. Sau 2-3 tuần, chỉ cần bật nhạc lên là bạn đã có thể vào guồng làm việc mà không cần gồng ý chí.',
+    title: 'Tín hiệu bắt đầu',
+    body: 'Mở cùng một playlist mỗi lần học có thể thành tín hiệu bắt đầu. Bạn cũng đỡ mất công chọn nhạc.',
   },
   {
-    title: 'Cải thiện tâm trạng',
-    body: 'Âm nhạc kích hoạt hệ thống phần thưởng của não, giải phóng dopamine. Tâm trạng tốt hơn một chút giúp tăng hiệu suất sáng tạo và giảm sự trì hoãn khi bắt đầu việc khó — tách biệt với hiệu ứng che tiếng ồn, đây là lý do nhạc vẫn hữu ích ngay cả trong không gian yên tĩnh.',
+    title: 'Tâm trạng',
+    body: 'Nhạc bạn thích làm việc chán dễ bắt đầu hơn. Đó là lý do đủ tốt để bật, dù nhạc không giúp bạn nhớ tốt hơn.',
   },
 ]
 
 const FAQ = [
   {
     q: 'Loại nhạc nào tốt nhất để tập trung?',
-    a: 'Nhạc không lời gần như luôn hiệu quả hơn cho công việc trí óc, vì lời bài hát cạnh tranh trực tiếp với vùng xử lý ngôn ngữ mà bạn dùng để đọc và viết. Trong nhóm nhạc không lời, lofi hip hop và ambient là hai thể loại được nhắc đến nhiều nhất cho sự tập trung bền vững, nhờ tempo ổn định và cấu trúc giai điệu không đòi hỏi chú ý.',
+    a: 'Khi đọc và viết, nhạc không lời là lựa chọn an toàn nhất. Trong một nghiên cứu năm 2023, nhạc có lời làm giảm điểm ghi nhớ và đọc hiểu, còn lofi không lời không khác im lặng rõ rệt.',
   },
   {
     q: 'Nhạc tập trung có thực sự cải thiện năng suất không?',
-    a: 'Với đa số người và đa số công việc thì có. Các nghiên cứu cho thấy nhạc không lời ở tempo vừa phải cải thiện hiệu suất trong công việc sáng tạo, ghi nhớ và các tác vụ lặp lại. Với công việc cần xử lý ngôn ngữ nặng (soạn thảo, viết, biên tập), nhạc có lời có thể gây phản tác dụng. Mức lý tưởng là nhạc nền không lời ở khoảng 50-65 dB.',
+    a: 'Tuỳ người và tuỳ việc. Nếu tiếng nói chuyện làm bạn phân tâm, nhạc nhỏ có thể giúp. Bạn thử một buổi có nhạc, một buổi không, rồi xem buổi nào làm được nhiều hơn.',
   },
   {
     q: 'Có nên nghe nhạc khi học bài không?',
@@ -106,7 +106,7 @@ const FAQ = [
   },
   {
     q: 'Nhạc lofi có phải là nhạc tập trung không?',
-    a: 'Lofi hip hop là thể loại phổ biến nhất trong nhóm nhạc tập trung, nhưng nhạc tập trung là một phạm trù rộng hơn. LofiSpace cung cấp lofi hip hop, chillhop, synthwave và nhạc ambient — tất cả đều không lời và được thiết kế để hỗ trợ công việc cần tập trung. Mỗi thể loại có mức năng lượng khác nhau, phù hợp với từng loại việc.',
+    a: 'Lofi là một loại nhạc tập trung. LofiSpace có lofi hip hop, chillhop và synthwave, và bạn có thể dán link YouTube nếu thích nhạc khác.',
   },
   {
     q: 'Nhạc tập trung trên LofiSpace có miễn phí không?',

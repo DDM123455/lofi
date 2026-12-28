@@ -111,7 +111,7 @@ export default async function TimerPage({ params }: { params: Promise<{ timer: s
             {t.tips.map(tip => <li key={tip}>{tip}</li>)}
           </ul>
 
-          <h2 className="mb-4 mt-10 text-2xl font-bold text-white">Frequently asked questions</h2>
+          <h2 className="mb-4 mt-10 text-2xl font-bold text-white">{faq.length > 1 ? 'Questions' : 'Good to know'}</h2>
           <div className="space-y-3">
             {faq.map(f => (
               <details key={f.q} className="group rounded-xl border border-white/8 bg-white/[0.03] p-4" open>

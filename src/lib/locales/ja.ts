@@ -171,6 +171,7 @@ const ja: Translations = {
     rain: '雨', wave: '波の音', cafe: 'カフェ',
     fire: '焚き火', wind: '風', thunder: '雷',
     forest: '森', city: '街',
+    brown: 'ブラウンノイズ', white: 'ホワイトノイズ',
   },
 
   dn_labels: {

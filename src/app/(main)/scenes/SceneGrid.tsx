@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useCallback } from 'react'
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { CATEGORY_LABELS, sceneToWorkspaceUrl, sceneToEmbedUrl } from '@/lib/scenes'
 import type { Scene, SceneCategory } from '@/lib/scenes'
 import { mediaUrl } from '@/lib/backgrounds'

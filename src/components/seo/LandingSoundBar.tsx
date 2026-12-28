@@ -14,75 +14,87 @@ import type { SynthNode } from '@/lib/ambientSynth'
  * allowed by the site CSP's frame-src).
  */
 
-type Lang = 'en' | 'vi' | 'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ja' | 'ko' | 'zh' | 'id' | 'th'
-type SoundId = 'rain' | 'cafe' | 'fire' | 'thunder' | 'forest' | 'wind' | 'city' | 'wave'
+type Lang = 'en' | 'vi' | 'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ja' | 'ko' | 'zh' | 'id' | 'th' | 'tr' | 'ar' | 'fa'
+type SoundId = 'rain' | 'cafe' | 'fire' | 'thunder' | 'forest' | 'wind' | 'city' | 'wave' | 'brown' | 'white'
 
 const LABELS: Record<Lang, Record<SoundId | 'lofi' | 'title' | 'volume' | 'player', string>> = {
   en: {
-    rain: 'Rain', cafe: 'Café', fire: 'Fireplace', thunder: 'Thunder', forest: 'Forest', wind: 'Wind', city: 'City', wave: 'Ocean',
+    rain: 'Rain', cafe: 'Café', fire: 'Fireplace', thunder: 'Thunder', forest: 'Forest', wind: 'Wind', city: 'City', wave: 'Ocean', brown: 'Brown noise', white: 'White noise',
     lofi: 'Lofi music', title: 'Tap a sound to play it here', volume: 'Sound volume', player: 'Lofi music stream',
   },
   vi: {
-    rain: 'Mưa', cafe: 'Quán cà phê', fire: 'Lò sưởi', thunder: 'Sấm', forest: 'Rừng', wind: 'Gió', city: 'Phố', wave: 'Sóng biển',
+    rain: 'Mưa', cafe: 'Quán cà phê', fire: 'Lò sưởi', thunder: 'Sấm', forest: 'Rừng', wind: 'Gió', city: 'Phố', wave: 'Sóng biển', brown: 'Tiếng ồn nâu', white: 'Tiếng ồn trắng',
     lofi: 'Nhạc lofi', title: 'Chạm để nghe ngay tại đây', volume: 'Âm lượng', player: 'Nhạc lofi trực tuyến',
   },
   es: {
-    rain: 'Lluvia', cafe: 'Cafetería', fire: 'Chimenea', thunder: 'Truenos', forest: 'Bosque', wind: 'Viento', city: 'Ciudad', wave: 'Olas',
+    rain: 'Lluvia', cafe: 'Cafetería', fire: 'Chimenea', thunder: 'Truenos', forest: 'Bosque', wind: 'Viento', city: 'Ciudad', wave: 'Olas', brown: 'Ruido marrón', white: 'Ruido blanco',
     lofi: 'Música lofi', title: 'Toca un sonido para escucharlo aquí', volume: 'Volumen', player: 'Música lofi en directo',
   },
   pt: {
-    rain: 'Chuva', cafe: 'Café', fire: 'Lareira', thunder: 'Trovão', forest: 'Floresta', wind: 'Vento', city: 'Cidade', wave: 'Ondas do mar',
+    rain: 'Chuva', cafe: 'Café', fire: 'Lareira', thunder: 'Trovão', forest: 'Floresta', wind: 'Vento', city: 'Cidade', wave: 'Ondas do mar', brown: 'Ruído marrom', white: 'Ruído branco',
     lofi: 'Música lofi', title: 'Toque em um som para ouvir aqui', volume: 'Volume', player: 'Música lofi ao vivo',
   },
   fr: {
-    rain: 'Pluie', cafe: 'Café', fire: 'Cheminée', thunder: 'Tonnerre', forest: 'Forêt', wind: 'Vent', city: 'Ville', wave: 'Vagues',
+    rain: 'Pluie', cafe: 'Café', fire: 'Cheminée', thunder: 'Tonnerre', forest: 'Forêt', wind: 'Vent', city: 'Ville', wave: 'Vagues', brown: 'Bruit brun', white: 'Bruit blanc',
     lofi: 'Musique lofi', title: 'Touchez un son pour l’écouter ici', volume: 'Volume', player: 'Musique lofi en direct',
   },
   de: {
-    rain: 'Regen', cafe: 'Café', fire: 'Kamin', thunder: 'Donner', forest: 'Wald', wind: 'Wind', city: 'Stadt', wave: 'Meereswellen',
+    rain: 'Regen', cafe: 'Café', fire: 'Kamin', thunder: 'Donner', forest: 'Wald', wind: 'Wind', city: 'Stadt', wave: 'Meereswellen', brown: 'Braunes Rauschen', white: 'Weißes Rauschen',
     lofi: 'Lofi-Musik', title: 'Tippe auf einen Sound, um ihn hier zu hören', volume: 'Lautstärke', player: 'Lofi-Musik live',
   },
   ru: {
-    rain: 'Дождь', cafe: 'Кафе', fire: 'Камин', thunder: 'Гром', forest: 'Лес', wind: 'Ветер', city: 'Город', wave: 'Морские волны',
+    rain: 'Дождь', cafe: 'Кафе', fire: 'Камин', thunder: 'Гром', forest: 'Лес', wind: 'Ветер', city: 'Город', wave: 'Морские волны', brown: 'Коричневый шум', white: 'Белый шум',
     lofi: 'Lofi-музыка', title: 'Нажмите на звук — он заиграет прямо здесь', volume: 'Громкость', player: 'Lofi-музыка онлайн',
   },
   ja: {
-    rain: '雨', cafe: 'カフェ', fire: '暖炉', thunder: '雷', forest: '森', wind: '風', city: '街', wave: '波の音',
+    rain: '雨', cafe: 'カフェ', fire: '暖炉', thunder: '雷', forest: '森', wind: '風', city: '街', wave: '波の音', brown: 'ブラウンノイズ', white: 'ホワイトノイズ',
     lofi: 'Lofi音楽', title: 'タップするとこのページで再生されます', volume: '音量', player: 'Lofi音楽ライブ配信',
   },
   ko: {
-    rain: '빗소리', cafe: '카페', fire: '벽난로', thunder: '천둥', forest: '숲', wind: '바람', city: '도시', wave: '파도',
+    rain: '빗소리', cafe: '카페', fire: '벽난로', thunder: '천둥', forest: '숲', wind: '바람', city: '도시', wave: '파도', brown: '브라운 노이즈', white: '백색소음',
     lofi: '로파이 음악', title: '소리를 누르면 여기서 바로 재생돼요', volume: '볼륨', player: '로파이 음악 라이브',
   },
   zh: {
-    rain: '雨声', cafe: '咖啡馆', fire: '壁炉', thunder: '雷声', forest: '森林', wind: '风声', city: '城市', wave: '海浪',
+    rain: '雨声', cafe: '咖啡馆', fire: '壁炉', thunder: '雷声', forest: '森林', wind: '风声', city: '城市', wave: '海浪', brown: '棕噪音', white: '白噪音',
     lofi: 'Lofi 音乐', title: '点击任意声音，直接在本页播放', volume: '音量', player: 'Lofi 音乐直播',
   },
   id: {
-    rain: 'Hujan', cafe: 'Kafe', fire: 'Perapian', thunder: 'Petir', forest: 'Hutan', wind: 'Angin', city: 'Kota', wave: 'Ombak',
+    rain: 'Hujan', cafe: 'Kafe', fire: 'Perapian', thunder: 'Petir', forest: 'Hutan', wind: 'Angin', city: 'Kota', wave: 'Ombak', brown: 'Brown noise', white: 'White noise',
     lofi: 'Musik lofi', title: 'Ketuk suara untuk memutarnya di sini', volume: 'Volume', player: 'Musik lofi live',
   },
   th: {
-    rain: 'เสียงฝน', cafe: 'คาเฟ่', fire: 'เตาผิง', thunder: 'ฟ้าร้อง', forest: 'ป่า', wind: 'ลม', city: 'เมือง', wave: 'คลื่นทะเล',
+    rain: 'เสียงฝน', cafe: 'คาเฟ่', fire: 'เตาผิง', thunder: 'ฟ้าร้อง', forest: 'ป่า', wind: 'ลม', city: 'เมือง', wave: 'คลื่นทะเล', brown: 'บราวน์นอยส์', white: 'ไวท์นอยส์',
     lofi: 'เพลงโลไฟ', title: 'แตะเพื่อฟังเสียงได้ที่นี่เลย', volume: 'ระดับเสียง', player: 'ถ่ายทอดสดเพลงโลไฟ',
+  },
+  tr: {
+    rain: 'Yağmur', cafe: 'Kafe', fire: 'Şömine', thunder: 'Gök gürültüsü', forest: 'Orman', wind: 'Rüzgâr', city: 'Şehir', wave: 'Dalga sesi', brown: 'Kahverengi gürültü', white: 'Beyaz gürültü',
+    lofi: 'Lofi müzik', title: 'Bir sese dokun, burada çalsın', volume: 'Ses düzeyi', player: 'Canlı lofi müzik',
+  },
+  ar: {
+    rain: 'مطر', cafe: 'مقهى', fire: 'مدفأة', thunder: 'رعد', forest: 'غابة', wind: 'رياح', city: 'مدينة', wave: 'أمواج البحر', brown: 'ضوضاء بنية', white: 'ضوضاء بيضاء',
+    lofi: 'موسيقى لوفاي', title: 'اضغط على أي صوت ليعمل هنا', volume: 'مستوى الصوت', player: 'بث موسيقى لوفاي',
+  },
+  fa: {
+    rain: 'باران', cafe: 'کافه', fire: 'شومینه', thunder: 'رعد و برق', forest: 'جنگل', wind: 'باد', city: 'شهر', wave: 'موج دریا', brown: 'نویز قهوه‌ای', white: 'نویز سفید',
+    lofi: 'موسیقی لوفای', title: 'روی یک صدا بزنید تا همین‌جا پخش شود', volume: 'میزان صدا', player: 'پخش زندهٔ موسیقی لوفای',
   },
 }
 
 const ICONS: Record<SoundId, string> = {
-  rain: '🌧️', cafe: '☕', fire: '🔥', thunder: '⛈️', forest: '🌳', wind: '🍃', city: '🏙️', wave: '🌊',
+  rain: '🌧️', cafe: '☕', fire: '🔥', thunder: '⛈️', forest: '🌳', wind: '🍃', city: '🏙️', wave: '🌊', brown: '🟤', white: '⚪',
 }
 
 const BASE: SoundId[] = ['rain', 'cafe', 'fire']
 
 export function LandingSoundBar({ lang = 'en', lead, stream = 'lofi1' }: {
   lang?: Lang
-  /** An extra sound shown first, for pages about a sound outside the base three (thunder, forest…). */
-  lead?: SoundId
+  /** Extra sounds shown first, for pages about a sound outside the base three (thunder, brown noise…). */
+  lead?: SoundId | SoundId[]
   /** Which lofi stream the "Lofi music" button plays (an id from LOFI_STREAMS). */
   stream?: string
 }) {
   const t = LABELS[lang]
-  const sounds: SoundId[] = lead && !BASE.includes(lead) ? [lead, ...BASE] : BASE
+  const sounds: SoundId[] = [...new Set([...(lead ? [lead].flat() : []), ...BASE])]
   const youtubeId = (LOFI_STREAMS.find(s => s.id === stream) ?? LOFI_STREAMS[0]).youtubeId
 
   const [on, setOn] = useState<SoundId[]>([])

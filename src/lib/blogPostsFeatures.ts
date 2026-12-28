@@ -15,7 +15,7 @@ export const FEATURE_POSTS: BlogPost[] = [
   {
     slug: 'whats-new-lofispace-september-2026',
     title: "What's New in LofiSpace: 12 Languages, a Smarter Pomodoro and Come Home Mode",
-    seoTitle: "What's New in LofiSpace (September 2026): Languages, Pomodoro, Come Home",
+    seoTitle: "What's New in LofiSpace, September 2026",
     excerpt: 'The biggest LofiSpace update so far: the workspace now speaks 12 languages, the Pomodoro timer gets long breaks and custom lengths, scenes load faster, YouTube music is more reliable, and there is a new evening mode called Come Home.',
     author: 'LofiSpace Team',
     category: 'Product Updates',
@@ -70,6 +70,7 @@ ${TRY('Try the update now:')}
   {
     slug: 'lofispace-in-your-language',
     title: 'LofiSpace in Your Language: The Workspace Now Supports 12 Languages',
+    seoTitle: 'LofiSpace in Your Language: 12 Languages Supported',
     excerpt: 'Use the LofiSpace focus workspace in English, Vietnamese, Spanish, Portuguese, French, German, Russian, Japanese, Korean, Chinese, Indonesian or Thai — here is how the language is chosen and how to change it.',
     author: 'LofiSpace Team',
     category: 'Product Updates',
@@ -134,7 +135,7 @@ ${TRY('Open the workspace in your language:')}
   {
     slug: 'pomodoro-timer-long-breaks-custom-lengths',
     title: 'The New LofiSpace Pomodoro Timer: Long Breaks, Custom Lengths and a Daily Goal',
-    seoTitle: 'Pomodoro Timer with Long Breaks & Custom Lengths — Free Online',
+    seoTitle: 'Pomodoro Timer with Long Breaks & Custom Lengths',
     excerpt: 'The LofiSpace Pomodoro timer now does long breaks, custom focus and break lengths, auto-start, a daily goal, notifications and accurate timing in background tabs. Here is how each feature works.',
     author: 'LofiSpace Team',
     category: 'Product Updates',
@@ -202,6 +203,7 @@ ${TRY('Try the new timer:', '/pomodoro-timer', 'Open the Pomodoro timer →')}
   {
     slug: 'lofispace-keyboard-shortcuts-zen-mode',
     title: 'LofiSpace Keyboard Shortcuts and Zen Mode: Focus Without the Mouse',
+    seoTitle: 'LofiSpace Keyboard Shortcuts and Zen Mode',
     excerpt: 'Play, pause, go fullscreen, hide panels and enter Zen mode with a single key. The complete list of LofiSpace keyboard shortcuts and how Zen mode helps you focus.',
     author: 'LofiSpace Team',
     category: 'Product Updates',
@@ -254,7 +256,7 @@ ${TRY('Try it now — press ? inside the workspace:')}
   {
     slug: 'play-your-own-youtube-music-lofispace',
     title: 'How to Play Your Own YouTube Music in LofiSpace (and Fix It When It Won\'t Play)',
-    seoTitle: 'Play Any YouTube Music in LofiSpace + Fix "No Sound" Problems',
+    seoTitle: 'Play Any YouTube Music in LofiSpace (and Fix No Sound)',
     excerpt: 'Use any YouTube video or live stream as the soundtrack of your focus workspace, and a step-by-step checklist for when the music doesn\'t start.',
     author: 'LofiSpace Team',
     category: 'Product Updates',

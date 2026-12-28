@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 
 export const metadata: Metadata = {
-  title: 'Widget Lofi Cho Notion — Nhúng Góc Học Tập Miễn Phí',
+  title: { absolute: 'Widget Lofi Cho Notion: Nhúng Góc Học Tập Miễn Phí' },
   description: 'Nhúng trình phát nhạc lofi, bộ trộn âm thanh môi trường và đồng hồ Pomodoro trực tiếp vào trang Notion. Không cần đăng ký, dùng được với mọi khối /embed.',
   keywords: ['widget notion', 'widget lofi notion', 'nhúng lofi vào notion', 'notion pomodoro', 'notion embed lofi', 'góc học tập notion', 'widget năng suất notion'],
   alternates: {
@@ -190,7 +190,7 @@ export default function WidgetNotionPage() {
           <p className="mt-4 text-xs text-white/25">Miễn phí vĩnh viễn · Không cần tài khoản · Dùng được với mọi khối /embed của Notion</p>
         </section>
 
-        <RelatedPages exclude="/notion-widget" />
+        <RelatedPagesVi current="/vi/widget-notion" />
       </div>
     </>
   )

@@ -1,13 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
+import { LocalizedLinks } from '@/components/seo/LocalizedLinks'
 import { STUDY_ROOM_HREFLANG } from '@/lib/studyRoomLocales'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Phòng Học Online Miễn Phí — Không Gian Học Ảo Cùng Nhạc Lofi & Pomodoro',
+  title: { absolute: 'Phòng Học Online Miễn Phí Có Nhạc Lofi & Pomodoro' },
   description:
     'Phòng học online miễn phí với nhạc lofi, tiếng mưa và đồng hồ Pomodoro. Tạo không gian học ảo giúp bạn tập trung học bài dù học một mình ở nhà. Không cần đăng ký.',
   keywords: [
@@ -201,7 +202,8 @@ export default function PhongHocOnlinePage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/online-study-room" />
+        <RelatedPagesVi current="/vi/phong-hoc-online" />
+        <LocalizedLinks lang="vi" path="/vi/phong-hoc-online" cluster={STUDY_ROOM_HREFLANG} />
       </div>
     </>
   )

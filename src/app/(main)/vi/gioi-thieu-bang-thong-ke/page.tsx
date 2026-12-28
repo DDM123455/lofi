@@ -1,11 +1,11 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 
 export const metadata: Metadata = {
-  title: 'Giới Thiệu Bảng Thống Kê Tập Trung — Xem Thời Gian, Streak Và Thói Quen',
+  title: { absolute: 'Bảng Thống Kê Tập Trung: Thời Gian, Streak, Thói Quen' },
   description:
     'Bảng thống kê tập trung miễn phí: tổng thời gian tập trung hôm nay, streak hiện tại, biểu đồ Pomodoro theo tuần, bản đồ nhiệt 90 ngày và các task chiếm nhiều thời gian nhất. Không cần đăng ký.',
   keywords: [
@@ -170,7 +170,7 @@ export default function GioiThieuBangThongKePage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/focus-dashboard" />
+        <RelatedPagesVi current="/vi/gioi-thieu-bang-thong-ke" />
       </div>
     </>
   )

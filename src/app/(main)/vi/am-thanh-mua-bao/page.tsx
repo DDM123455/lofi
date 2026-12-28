@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Âm Thanh Mưa Bão Miễn Phí — Ngủ Ngon & Tập Trung Sâu',
+  title: { absolute: 'Âm Thanh Mưa Bão Miễn Phí: Ngủ Ngon & Tập Trung Sâu' },
   description:
     'Nghe âm thanh mưa bão miễn phí để ngủ ngon, tập trung sâu và thư giãn. Mưa lớn cùng tiếng sấm xa kết hợp nhạc lofi. Không cần đăng ký.',
   keywords: [
@@ -40,19 +40,19 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Vì sao âm thanh mưa bão lại giúp ngủ ngon?',
-    a: 'Âm thanh mưa bão kết hợp hai yếu tố hỗ trợ giấc ngủ mạnh mẽ: tiếng ồn phổ rộng (mưa) che đi các tiếng động môi trường xung quanh, và âm ù tần số thấp (sấm) có tác dụng làm dịu về mặt sinh lý. Kiểu âm thanh liên tục này, xét theo góc độ tiến hoá, gắn liền với việc trú ẩn an toàn — tổ tiên chúng ta có thể ngừng cảnh giác khi trời đang mưa lớn bên ngoài. Đây là lý do vì sao âm thanh ASMR mưa bão lại hiệu quả đến vậy cho giấc ngủ.',
+    a: 'Tiếng mưa đều che các tiếng động khác, còn sấm xa cho cảm giác ấm cúng khi ở trong nhà. Không phải ai cũng hợp: nếu tiếng sấm làm bạn căng, chỉ bật mưa thôi.',
   },
   {
     q: 'Âm thanh mưa bão có tốt cho việc tập trung và học tập không?',
-    a: 'Có — đặc biệt hiệu quả cho công việc cần tập trung sâu hoặc chạy deadline gấp. Cường độ mạnh mẽ, đầy kịch tính của một cơn mưa bão vừa tạo cảm giác cấp bách, vừa che đi các yếu tố gây xao nhãng. Mưa lớn cho khả năng che phủ gần như tiếng ồn trắng, trong khi tiếng sấm xa thêm một lớp "neo" tần số thấp mà nhiều người thấy rất có ích cho việc duy trì tập trung lâu dài.',
+    a: 'Có thể. Phần lớn tác dụng đến từ tiếng mưa, vì nó che tiếng người nói và xe cộ; sấm chỉ thêm một lớp rền trầm bên dưới. Nếu tiếng sấm làm bạn ngẩng lên, hãy giảm hoặc tắt nó. Khi đọc sách, chỉ bật mưa thường dễ chịu hơn.',
   },
   {
     q: 'Âm thanh mưa bão có giúp ích cho người ADHD không?',
-    a: 'Nhiều người ADHD chia sẻ rằng âm thanh mưa bão hiệu quả hơn cả tiếng mưa thông thường. Sự kết hợp giữa tiếng ồn phổ rộng (che xao nhãng) và nội dung tần số thấp (kích thích nền tương tự tiếng ồn nâu) đáp ứng đúng nhu cầu kích thích của não bộ ADHD mà không tạo ra nội dung dễ hiểu hoặc gây phân tâm.',
+    a: 'Có người thích vì âm dày và trầm. Nghiên cứu mới chỉ xem xét tiếng ồn trắng và hồng, mức lợi cũng nhỏ, nên bạn cứ dựa vào trải nghiệm của mình.',
   },
   {
     q: 'Nên chọn tiếng mưa thường hay mưa bão để ngủ?',
-    a: 'Cả hai đều hiệu quả, nhưng âm thanh mưa bão thường phù hợp hơn với những người thấy tiếng mưa đơn thuần chưa đủ để che tiếng ồn xung quanh. Năng lượng tần số thấp bổ sung từ tiếng sấm bao phủ nhiều hơn dải âm, tạo hiệu ứng che tiếng ồn sâu hơn. Với người ngủ nhạy, dễ tỉnh giấc trong môi trường ồn ào, âm thanh mưa bão ở mức âm lượng vừa phải thường hiệu quả hơn.',
+    a: 'Mưa thường đều hơn. Hãy thêm sấm khi bạn cần che tiếng xe hoặc hàng xóm ồn, và để nhỏ để tiếng rền không làm bạn thức giấc.',
   },
   {
     q: 'Có thể kết hợp âm thanh mưa bão với nhạc không?',
@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const TYPES = [
-  { emoji: '⛈️', label: 'Bão lớn dữ dội', desc: 'Mưa mạnh cùng tiếng sấm gần, dồn dập. Khả năng che tiếng ồn tối đa — tốt nhất cho công việc deadline và môi trường rất ồn.' },
-  { emoji: '🌩️', label: 'Sấm sét xa', desc: 'Mưa nhẹ với tiếng sấm rền từ xa. Không khí kịch tính nhưng không quá mạnh — phù hợp cho công việc sáng tạo.' },
-  { emoji: '🌧️', label: 'Mưa kèm sấm thỉnh thoảng', desc: 'Chủ yếu là mưa, thỉnh thoảng có tiếng sấm vọng lại. Cân bằng — phù hợp cả khi ngủ lẫn học tập.' },
-  { emoji: '🏠', label: 'Mưa bão nghe từ trong nhà', desc: 'Tiếng bão nghe từ bên trong — bị tường và cửa sổ làm mờ bớt. An toàn, ấm cúng. Âm thanh ngủ kinh điển.' },
-  { emoji: '🌲', label: 'Mưa bão trong rừng', desc: 'Bão giữa rừng cây — mưa rơi trên lá, sấm xa, gió luồn qua tán cây. Âm thanh thiên nhiên sống động, cuốn hút.' },
-  { emoji: '🎧', label: 'Mưa bão + lofi', desc: 'Mưa bão hoà cùng nhạc lofi hip-hop. Sự tương phản mạnh mẽ tạo ra môi trường tập trung cường độ cao.' },
+  { emoji: '⛈️', label: 'Giông lớn', desc: 'Mưa 80% cùng Sấm 60%. Dày nhất, dành cho chỗ ồn.' },
+  { emoji: '🌩️', label: 'Sấm ở xa', desc: 'Mưa 50% cùng Sấm 25%. Chủ yếu là mưa, thỉnh thoảng có tiếng rền trầm.' },
+  { emoji: '🌧️', label: 'Gần như chỉ mưa', desc: 'Mưa 65% cùng Sấm 15%. Nên bắt đầu từ đây nếu chưa chắc mình thích tiếng sấm.' },
+  { emoji: '🔥', label: 'Ngoài trời giông, trong nhà ấm', desc: 'Mưa 50%, Sấm 30% và Lửa trại 40%. Hợp buổi tối thong thả.' },
+  { emoji: '🌲', label: 'Giông trong rừng', desc: 'Mưa 45%, Sấm 30% và Rừng 35%. Tiếng lá ở trên, tiếng rền ở dưới.' },
+  { emoji: '🎧', label: 'Giông và lofi', desc: 'Mưa 60% và Sấm 35% cùng nhạc lofi 40%. Hợp lúc làm việc hơn là lúc ngủ.' },
 ]
 
 export default function AmThanhMuaBaoPage() {
@@ -129,7 +129,7 @@ export default function AmThanhMuaBaoPage() {
 
         {/* Types */}
         <section className="mb-16">
-          <h2 className="mb-6 text-center text-2xl font-bold text-white">Các Kiểu Âm Thanh Mưa Bão</h2>
+          <h2 className="mb-6 text-center text-2xl font-bold text-white">Sáu Tổ Hợp Mưa Bão Nên Thử</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TYPES.map(t => (
               <div key={t.label} className="rounded-xl border border-white/8 bg-white/4 p-5">
@@ -143,23 +143,23 @@ export default function AmThanhMuaBaoPage() {
 
         {/* Science */}
         <section className="mb-16 rounded-2xl border border-indigo-500/15 bg-indigo-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Vì Sao Mưa Bão Mạnh Mẽ Cho Cả Giấc Ngủ Lẫn Tập Trung</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">Tiếng mưa bão giúp được gì</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Che tiếng ồn phổ rộng từ mưa</h3>
-              <p>Mưa lớn phủ toàn bộ dải tần số — từ tiếng ù trầm của xe cộ xa đến tiếng bíp cao của thông báo điện thoại. Đây là một trong những âm thanh tự nhiên có khả năng che tiếng ồn mạnh nhất, có thể sánh ngang các máy tạo tiếng ồn chuyên dụng.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Mưa che các tiếng khác</h3>
+              <p>Tiếng mưa trải trên nhiều cao độ nên giấu được khá nhiều tiếng động nhỏ: quạt, tivi, người nói ở phòng bên. Nó không che được tất cả, chuông điện thoại to vẫn lọt qua.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Cảm giác &ldquo;neo&rdquo; tần số thấp từ tiếng sấm</h3>
-              <p>Các thành phần hạ âm và tần số thấp của tiếng sấm có tác dụng làm dịu sinh lý có thể đo lường được, tương tự tiếng ồn nâu. Âm ù trầm này được cơ thể xử lý như một dạng rung động, không chỉ đơn thuần là âm thanh — điều này có thể giải thích cho hiệu ứng thư giãn đặc biệt của nó.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Sấm thêm phần trầm</h3>
+              <p>Tiếng sấm ở đây là tiếng rền sâu, lớn dần rồi nhỏ lại, không có tiếng nổ bất ngờ. Nó lấp phần âm trầm, nơi có tiếng xe và máy móc.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Tín hiệu an toàn từ nơi trú ẩn</h3>
-              <p>Xét theo góc độ tiến hoá, ở trong nhà lúc trời bão có nghĩa là bạn đang an toàn và có thể yên tâm thư giãn. Âm thanh bão nghe từ bên trong kích hoạt &ldquo;phản ứng trú ẩn&rdquo; này — một cảm giác an toàn sâu sắc, mang tính bản năng, giúp hạ thấp mức độ cảnh giác và chuẩn bị cơ thể cho việc nghỉ ngơi.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Cảm giác đang ở trong nhà</h3>
+              <p>Nhiều người thích tiếng giông vì lúc đó mình đang khô ráo, ấm áp. Nếu tiếng giông làm bạn lo, hãy chọn âm thanh khác, chuyện đó rất bình thường.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Cảm giác cấp bách cho công việc sâu</h3>
-              <p>Cường độ kịch tính của một cơn mưa bão tạo ra cảm giác cấp bách về mặt tâm lý mà nhiều người thấy hữu ích cho công việc chạy deadline. Không khí xung quanh khớp với trạng thái cảm xúc của sự tập trung cao độ, căng thẳng tích cực — tạo thành một vòng lặp tự củng cố sự tập trung.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Khi ngủ thì để nhỏ</h3>
+              <p>Chỉ cần đủ to để che tiếng trong phòng. Nếu bị thức giấc, hãy giảm tiếng sấm trước.</p>
             </div>
           </div>
         </section>
@@ -169,10 +169,10 @@ export default function AmThanhMuaBaoPage() {
           <h2 className="mb-6 text-2xl font-bold text-white text-center">Những Tổ Hợp Âm Thanh Mưa Bão Tốt Nhất</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              { label: '😴 Mix ngủ ngon', combo: 'Mưa lớn 75% + Sấm 60%', best: 'Dễ ngủ, mất ngủ, môi trường ồn ào' },
+              { label: '😴 Mix ngủ ngon', combo: 'Mưa lớn 75% + Sấm 60%', best: 'Ngủ ở nơi ồn ào' },
               { label: '⚡ Mix tập trung sâu', combo: 'Sấm 60% + Mưa 75% + Lofi 45%', best: 'Deadline, bài toán khó, học tập cường độ cao' },
-              { label: '✍️ Mix viết lách sáng tạo', combo: 'Sấm xa 45% + Mưa 65% + Lofi 60%', best: 'Viết lách, viết nhật ký, công việc sáng tạo' },
-              { label: '🧘 Mix thư giãn', combo: 'Bão trong nhà 55% + Mưa 50%', best: 'Thư giãn, thiền định, giảm lo âu' },
+              { label: '✍️ Mix viết lách sáng tạo', combo: 'Sấm 45% + Mưa 65% + Lofi 60%', best: 'Viết lách, viết nhật ký, công việc sáng tạo' },
+              { label: '🧘 Mix thư giãn', combo: 'Sấm 30% + Mưa 50%', best: 'Thư giãn cuối ngày' },
             ].map(item => (
               <div key={item.label} className="rounded-xl border border-white/8 bg-white/4 p-5">
                 <p className="font-semibold text-white text-sm mb-1">{item.label}</p>
@@ -208,7 +208,7 @@ export default function AmThanhMuaBaoPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/thunderstorm-sounds" />
+        <RelatedPagesVi current="/vi/am-thanh-mua-bao" />
       </div>
     </>
   )

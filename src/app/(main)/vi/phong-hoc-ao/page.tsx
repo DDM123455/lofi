@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Phòng Học Ảo — Không Gian Học Online Miễn Phí Cùng Nhạc Lofi',
+  title: { absolute: 'Phòng Học Ảo: Không Gian Học Online Miễn Phí Cùng Nhạc Lofi' },
   description:
     'Phòng học ảo miễn phí với nhạc lofi, âm thanh nền, đồng hồ Pomodoro và hệ thống streak XP. Nhiều hình nền động — anime, phòng ấm cúng, không gian lập trình. Không cần đăng ký.',
   keywords: [
@@ -42,15 +42,15 @@ const ROOMS = [
     emoji: '📚',
     title: 'Phòng Học Online',
     vibe: 'Ấm áp · Cổ điển · Bất biến',
-    desc: 'Một bàn học ấm cúng dưới ánh đèn lofi, có sách, cây xanh và tiếng mưa ngoài cửa sổ. Phòng học ảo phổ biến nhất trên LofiSpace. Đã tích hợp nhạc lofi hip hop + tiếng mưa.',
-    badge: 'Phổ biến nhất',
+    desc: 'Bàn học bên cửa sổ có nắng, cuốn vở mở sẵn và chồng sách. Nhạc lofi và tiếng mưa đã bật. Nên bắt đầu từ đây.',
+    badge: 'Bắt đầu ở đây',
   },
   {
     href: '/vi/phong-hoc-anime',
     emoji: '🌸',
     title: 'Phòng Học Anime',
-    vibe: 'Nhật Bản · Aesthetic · Mộng mơ',
-    desc: 'Hoa anh đào, chiếu tatami, ánh nắng dịu xuyên qua cửa shoji. Nhạc lofi city-pop. Lấy cảm hứng từ những khung cảnh học bài quen thuộc trong phim hoạt hình Nhật.',
+    vibe: 'Vẽ tay · Ban đêm · Ấm cúng',
+    desc: 'Cô gái ngồi học bên bàn, chú mèo ngủ trên giường, đèn thành phố ngoài cửa sổ. Nhạc lofi và tiếng mưa đã bật.',
     badge: 'Được yêu thích',
   },
   {
@@ -83,7 +83,7 @@ const FEATURES = [
   {
     emoji: '🎵',
     title: 'Nhạc lofi trực tuyến',
-    desc: 'Lofi hip hop, chillhop, synthwave và nhạc ambient — được chọn lọc kỹ càng cho việc tập trung. Không quảng cáo, không bị gián đoạn.',
+    desc: 'Lofi hip hop, chillhop, synthwave và nhạc ambient — được chọn lọc kỹ càng cho việc tập trung. Đổi luồng nhạc bất cứ lúc nào.',
   },
   {
     emoji: '🎚️',
@@ -115,7 +115,7 @@ const FEATURES = [
 const FAQ = [
   {
     q: 'Phòng học ảo là gì?',
-    a: 'Phòng học ảo là một môi trường trực tuyến được thiết kế để mô phỏng không khí và lợi ích tập trung của một không gian học tập thực tế — có nhạc lofi, âm thanh nền và một bối cảnh hình ảnh đẹp mắt. Nó mang lại cho người học từ xa những tín hiệu môi trường kích hoạt sự tập trung giống như ở thư viện hay quán cà phê, mà không cần rời khỏi nhà.',
+    a: 'Phòng học ảo là một môi trường trực tuyến được thiết kế để mô phỏng không khí và lợi ích tập trung của một không gian học tập thực tế — có nhạc lofi, âm thanh nền và một bối cảnh hình ảnh đẹp mắt. Nó hợp với những ai học dễ hơn khi có không khí xung quanh nhưng không tiện ra thư viện hay quán cà phê.',
   },
   {
     q: 'LofiSpace khác gì so với video "study with me" trên YouTube?',
@@ -139,7 +139,7 @@ const FAQ = [
   },
   {
     q: 'Người bị ADHD có dùng phòng học ảo được không?',
-    a: 'Rất nhiều người ADHD thấy LofiSpace hiệu quả. Âm thanh nền (đặc biệt là tiếng mưa và brown noise) cung cấp đúng loại kích thích giác quan mà não bộ ADHD thường tìm kiếm, giúp giảm nhu cầu tìm xao nhãng ở nơi khác. Cấu trúc của đồng hồ Pomodoro cũng hỗ trợ việc khởi động nhiệm vụ và cảm nhận thời gian — hai khó khăn phổ biến ở người ADHD.',
+    a: 'Được. Đồng hồ đếm ngược nhìn thấy được và một dòng ghi việc cần làm giúp nhiều người dễ bắt đầu hơn; bạn có thể thêm tiếng mưa hoặc tiếng ồn nâu. Đây là công cụ học tập, không phải cách điều trị.',
   },
 ]
 
@@ -291,7 +291,7 @@ export default function PhongHocAoPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/virtual-study-room" />
+        <RelatedPagesVi current="/vi/phong-hoc-ao" />
       </div>
     </>
   )

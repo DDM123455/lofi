@@ -17,6 +17,9 @@ const STUDY_ROOMS = [
 
 const FOCUS_TOOLS = [
   { href: "/pomodoro-timer",       label: "Pomodoro Timer" },
+  { href: "/study-timer",          label: "Study Timer" },
+  { href: "/anime-pomodoro-timer", label: "Anime Pomodoro Timer" },
+  { href: "/cute-pomodoro-timer",  label: "Cute Pomodoro Timer" },
   { href: "/lofi-music",           label: "Lofi Music" },
   { href: "/ambient-sounds",       label: "Ambient Sounds" },
   { href: "/rain-sounds",          label: "Rain Sounds" },

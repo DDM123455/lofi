@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Tiếng Ồn Nâu Miễn Phí — Tập Trung, ADHD & Làm Việc Sâu',
+  title: { absolute: 'Tiếng Ồn Nâu Miễn Phí: Tập Trung, ADHD & Làm Việc Sâu' },
   description:
     'Nghe tiếng ồn nâu (brown noise) miễn phí, giúp tập trung cho người dễ mất tập trung (ADHD), giảm lo âu và làm việc sâu. Kết hợp sẵn nhạc lofi. Không quảng cáo.',
   keywords: [
@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: 'Vì sao tiếng ồn nâu được nhiều người ADHD ưa chuộng?',
-    a: 'Tiếng ồn nâu cung cấp một lớp kích thích tần số thấp liên tục, dường như đáp ứng đúng nhu cầu kích thích cảm giác nền của não bộ ADHD mà không tạo ra sự mới lạ gây xao nhãng. Khi não bộ ADHD bị "thiếu kích thích", nó có xu hướng tự tìm kích thích từ môi trường xung quanh — dẫn đến mất tập trung. Tiếng ồn nâu cung cấp đúng loại kích thích đó theo cách có kiểm soát, không gây xao nhãng. Nhiều người ADHD chia sẻ rằng tiếng ồn nâu hiệu quả hơn rõ rệt so với tiếng ồn trắng khi cần duy trì sự tập trung.',
+    a: 'Nhiều người ADHD nói âm ù trầm giúp họ dễ ngồi yên hơn. Về nghiên cứu, một tổng hợp năm 2024 thấy tiếng ồn trắng và hồng có lợi một chút cho trẻ em và người trẻ ADHD, nhưng chưa có nghiên cứu nào về tiếng ồn nâu. Bạn cứ nghe thử và tự so sánh.',
   },
   {
     q: 'Tiếng ồn nâu khác tiếng ồn trắng ở điểm nào?',
@@ -55,15 +55,15 @@ const FAQ = [
   },
   {
     q: 'Tiếng ồn nâu có giúp giảm lo âu không?',
-    a: 'Nhiều người cho biết tiếng ồn nâu giúp giảm lo âu và những suy nghĩ dồn dập trong đầu. Âm thanh trầm, đều đặn tạo ra hiệu ứng giống như một "cái kén" bao bọc — một môi trường âm thanh dễ chịu giúp giảm xu hướng của não bộ luôn phải "quét" tìm nguy hiểm xung quanh. Điều này có thể một phần vì âm thanh tần số thấp, xét theo góc độ tiến hoá, thường gắn liền với những không gian kín, an toàn (hang động, trong nhà) hơn là không gian trống trải.',
+    a: 'Một số người thấy dễ chịu hơn vì nó che bớt tiếng động xung quanh. Chưa có bằng chứng nó chữa được lo âu. Nếu lo âu ảnh hưởng đến cuộc sống, bạn nên gặp bác sĩ hoặc chuyên gia tâm lý.',
   },
   {
     q: 'Có thể dùng tiếng ồn nâu để ngủ không?',
-    a: 'Có. Tiếng ồn nâu thường được dùng để hỗ trợ giấc ngủ, đặc biệt với những người thấy tiếng ồn trắng quá gắt hoặc khó chịu. Âm ù trầm hơn ít gây mỏi tai hơn khi nghe suốt cả đêm. Nhiều chuyên gia về giấc ngủ khuyên dùng tiếng ồn nâu hoặc hồng thay vì tiếng ồn trắng vì lý do này.',
+    a: 'Được, nhiều người vẫn dùng. Bạn để âm lượng nhỏ và đặt loa xa gối. Âm thanh lặp liên tục chừng nào trang còn mở.',
   },
   {
     q: 'Nghe tiếng ồn nâu trên LofiSpace có mất phí không?',
-    a: 'Không. Hoàn toàn miễn phí, không quảng cáo, không giới hạn thời gian. Bộ trộn âm thanh (bao gồm mưa lớn, có tính chất gần giống tiếng ồn nâu) cùng toàn bộ nhạc lofi đều miễn phí mãi mãi.',
+    a: 'Không. Hoàn toàn miễn phí, không quảng cáo, không giới hạn thời gian. Tiếng ồn nâu, tiếng ồn trắng cùng các âm thanh khác trong bộ trộn và nhạc lofi đều miễn phí mãi mãi.',
   },
 ]
 
@@ -78,7 +78,7 @@ const COMPARISON = [
 ]
 
 export default function TiengOnNauPage() {
-  const workspaceUrl = '/workspace?at=rain:80,wind:30&pom=1&clk=1'
+  const workspaceUrl = '/workspace?at=brown:60&pom=1&clk=1'
 
   return (
     <>
@@ -128,7 +128,7 @@ export default function TiengOnNauPage() {
               Phòng Tập Trung ADHD
             </Link>
           </div>
-          <LandingSoundBar lang="vi" />
+          <LandingSoundBar lang="vi" lead={['brown', 'white']} />
         </div>
 
         {/* What makes brown noise different */}
@@ -148,11 +148,10 @@ export default function TiengOnNauPage() {
               hơn rõ rệt khi nghe trong thời gian dài.
             </p>
             <p>
-              Yếu tố &ldquo;dễ chịu&rdquo; này rất quan trọng. Âm thanh dùng để tập trung cần hoạt động tốt
-              trong những phiên kéo dài 1-4 tiếng. Tiếng ồn trắng có thể gây mỏi tai, khiến bạn dễ
-              cáu gắt hơn và giảm hiệu quả theo thời gian. Tiếng ồn nâu giữ được sự dễ chịu ngay cả
-              trong các phiên dài — điều này phần nào lý giải vì sao nó được ưa chuộng cả cho tập
-              trung ADHD lẫn giấc ngủ.
+              Về nghiên cứu, <a href="https://pubmed.ncbi.nlm.nih.gov/38428577/" target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">một tổng hợp năm 2024</a> gộp 13 nghiên cứu
+              về tiếng ồn trắng và hồng, thấy có lợi một chút cho người trẻ ADHD, còn người không ADHD
+              thì kết quả giảm nhẹ. Chưa có nghiên cứu nào về tiếng ồn nâu, nên bạn hãy nghe thử và
+              tắt đi nếu thấy vướng.
             </p>
           </div>
         </section>
@@ -191,10 +190,10 @@ export default function TiengOnNauPage() {
           <h2 className="mb-6 text-center text-2xl font-bold text-white">Tổ Hợp Tiếng Ồn Nâu Tốt Nhất</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              { title: '🧠 Tập trung ADHD tối đa', recipe: 'Mưa lớn 80% + Gió 25% + Lofi 45%', desc: 'Kích thích tần số thấp tối đa cho não bộ ADHD cần "neo" cảm giác mạnh. Mưa cho độ phủ tần số rộng nhất.' },
-              { title: '🎯 Kén làm việc sâu', recipe: 'Mưa lớn 90% + Gió 35%', desc: 'Thuần âm thanh nền, không nhạc. Dành cho công việc cần xử lý ngôn ngữ nhiều. Âm ù trầm tạo cảm giác như một bong bóng cách ly.' },
-              { title: '😴 Mix ngủ sâu', recipe: 'Mưa 65% + Gió 45%', desc: 'Tương đương tiếng ồn nâu tự nhiên, không có cảm giác "máy móc" như tiếng ồn tổng hợp. Rất hiệu quả để dễ ngủ và ngủ sâu suốt đêm.' },
-              { title: '😰 Mix giảm lo âu', recipe: 'Mưa 60% + Lửa trại 30% + Lofi 50%', desc: 'Không gian âm thanh ấm áp, bao bọc, giúp giảm trạng thái cảnh giác quá mức. Lửa trại thêm sự ấm áp, gần gũi cho hiệu ứng an toàn của mưa.' },
+              { title: '🟤 Chỉ tiếng ồn nâu', recipe: 'Tiếng ồn nâu 60%', desc: 'Nên bắt đầu từ đây. Nghe khoảng mười phút rồi hãy quyết định có hợp không.' },
+              { title: '🎧 Thêm nhạc lofi', recipe: 'Tiếng ồn nâu 40% + Lofi 45%', desc: 'Âm trầm che tiếng ồn trong phòng, nhạc cho đỡ trống trải.' },
+              { title: '🌧️ Đêm mưa bão', recipe: 'Tiếng ồn nâu 40% + Mưa 50% + Sấm 30%', desc: 'Trầm và dày, hợp phòng trọ ồn hoặc văn phòng chung.' },
+              { title: '🔥 Tối muộn', recipe: 'Tiếng ồn nâu 35% + Lửa trại 40%', desc: 'Ấm và nhỏ, hợp với cảnh nhà gỗ mùa đông.' },
             ].map(item => (
               <div key={item.title} className="rounded-xl border border-white/8 bg-white/4 p-5">
                 <h3 className="mb-1 font-semibold text-white text-sm">{item.title}</h3>
@@ -222,7 +221,7 @@ export default function TiengOnNauPage() {
         <div className="mb-16 rounded-2xl bg-gradient-to-r from-amber-950/50 to-orange-950/30 border border-amber-700/25 p-10 text-center">
           <h2 className="mb-3 text-2xl font-bold text-white">Trải nghiệm tập trung với tiếng ồn nâu</h2>
           <p className="mb-6 text-white/55">
-            Mưa lớn dựng sẵn (tương đương tiếng ồn nâu). Miễn phí mãi mãi. Không cần đăng ký.
+            Tiếng ồn nâu đã bật sẵn khi mở. Miễn phí mãi mãi. Không cần đăng ký.
           </p>
           <Link
             href={workspaceUrl}
@@ -232,7 +231,7 @@ export default function TiengOnNauPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/brown-noise" />
+        <RelatedPagesVi current="/vi/tieng-on-nau" />
       </div>
     </>
   )

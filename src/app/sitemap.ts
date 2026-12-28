@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import PAGE_DATES from '@/lib/pageDates.json'
 import { BLOG_POSTS, BLOG_CATEGORIES } from '@/lib/blogPosts'
 import { STUDY_ROOM_LOCALES } from '@/lib/studyRoomLocales'
 import { BG_PRESETS } from '@/lib/backgrounds'
@@ -12,29 +11,10 @@ const NOINDEX_MAIN_ROUTES = new Set(['/dashboard'])
 // Use real dates per content type — Google ignores identical programmatic dates
 const D = (iso: string) => new Date(iso)
 
-// Walk src/app/(main) and return every static page route ("/foo", "/vi/bar", …).
-// Skips dynamic segments ([slug]), route groups ((main)), and private folders (_x).
-// Wrapped by the caller in try/catch so a filesystem hiccup never breaks the sitemap.
-function discoverMainRoutes(): string[] {
-  const root = join(process.cwd(), 'src', 'app', '(main)')
-  const out: string[] = []
-  const walk = (dir: string, segs: string[]) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isDirectory()) {
-        const name = entry.name
-        if (name.startsWith('_') || name.startsWith('[') || (name.startsWith('(') && name.endsWith(')'))) {
-          if (name.startsWith('(') && name.endsWith(')')) walk(join(dir, name), segs) // route group: keep depth
-          continue
-        }
-        walk(join(dir, name), [...segs, name])
-      } else if (entry.name === 'page.tsx' || entry.name === 'page.ts') {
-        out.push('/' + segs.join('/'))
-      }
-    }
-  }
-  walk(root, [])
-  return out
-}
+// Every static page under src/app/(main) with the day its own source last changed in git, written by
+// scripts/page-dates.mjs before each build. The hand-typed dates below are only a fallback: they went
+// stale (rain-sounds said June after a December rewrite), which tells Google not to come back.
+const dates = PAGE_DATES as Record<string, string>
 
 // Scene backgrounds are animated mp4 loops (migrated off Giphy GIFs) — surface them to
 // Google Video Search via the sitemap's video extension. Each preset now ships a real
@@ -139,12 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return d > acc ? d : acc
   }, new Date('2026-06-29'))
 
-  const categoryRoutes: MetadataRoute.Sitemap = BLOG_CATEGORIES.map(c => ({
-    url: `${BASE}/blog/category/${c.slug}`,
-    lastModified: newestBlog,
-    changeFrequency: 'weekly',
-    priority: 0.6,
-  }))
+  // Category pages repeat the /blog cards and are noindexed, so they stay out of the sitemap.
 
   // /workspace/p/* preset pages are noindexed (doorway-page avoidance) — excluded from sitemap
 
@@ -158,16 +133,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Safety net: any (main) page not already curated above still enters the sitemap, so a new
   // landing page is never silently missing. Curated entries keep their tuned priority/freq.
   const known = new Set(staticRoutes.map(r => r.url))
-  let discovered: MetadataRoute.Sitemap = []
-  try {
-    discovered = discoverMainRoutes()
-      .filter(path => !NOINDEX_MAIN_ROUTES.has(path))
-      .map(path => (path === '/' ? BASE : `${BASE}${path}`))
-      .filter(url => !known.has(url) && !url.includes('/blog/category'))
-      .map(url => ({ url, lastModified: newestBlog, changeFrequency: 'monthly' as const, priority: 0.6 }))
-  } catch {
-    discovered = []
-  }
+  const discovered: MetadataRoute.Sitemap = Object.keys(dates)
+    .filter(path => !NOINDEX_MAIN_ROUTES.has(path) && !path.startsWith('/blog') && !known.has(`${BASE}${path === '/' ? '' : path}`))
+    .map(path => ({ url: `${BASE}${path}`, lastModified: newestBlog, changeFrequency: 'monthly' as const, priority: 0.8 }))
 
-  return [...staticRoutes, ...discovered, ...categoryRoutes, ...blogRoutes]
+  const dated = [...staticRoutes, ...discovered].map(r => {
+    const d = dates[r.url.slice(BASE.length) || '/']
+    return d ? { ...r, lastModified: D(d) } : r
+  })
+  return [...dated, ...blogRoutes]
 }

@@ -2,6 +2,7 @@
 // Kept beside the components (like retention/copy.ts) so the main i18n bundle doesn't grow.
 
 import type { Lang } from '@/lib/i18n'
+import { ar, fa, tr } from './copy.extra'
 
 export interface RoomsCopy {
   rooms_title: string
@@ -251,4 +252,4 @@ const th: RoomsCopy = {
   yt_tip_body: "แตะ YouTube ที่แถบด้านล่าง แล้ววางลิงก์",
 }
 
-export const ROOMS_COPY: Record<Lang, RoomsCopy> = { en, vi, es, pt, fr, de, ru, ja, ko, zh, id, th }
+export const ROOMS_COPY: Record<Lang, RoomsCopy> = { en, vi, es, pt, fr, de, ru, ja, ko, zh, id, th, tr, ar, fa }

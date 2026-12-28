@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Phòng Học Anime — Không Gian Học Bài Phong Cách Nhật Bản',
+  title: { absolute: 'Phòng Học Anime: Không Gian Học Bài Phong Cách Nhật Bản' },
   description:
     'Phòng học phong cách anime với nhạc lofi city-pop, tiếng mưa và hình nền hoa anh đào. Cảm giác như đang ngồi học trong một khung hình phim hoạt hình Nhật. Miễn phí.',
   keywords: [
@@ -191,7 +191,7 @@ export default function PhongHocAnimePage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/anime-study-room" />
+        <RelatedPagesVi current="/vi/phong-hoc-anime" />
       </div>
     </>
   )

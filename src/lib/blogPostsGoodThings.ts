@@ -114,7 +114,7 @@ ${CTA('Too tired to think of anything?', 'Good Things can simply show you one: a
   {
     slug: 'good-things-happen-come-home',
     title: 'Introducing Good Things: A Small, Quiet Place for What Went Right',
-    seoTitle: 'Good Things Happen: A New Gentle Feature in LofiSpace Come Home',
+    seoTitle: 'Good Things Happen: A Gentle LofiSpace Feature',
     excerpt: 'Good Things is a new part of Come Home mode. Notice one small good thing from today, or just be shown one. No streaks, no scores, and nothing leaves your browser.',
     author: 'LofiSpace Team',
     category: 'Product Updates',

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Study Music for Focus & Concentration — Free Online',
+  title: { absolute: 'Study Music for Focus & Concentration: Free Online' },
   description:
     'Free study music for focus and concentration. Lofi hip-hop, chill beats, and ambient soundscapes to help you study better. No sign-up, any browser.',
   keywords: [
@@ -40,15 +40,15 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Does music help with studying?',
-    a: 'It depends on the type of music and the type of task. Instrumental music without lyrics — especially lofi hip-hop, classical, and ambient music — consistently improves mood and reduces anxiety during studying without competing with language processing. Lyric-heavy music tends to hurt reading comprehension and writing, as the words compete with your internal voice.',
+    a: 'It can make studying more pleasant, which helps you start and stay. It doesn’t reliably improve memory. Lyrics are the clear problem: in a 2023 study they lowered scores on memory and reading tasks.',
   },
   {
     q: 'What is the best music to study to?',
-    a: 'The research consensus favours instrumental music at moderate volume (60-70 dB): lofi hip-hop, classical piano, ambient electronic, or binaural beats. The key properties are: no lyrics, consistent tempo (80-120 BPM is common for focus playlists), and moderate complexity — enough to engage your auditory system, not enough to demand attention.',
+    a: 'Something without words, at a low volume, that you don’t feel like skipping. Lofi, piano, ambient and film scores all fit. If you notice you are listening, change it or turn it off.',
   },
   {
     q: 'Is lofi music good for studying?',
-    a: 'Yes — lofi hip-hop is arguably the most popular genre for studying for a reason. Its properties align well with cognitive focus: tempos around 60-90 BPM (matching a relaxed heart rate), jazz-influenced harmonics that are complex enough to be interesting, and an intentionally "imperfect" lo-fi quality that many people find psychologically comfortable and non-fatiguing.',
+    a: 'It is a safe choice, because it is slow, even and wordless. In a 2023 study instrumental lofi neither helped nor hurt compared with silence, so choose it for the mood.',
   },
   {
     q: 'What is the Mozart effect?',
@@ -56,7 +56,7 @@ const FAQ = [
   },
   {
     q: 'Should I use headphones or speakers for study music?',
-    a: 'Headphones are generally better for studying in shared spaces — they block external noise and allow you to control your sound environment. Over-ear headphones are preferable to in-ear for long sessions as they cause less fatigue. Keep volumes at or below 65-70 dB (a comfortable conversational level) to protect your hearing during long study marathons.',
+    a: 'Headphones if you share the space, speakers if you don’t. For long sessions keep the volume low enough to hear someone speak to you, and give your ears a rest in the breaks.',
   },
   {
     q: 'Is LofiSpace study music free?',
@@ -65,19 +65,18 @@ const FAQ = [
 ]
 
 const GENRES = [
-  { emoji: '🎧', label: 'Lofi hip-hop', desc: 'Mellow beats, jazzy chords, and a warm, nostalgic quality. The most popular study music genre globally.' },
+  { emoji: '🎧', label: 'Lofi hip-hop', desc: 'Mellow beats, jazzy chords, and a warm, nostalgic quality.' },
   { emoji: '🎹', label: 'Chillhop', desc: 'Slower lofi + jazz-influenced instrumentals. Great for reading and note-taking.' },
   { emoji: '🌊', label: 'Ambient electronic', desc: 'Atmospheric textures, minimal percussion. Ideal for deep focus and problem-solving.' },
   { emoji: '🎷', label: 'Jazz instrumentals', desc: 'Sophisticated harmonic complexity without being distracting. Perfect for creative work.' },
-  { emoji: '🎼', label: 'Classical', desc: 'Baroque and classical-period piano. Low arousal, high focus — excellent for maths and analytical tasks.' },
+  { emoji: '🎼', label: 'Classical', desc: 'Baroque and classical-period piano. Calm and orderly, a common choice for maths and problem sets.' },
   { emoji: '🌿', label: 'Nature + music', desc: 'Lofi beats layered with rain, forest, or café sounds. The complete study environment.' },
 ]
 
 const SCIENCE = [
-  { title: 'Reduces anxiety and stress', body: 'Familiar, pleasant music lowers cortisol levels. Students who listen to calming instrumental music before and during studying report lower test anxiety and better recall.' },
-  { title: 'Improves mood and motivation', body: 'Enjoyable music triggers dopamine release, which improves motivation and the subjective experience of studying. You are more likely to sit down, stay seated, and return the next day.' },
-  { title: 'Sets environmental anchor', body: 'Consistently using the same study music creates a conditioned association: hearing it signals your brain to enter study mode. This is why many students find it easier to focus with "study music" than with random playlists.' },
-  { title: 'Masks distracting sounds', body: 'When combined with ambient sounds, lofi music covers the frequency range of distracting sounds — speech, traffic, keyboard noise. The combined effect is a personalised acoustic cocoon.' },
+  { title: 'Lyrics get in the way', body: <>Students in a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10162369/" target="_blank" rel="noopener noreferrer" className="text-violet-300 hover:text-violet-200">2023 study</a> did worse on memory and reading with songs that had words. Instrumental lofi made no clear difference either way.</> },
+  { title: 'Mood counts', body: 'Music you like makes it easier to sit down and begin. For most people that is the real benefit.' },
+  { title: 'Same music, same work', body: 'Keeping one playlist for studying can become a cue: when it starts, so do you. It also saves you choosing every day.' },
 ]
 
 export default function StudyMusicPage() {
@@ -113,7 +112,7 @@ export default function StudyMusicPage() {
             Study Music for <span className="text-violet-400">Focus & Concentration</span>
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
-            Curated lofi hip-hop and chill beats proven to improve focus and reduce study anxiety.
+            Lofi hip-hop and chill beats without lyrics, for homework, reading and long sessions.
             Mix music with ambient sounds — rain, café noise, and more — in our free interactive mixer.
             No sign-up, no download.
           </p>
@@ -150,7 +149,7 @@ export default function StudyMusicPage() {
 
         {/* Science */}
         <section className="mb-16 rounded-2xl border border-violet-500/15 bg-violet-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Why Study Music Works — The Science</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">What study music does, and doesn’t</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {SCIENCE.map(s => (
               <div key={s.title}>

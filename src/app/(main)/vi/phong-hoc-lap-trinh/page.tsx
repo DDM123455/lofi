@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Phòng Học Lập Trình — Nhạc Focus & Âm Thanh Cho Dev',
+  title: { absolute: 'Phòng Học Lập Trình: Nhạc Focus & Âm Thanh Cho Dev' },
   description:
     'Phòng làm việc dành riêng cho lập trình viên với nhạc synthwave, âm thanh thành phố về đêm, giao diện tối và đồng hồ Pomodoro. Không gian tập trung code, miễn phí.',
   keywords: [
@@ -193,7 +193,7 @@ export default function PhongHocLapTrinhPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/coding-room" />
+        <RelatedPagesVi current="/vi/phong-hoc-lap-trinh" />
       </div>
     </>
   )

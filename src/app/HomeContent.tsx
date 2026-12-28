@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { Header } from '@/components/layout/Header'
@@ -14,6 +14,13 @@ const ROOM_HREFS = [
   '/focus-room',
   '/deep-work-room',
 ]
+// Pages Google had found but not crawled (GSC, Dec 2026), plus the new timer pages: a link from the
+// homepage's own content is the strongest hint this site can give.
+const QUICK_LINKS: [string, string][] = [
+  ['/study-timer', 'Study timer'], ['/anime-pomodoro-timer', 'Anime Pomodoro'], ['/cute-pomodoro-timer', 'Cute Pomodoro'],
+  ['/study-with-me', 'Study with me'], ['/study-music', 'Study music'], ['/focus-music', 'Focus music'],
+  ['/forest-sounds', 'Forest sounds'], ['/adhd-focus-room', 'ADHD focus room'], ['/good-things', 'Good things'],
+]
 const ROOM_EMOJIS = ['📚', '🌸', '💻', '🎯', '🧠']
 const ROOM_COLORS = [
   'from-violet-700 to-violet-900',
@@ -24,12 +31,12 @@ const ROOM_COLORS = [
 ]
 
 export function HomeContent({ latestPosts }: { latestPosts: BlogPostCard[] }) {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
 
   return (
     <div className="flex min-h-screen flex-col bg-[#0d0d14]">
       <Header />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" dir={lang === 'ar' || lang === 'fa' ? 'rtl' : undefined} className="flex-1">
 
         {/* ── Hero ──────────────────────────────────────────────────── */}
         <section className="relative overflow-hidden border-b border-white/5 pb-24 pt-20 text-center">
@@ -72,6 +79,11 @@ export function HomeContent({ latestPosts }: { latestPosts: BlogPostCard[] }) {
               <span aria-hidden>·</span>
               {[5, 10, 15, 20, 25, 30, 45, 60].map(m => (
                 <Link key={m} href={`/${m}-minute-timer`} className="underline-offset-4 hover:text-white hover:underline">{m} min</Link>
+              ))}
+            </p>
+            <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-white/45">
+              {QUICK_LINKS.map(([href, label]) => (
+                <Link key={href} href={href} className="underline-offset-4 hover:text-white hover:underline">{label}</Link>
               ))}
             </p>
             <WorkspacePreview name="study-room" href="/workspace" alt="LofiSpace workspace: café street scene with clock, Pomodoro timer, to-do list and music dock" label={t.home_cta_open.replace(/\s*→\s*$/, '')} priority />

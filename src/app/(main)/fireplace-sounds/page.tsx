@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -40,23 +40,23 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Why are fireplace sounds so relaxing?',
-    a: 'Fireplace sounds engage multiple senses and deep evolutionary instincts simultaneously. Anthropologists believe humans have been gathering around fires for 400,000 years — it is one of our oldest social rituals. The crackling sound, even recorded, triggers a "hearth response": lowered blood pressure, relaxed muscles, and increased social feelings. It is one of the most universally calming sounds in human experience.',
+    a: 'A soft crackle over a low, steady rumble has no words and no sudden peaks. Most of us also connect it with warmth and evenings at home. In a 2014 study, blood pressure fell while people watched a fire with its sound on.',
   },
   {
     q: 'Do fireplace sounds help with studying?',
-    a: 'Yes — especially for creative work, reading, and writing. The warm, consistent crackling provides gentle acoustic masking while creating a psychologically cosy atmosphere that reduces anxiety. Many students find that fireplace sounds make studying feel more comfortable and less stressful, which directly improves session duration and retention.',
+    a: 'They can cover small noises and make a desk feel cosier. There is no good evidence that fire sounds improve memory or grades. Use them if they help you stay in the chair.',
   },
   {
     q: 'Are fireplace sounds good for sleep?',
-    a: 'Fireplace sounds are excellent for sleep because they combine consistent broadband noise (masking external sounds) with deeply familiar evolutionary comfort signals. The irregular-but-predictable pattern of crackling fire is complex enough to engage the auditory system, preventing it from latching onto other sounds, while being non-threatening enough to allow full relaxation.',
+    a: 'Many people like them at bedtime. Keep the volume low, and leave out the music. If you fall asleep easily in silence, you don’t need them.',
   },
   {
     q: 'What is the best combination of sounds with a fireplace?',
-    a: 'The most popular combinations: Fire + wind (cabin in winter), Fire + rain (stormy night at home), Fire + lofi music (cosy study session), Fire + café murmur (warm social atmosphere). The Cozy Cabin Winter scene in LofiSpace combines fire at 65% with wind at 30% and lofi music — it is one of the most-used scenes on the platform.',
+    a: 'Fire and wind for a winter cabin, fire and rain for a stormy night, or fire and soft lofi for studying. The Cozy Cabin Winter scene opens with fire at 65% and wind at 30%.',
   },
   {
     q: 'Can fireplace sounds help with anxiety?',
-    a: 'Yes. Research shows that fire sounds specifically (not just general nature sounds) reduce anxiety more effectively than silence or urban noise. The primitive comfort associations, combined with the masking of unexpected sounds, create a psychologically safe environment. Several mental health apps include fireplace sounds specifically for anxiety management.',
+    a: 'They may help you unwind for a while. They don’t treat anxiety. If worry keeps getting in the way of your days, talk to a doctor or counsellor.',
   },
   {
     q: 'Is LofiSpace fireplace sounds free?',
@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const VIBES = [
-  { emoji: '🏔️', label: 'Mountain cabin', desc: 'Crackling fire with howling wind outside. The definitive winter study atmosphere — warm inside, wild outside.' },
-  { emoji: '🌧️', label: 'Rainy evening', desc: 'Fire with rain on the windows. Two classic comfort sounds combined into one deeply relaxing mix.' },
-  { emoji: '📚', label: 'Library fireplace', desc: 'Soft crackling, minimal ambience. The old-world reading room — focused and refined.' },
-  { emoji: '☕', label: 'Café fireplace', desc: 'Gentle fire with distant café murmur. Social warmth without distraction.' },
-  { emoji: '🎄', label: 'Winter night', desc: 'Crackling fire with soft snow outside. Pure cosy — reading, journaling, slow evenings.' },
-  { emoji: '🌙', label: 'Late night fire', desc: 'Quiet house, just the fire. Meditative and focused — perfect for late-night creative work.' },
+  { emoji: '🏔️', label: 'Mountain cabin', desc: 'Campfire 60% with Wind 35%. Warm inside, wind outside.' },
+  { emoji: '🌧️', label: 'Rainy evening', desc: 'Campfire 50% with Rain 50%. The rain covers more noise than the fire alone.' },
+  { emoji: '📚', label: 'Library fireplace', desc: 'Campfire at 30% and nothing else. Just enough so the room isn’t silent.' },
+  { emoji: '☕', label: 'Café fireplace', desc: 'Campfire 35% with Café 35%. For when working alone feels too quiet.' },
+  { emoji: '🎄', label: 'Winter night', desc: 'Campfire 50% over the snowy cabin scene. Good for reading and journaling.' },
+  { emoji: '🌙', label: 'Late night fire', desc: 'Campfire 40% with Brown noise 20%. Low and even, for working late.' },
 ]
 
 export default function FireplaceSoundsPage() {
@@ -143,23 +143,23 @@ export default function FireplaceSoundsPage() {
 
         {/* Science */}
         <section className="mb-16 rounded-2xl border border-orange-500/15 bg-orange-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Why Fireplace Sounds Are Uniquely Powerful</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">Why a fire is easy to work beside</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">400,000 years of fire evolution</h3>
-              <p>Humans have gathered around fires for almost half a million years. No other sound has been as consistently associated with safety, warmth, and social bonding. Fire sounds trigger deep pre-cognitive comfort responses that few other sounds can match.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">What one study measured</h3>
+              <p>A University of Alabama researcher <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10429110/" target="_blank" rel="noopener noreferrer" className="text-orange-300 hover:text-orange-200">tested 226 adults</a> with a video of a fire. Blood pressure went down when the fire had its sound, and more so the longer people watched. The silent version didn’t do the same.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Lowers blood pressure</h3>
-              <p>A University of Alabama study found that fire-gazing (or fire-listening) lowers blood pressure and promotes prosocial behaviour. The researchers identified "absorption" — a state of relaxed, effortless attention — as the mechanism, similar to light meditation.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Two layers of sound</h3>
+              <p>A low rumble fills the background and light crackles sit on top. The rumble covers noise in the house; the crackle stops it feeling like a machine.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Irregular pattern prevents habituation</h3>
-              <p>Crackling fire is irregular enough that your auditory system never fully tunes it out, yet predictable enough to be non-distracting. This keeps background awareness just active enough to prevent the unease of silence without competing with focused thought.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">It sets an hour</h3>
+              <p>Many people save the fire for evenings or winter. Turning it on marks the start of a session, and turning it off marks the end.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Warmth associations boost mood</h3>
-              <p>The concept of psychological "warmth" is literally borrowed from physical warmth. Fire sounds activate warmth associations in the brain, which in turn trigger the social and emotional neural networks — increasing feelings of belonging, safety, and calm.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Pair it with a scene</h3>
+              <p>The snowy cabin backgrounds in the workspace were made for this sound. Dim the picture if you are working late.</p>
             </div>
           </div>
         </section>

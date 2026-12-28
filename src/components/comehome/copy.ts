@@ -617,7 +617,9 @@ const vi: HomeCopy = {
 export const HOME_COPY: Record<'en' | 'vi', HomeCopy> = { en, vi }
 
 // Other languages live in their own chunks (see ./locales) and are fetched only when used.
-const LOADERS: Record<Exclude<Lang, 'en' | 'vi'>, () => Promise<{ default: HomeCopy }>> = {
+// Come Home itself is not translated into these yet, so it shows in English there.
+type Untranslated = 'tr' | 'ar' | 'fa'
+const LOADERS: Record<Exclude<Lang, 'en' | 'vi' | Untranslated>, () => Promise<{ default: HomeCopy }>> = {
   es: () => import('./locales/es'),
   pt: () => import('./locales/pt'),
   fr: () => import('./locales/fr'),
@@ -632,6 +634,7 @@ const LOADERS: Record<Exclude<Lang, 'en' | 'vi'>, () => Promise<{ default: HomeC
 
 export async function loadHomeCopy(lang: Lang): Promise<HomeCopy> {
   if (lang === 'en' || lang === 'vi') return HOME_COPY[lang]
+  if (lang === 'tr' || lang === 'ar' || lang === 'fa') return HOME_COPY.en
   return (await LOADERS[lang]()).default
 }
 

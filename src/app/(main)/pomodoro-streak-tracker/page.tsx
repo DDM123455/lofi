@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 
 export const metadata: Metadata = {
-  title: 'Pomodoro Streak Tracker — Daily Focus Streaks & Heatmap',
+  title: { absolute: 'Pomodoro Streak Tracker: Daily Focus Streaks & Heatmap' },
   description:
     'Track your daily Pomodoro streak with a free focus dashboard: current streak, best streak, weekly progress and a 90-day heatmap. No sign-up, no app to install.',
   keywords: [

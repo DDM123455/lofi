@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Virtual Study Room — Free Online Study Space with Lofi Music',
+  title: { absolute: 'Virtual Study Room: Free Online Study Space with Lofi Music' },
   description:
     'Free virtual study room with lofi music, ambient sounds, Pomodoro timer, and XP streaks. Animated backgrounds — anime, cottage, coding space. No sign-up.',
   keywords: [
@@ -41,25 +41,25 @@ const ROOMS = [
     emoji: '📚',
     title: 'Online Study Room',
     vibe: 'Warm · Classical · Timeless',
-    desc: 'A cosy lofi-lit study desk with books, plants, and rain on the window. The most popular virtual study room on LofiSpace. Lofi hip hop + rain sounds included.',
-    badge: 'Most popular',
+    desc: 'Four rooms to pick from, starting with a sunlit desk, an open notebook and a stack of books. The best place to begin.',
+    badge: 'Start here',
     badgeColor: 'violet',
   },
   {
     href: '/anime-study-room',
     emoji: '🌸',
     title: 'Anime Study Room',
-    vibe: 'Japanese · Aesthetic · Dreamy',
-    desc: 'Cherry blossoms, tatami mat, soft daylight through shoji screens. City-pop lofi music. Inspired by Studio Ghibli study scenes.',
-    badge: 'Fan favourite',
-    badgeColor: 'pink',
+    vibe: 'Hand-drawn · Night · Cosy',
+    desc: 'A girl at her desk, a cat asleep on the bed and the city lights outside. Lofi and rain are already on.',
+    badge: null,
+    badgeColor: null,
   },
   {
     href: '/coding-room',
     emoji: '💻',
     title: 'Coding Room',
     vibe: 'Dark · Electric · Focused',
-    desc: 'Dual monitors, dark theme, neon city rain. Synthwave music for late-night coding sessions. The developer\'s virtual study room.',
+    desc: 'A dark bedroom scene that doesn’t glare beside your editor, with synthwave and city sounds.',
     badge: null,
     badgeColor: null,
   },
@@ -68,7 +68,7 @@ const ROOMS = [
     emoji: '🎯',
     title: 'Focus Room',
     vibe: 'Minimal · Intense · Zen',
-    desc: 'Stripped to essentials. No visual clutter — just a desk, a view, and a thunderstorm. Built for maximum cognitive output.',
+    desc: 'One desk, dimmed, with a storm outside. For a single task with a deadline.',
     badge: null,
     badgeColor: null,
   },
@@ -77,7 +77,7 @@ const ROOMS = [
     emoji: '🧠',
     title: 'Deep Work Room',
     vibe: 'Heavy · Rain · Immersive',
-    desc: 'Heavy rain, minimal interface, ambient beats. For 2+ hour focused work marathons. Based on Cal Newport\'s deep work principles.',
+    desc: 'The study desk with rain and soft beats, for long blocks on one hard thing.',
     badge: null,
     badgeColor: null,
   },
@@ -87,7 +87,7 @@ const FEATURES = [
   {
     emoji: '🎵',
     title: 'Lofi music streams',
-    desc: 'Lofi hip hop, chillhop, synthwave, and ambient music — handpicked for focus. No ads, no interruptions.',
+    desc: 'Lofi hip hop, chillhop, synthwave, and ambient music — handpicked for focus. Switch streams whenever you like.',
   },
   {
     emoji: '🎚️',
@@ -119,7 +119,7 @@ const FEATURES = [
 const FAQ = [
   {
     q: 'What is a virtual study room?',
-    a: 'A virtual study room is an online environment designed to simulate the atmosphere and productivity benefits of a physical study space — lofi music, ambient sounds, and a beautiful aesthetic backdrop. It gives remote students the focus-triggering environmental cues of a library or coffee shop without leaving home.',
+    a: 'A virtual study room is an online environment designed to simulate the atmosphere and productivity benefits of a physical study space — lofi music, ambient sounds, and a beautiful aesthetic backdrop. It is for people who study better with some atmosphere but can’t get to a library or café.',
   },
   {
     q: 'How is LofiSpace different from a YouTube "study with me" video?',
@@ -143,7 +143,7 @@ const FAQ = [
   },
   {
     q: 'Can I use the virtual study room for ADHD?',
-    a: 'Many users with ADHD find LofiSpace very effective. The ambient sounds (especially rain and brown noise) provide the sensory stimulation that ADHD brains often seek, reducing the urge to seek distraction elsewhere. The Pomodoro timer structure also helps with task initiation and time awareness, which are common ADHD challenges.',
+    a: 'Yes. The visible countdown and a one-line task help many people get started, and you can add steady noise such as rain or brown noise. It is a study tool, not a treatment.',
   },
 ]
 

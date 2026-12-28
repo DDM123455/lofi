@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { PRESETS as WORKSPACE_PRESETS, presetWorkspaceUrl } from '@/lib/presets'
@@ -7,7 +7,7 @@ import { EmbedGenerator } from '@/components/embed/EmbedGenerator'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 
 export const metadata: Metadata = {
-  title: 'Lofi Widget for Notion — Free Embeddable Study Room',
+  title: { absolute: 'Lofi Widget for Notion: Free Embeddable Study Room' },
   description: 'Embed a free lofi music player, ambient sounds mixer, and Pomodoro timer directly into your Notion pages. No sign-up. Works with any Notion /embed block.',
   keywords: ['notion widget', 'lofi notion widget', 'notion study room', 'embed lofi in notion', 'notion pomodoro timer', 'notion ambient sounds', 'notion productivity widget'],
   alternates: {

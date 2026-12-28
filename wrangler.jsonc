@@ -15,6 +15,8 @@
     { "pattern": "www.focusworkspace.app", "custom_domain": true },
     { "pattern": "focusworkspace.app", "custom_domain": true }
   ],
+  // Local `wrangler dev` poses as the real domain; without https here worker.ts would redirect forever.
+  "dev": { "upstream_protocol": "https" },
   "workers_dev": true,
   "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": true }

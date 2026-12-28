@@ -1,11 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { WorkspacePreview } from '@/components/seo/WorkspacePreview'
 import { EmbedThis } from '@/components/seo/EmbedThis'
-import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { StudyTimer } from '@/components/timer/StudyTimer'
+import { EN_TIMER } from '@/lib/landings/en'
 
 export const metadata: Metadata = {
   title: { absolute: 'Focus Room: Free Online Room to Focus & Study | LofiSpace' },
@@ -43,11 +44,11 @@ const FAQ = [
   },
   {
     q: 'What makes this different from just playing music?',
-    a: 'The combination of structured Pomodoro intervals, a todo list, XP progress tracking and optimised ambient sound creates a system — not just background noise. The routine itself trains your brain to focus on command.',
+    a: 'The combination of structured Pomodoro intervals, a todo list, XP progress tracking and optimised ambient sound creates a system — not just background noise. Doing it the same way each day makes starting easier.',
   },
   {
     q: 'How many Pomodoros should I do per day?',
-    a: 'Most productivity experts recommend 8–12 Pomodoros (4–6 hours of focused work) as a sustainable daily maximum. LofiSpace tracks your streak so you can build this habit over time.',
+    a: 'Start with four and see how you feel. Many people run out of good focus after four to six hours of real work, so eight to twelve rounds is a very full day. LofiSpace tracks your streak if you want to build the habit.',
   },
   {
     q: 'Can I share my focus room settings with others?',
@@ -56,8 +57,8 @@ const FAQ = [
 ]
 
 const BENEFITS = [
-  { emoji: '🧠', title: 'Enter Flow State Faster', desc: 'Consistent ambient sound creates a conditioned trigger for focus.' },
-  { emoji: '⏱️', title: 'Structured Sessions', desc: 'Pomodoro intervals prevent mental fatigue and sustain high output.' },
+  { emoji: '🧠', title: 'Easier to Start', desc: 'The same scene and sound each time, so there is nothing to set up or choose.' },
+  { emoji: '⏱️', title: 'Structured Sessions', desc: 'Pomodoro rounds give you a clear end and a break before you are worn out.' },
   { emoji: '📈', title: 'Track Progress', desc: 'XP, streaks and daily logs make your effort visible and motivating.' },
   { emoji: '🔇', title: 'Minimal Distractions', desc: 'Clean UI, no notifications, no social features — just work.' },
 ]
@@ -117,14 +118,14 @@ export default function FocusRoomPage() {
               All Scenes
             </Link>
           </div>
-          <LandingSoundBar />
+          <div className="mt-8"><StudyTimer t={EN_TIMER} scene="rain" roomHref={workspaceUrl} /></div>
           <WorkspacePreview name="focus" href={workspaceUrl} alt="Focus room: rainy study corner scene with a Pomodoro timer and to-do list" label="Enter the focus room" priority />
           <EmbedThis src={workspaceUrl} creditHref="/focus-room" creditText="Focus room" />
         </div>
 
         {/* Benefits */}
         <section className="mb-16">
-          <h2 className="mb-8 text-center text-2xl font-bold text-white">Why It Works</h2>
+          <h2 className="mb-8 text-center text-2xl font-bold text-white">What You Get</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {BENEFITS.map(b => (
               <div key={b.title} className="flex gap-4 rounded-2xl border border-white/8 bg-white/4 p-5">
@@ -138,9 +139,31 @@ export default function FocusRoomPage() {
           </div>
         </section>
 
+        <section className="mx-auto mb-16 max-w-2xl space-y-4 leading-relaxed text-white/60">
+          <h2 className="text-2xl font-bold text-white">What is an online focus room for?</h2>
+          <p>
+            A focus room is a place you go to do one thing. In an office it is a small room with a door. Online
+            it is a tab with nothing in it that wants your attention: a still scene, one steady sound, a clock
+            and the name of the task you picked.
+          </p>
+          <p>
+            It is not a video call. Nobody can see you, and there is no camera, chat or booking. If you want
+            the feeling of company, the <Link href="/study-with-me" className="text-indigo-300 hover:text-indigo-200">study with me room</Link> is closer to that.
+          </p>
+          <h3 className="pt-2 text-lg font-semibold text-white">Set it up in a minute</h3>
+          <p>
+            Write the task in the box under the timer. Choose rain if there are voices around you, or the
+            fireplace if the house is too quiet. Then press Start, and put your phone somewhere you would have to
+            stand up to reach. If your mind jumps to something else, write it down and go back.
+          </p>
+          <p>
+            For long, difficult work choose 45 or 50 minutes, or use the <Link href="/deep-work-room" className="text-indigo-300 hover:text-indigo-200">deep work room</Link>. If starting is the hard part, the <Link href="/adhd-focus-room" className="text-indigo-300 hover:text-indigo-200">ADHD focus room</Link> uses shorter steps and brown noise.
+          </p>
+        </section>
+
         {/* The science */}
         <section className="mb-16 rounded-2xl border border-indigo-500/15 bg-indigo-950/10 p-8">
-          <h2 className="mb-4 text-xl font-bold text-white">The Science of Focus</h2>
+          <h2 className="mb-4 text-xl font-bold text-white">Make Focus a Routine</h2>
           <div className="space-y-3 text-white/60 text-sm leading-relaxed">
             <p>
               Deep work — the ability to concentrate without distraction on cognitively
@@ -148,9 +171,9 @@ export default function FocusRoomPage() {
               Building a focus ritual is the first step.
             </p>
             <p>
-              Studies show that consistent environmental cues (the same sounds, the same setup)
-              reduce the time your brain needs to enter focused mode. Over time the ambient
-              sound alone can trigger the neural pathways associated with deep work.
+              Keep the setup the same each time: the same scene, the same sound, the same first
+              step. After a week or two, opening the room starts to feel like sitting down at
+              your desk. The routine does some of the starting for you.
             </p>
             <p>
               The Pomodoro technique works because it converts overwhelming tasks into small,

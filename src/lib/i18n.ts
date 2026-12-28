@@ -1,4 +1,4 @@
-export type Lang = 'en' | 'vi' | 'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ja' | 'ko' | 'zh' | 'id' | 'th'
+export type Lang = 'en' | 'vi' | 'es' | 'pt' | 'fr' | 'de' | 'ru' | 'ja' | 'ko' | 'zh' | 'id' | 'th' | 'tr' | 'ar' | 'fa'
 
 /** Every UI language, in picker order. `locale` feeds Intl date formatting. */
 export const LANGS: { code: Lang; label: string; locale: string }[] = [
@@ -14,6 +14,10 @@ export const LANGS: { code: Lang; label: string; locale: string }[] = [
   { code: 'zh', label: '简体中文',          locale: 'zh-CN' },
   { code: 'id', label: 'Bahasa Indonesia', locale: 'id-ID' },
   { code: 'th', label: 'ไทย',              locale: 'th-TH' },
+  { code: 'tr', label: 'Türkçe',           locale: 'tr-TR' },
+  // Gregorian months and Latin digits: the calendar widget draws a Gregorian grid.
+  { code: 'ar', label: 'العربية',          locale: 'ar-u-ca-gregory-nu-latn' },
+  { code: 'fa', label: 'فارسی',            locale: 'fa-IR-u-ca-gregory-nu-latn' },
 ]
 
 export function isLang(x: unknown): x is Lang {
@@ -46,6 +50,9 @@ const LOADERS: Record<Exclude<Lang, 'en' | 'vi'>, () => Promise<{ default: Trans
   zh: () => import('./locales/zh'),
   id: () => import('./locales/id'),
   th: () => import('./locales/th'),
+  tr: () => import('./locales/tr'),
+  ar: () => import('./locales/ar'),
+  fa: () => import('./locales/fa'),
 }
 
 export async function loadTranslations(lang: Lang): Promise<Translations> {
@@ -446,6 +453,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
       rain: 'Rain', wave: 'Ocean Waves', cafe: 'Café',
       fire: 'Campfire', wind: 'Wind', thunder: 'Thunder',
       forest: 'Forest', city: 'City',
+      brown: 'Brown noise', white: 'White noise',
     },
 
     dn_labels: {
@@ -506,7 +514,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
     home_ch_title: 'A quiet place after a long day',
     home_ch_desc: 'When work is over but your mind is still running, Come Home gives you a quiet space to slow down, clear your thoughts, and simply rest.',
     home_ch_btn: 'Come Home',
-    home_ch_more: 'Learn more',
+    home_ch_more: 'About Come Home',
   },
 
   vi: {
@@ -680,6 +688,7 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
       rain: 'Mưa rơi', wave: 'Sóng biển', cafe: 'Quán cafe',
       fire: 'Lửa trại', wind: 'Gió thổi', thunder: 'Sấm sét',
       forest: 'Rừng cây', city: 'Thành phố',
+      brown: 'Tiếng ồn nâu', white: 'Tiếng ồn trắng',
     },
 
     dn_labels: {
@@ -740,6 +749,6 @@ export const TRANSLATIONS: Record<'en' | 'vi', Translations> = {
     home_ch_title: 'Một góc yên tĩnh sau một ngày dài',
     home_ch_desc: 'Khi công việc đã xong nhưng đầu óc vẫn chưa dừng, Về nhà cho bạn một không gian yên tĩnh để chậm lại, gỡ bớt suy nghĩ và đơn giản là nghỉ ngơi.',
     home_ch_btn: 'Về nhà',
-    home_ch_more: 'Tìm hiểu thêm',
+    home_ch_more: 'Tìm hiểu về chế độ Về nhà',
   },
 }

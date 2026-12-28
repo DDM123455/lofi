@@ -1,12 +1,8 @@
 import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { STUDY_ROOM_LOCALES } from '@/lib/studyRoomLocales'
+import { LANG_NAMES } from '@/lib/langNames'
 import { FooterTwin } from './FooterTwin'
 
-// Native names, so each link reads naturally to the people it is for.
-const NAMES: Record<string, string> = {
-  es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский',
-  ja: '日本語', ko: '한국어', zh: '中文', id: 'Bahasa Indonesia', th: 'ไทย',
-}
 const cls = 'hover:text-white/70 transition-colors'
 
 /**
@@ -23,7 +19,7 @@ export function FooterLanguages() {
         <li><Link href="/vi/phong-hoc-online" hrefLang="vi" lang="vi" className={cls}>Tiếng Việt</Link></li>
         {STUDY_ROOM_LOCALES.map(l => (
           <li key={l.lang}>
-            <Link href={l.path} hrefLang={l.lang} lang={l.lang} className={cls}>{NAMES[l.lang]}</Link>
+            <Link href={l.path} hrefLang={l.lang} lang={l.lang} className={cls}>{LANG_NAMES[l.lang]}</Link>
           </li>
         ))}
       </ul>

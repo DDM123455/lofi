@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -73,7 +73,7 @@ const FAQ = [
   },
   {
     q: 'Does white noise help with focus?',
-    a: 'Yes, for most people. White noise blocks out unpredictable sounds (the main culprits of distraction) by providing a consistent auditory baseline. Your brain stops monitoring the environment for novel sounds, freeing cognitive bandwidth for your actual work. The masking effect is strongest in noisy environments — offices, public transport, shared spaces.',
+    a: 'It helps when the problem is other noise: voices, doors, traffic. In a quiet room it may do nothing, and one 2024 review found it slightly lowered task scores in people without ADHD. Try a session with it and one without.',
   },
   {
     q: 'What is the difference between white, pink, and brown noise?',
@@ -81,15 +81,15 @@ const FAQ = [
   },
   {
     q: 'Is white noise good for ADHD?',
-    a: 'Yes — many people with ADHD find white, pink, or brown noise helpful for focus. The consistent stimulation satisfies the ADHD brain\'s need for sensory input, reducing the impulse to seek stimulation from distractions. Brown noise is often cited as particularly effective for ADHD; it is deeper and less fatiguing over long sessions.',
+    a: 'There is some evidence. A 2024 review of 13 studies found a small improvement on tasks with white or pink noise in children and young adults with ADHD. It is a small effect, not a replacement for treatment.',
   },
   {
     q: 'Can white noise damage your hearing?',
-    a: 'White noise at a reasonable volume is safe. The risk from any sound comes from high volume, not the type of sound. Keep listening levels at or below 65-70 dB (roughly the volume of a quiet conversation) for extended sessions. LofiSpace\'s sounds are normalised to safe listening levels.',
+    a: 'Loud sound can, whatever its colour. Keep it low enough to talk over, take breaks, and be extra careful with headphones and with children.',
   },
   {
     q: 'Can I mix white noise with music?',
-    a: 'Yes. In LofiSpace, layer rain (which functions similarly to pink noise) or wind with lofi music at independent volumes. Rain + lofi hip hop is the most popular study combination, providing both the masking benefits of ambient noise and the rhythm benefits of instrumental music.',
+    a: 'Yes. White noise has its own slider in the mixer, next to brown noise, rain and wind. Start with the noise low, then bring the music up until it is just audible.',
   },
   {
     q: 'Is LofiSpace\'s white noise free?',
@@ -98,7 +98,7 @@ const FAQ = [
 ]
 
 export default function WhiteNoisePage() {
-  const workspaceUrl = '/workspace?at=rain:70,wind:30&clk=1'
+  const workspaceUrl = '/workspace?at=white:50&clk=1'
 
   return (
     <>
@@ -130,7 +130,7 @@ export default function WhiteNoisePage() {
             Free <span className="text-slate-300">White Noise</span> Online
           </h1>
           <p className="mb-8 mx-auto max-w-2xl text-lg text-white/60 leading-relaxed">
-            Free white noise, pink noise, and brown noise for studying, focus, and sleep.
+            Free white noise and brown noise for studying, focus, and sleep. Tap a button below to hear them.
             Combine with lofi music and other ambient sounds in our interactive mixer —
             each with independent volume control. No ads, no sign-up, works anywhere.
           </p>
@@ -148,7 +148,7 @@ export default function WhiteNoisePage() {
               Try Brown Noise
             </Link>
           </div>
-          <LandingSoundBar />
+          <LandingSoundBar lead={['white', 'brown']} />
         </div>
 
         {/* Noise types comparison */}
@@ -181,16 +181,12 @@ export default function WhiteNoisePage() {
               sound. This is an evolutionary survival mechanism.
             </p>
             <p>
-              White noise works by raising the auditory floor. Instead of silence punctuated by
-              occasional distracting sounds, you have consistent noise that covers the frequency
-              range where distracting sounds live. Your brain detects far fewer spikes, which
-              means far fewer involuntary attention redirections.
+              White noise fills the gaps. With a constant hiss in the background, a cough or a door
+              stands out much less, so you look up less often.
             </p>
             <p>
-              The result: you maintain focus for longer between interruptions. In open offices
-              and shared study spaces, white noise can cut perceived interruptions by 50-70%.
-              For solo workers at home, it helps reduce the impact of household noise and the
-              anxiety of total silence.
+              It is most useful in open offices, dorms and shared rooms. If your room is already
+              quiet, you may work better without it.
             </p>
           </div>
         </section>
@@ -200,10 +196,10 @@ export default function WhiteNoisePage() {
           <h2 className="mb-6 text-center text-2xl font-bold text-white">Best White Noise Combinations for Studying</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              { title: '📚 Classic Study Mix', recipe: 'Rain (like pink noise) 65% + Lofi music 70%', desc: 'Rain approximates pink noise while adding natural texture. The most popular study sound combination.' },
-              { title: '💻 Deep Work Mix', recipe: 'Heavy Rain 80% + Wind 30%', desc: 'Near-white-noise coverage with natural texture. Maximum masking for noisy environments.' },
-              { title: '🧠 ADHD Focus Mix', recipe: 'Heavy Rain 75% + Café murmur 25%', desc: 'Broad spectrum masking with just enough social warmth to prevent isolation anxiety.' },
-              { title: '😴 Sleep Mix', recipe: 'Rain 60% + Wind 40%', desc: 'Natural ambient without music. The rhythmic variation of rain and wind is less jarring than pure white noise for sleep.' },
+              { title: '📚 Plain white noise', recipe: 'White noise 40%', desc: 'Nothing else. The simplest way to hide voices and keyboard clatter.' },
+              { title: '🎧 With music', recipe: 'White noise 25% + Lofi music 50%', desc: 'The hiss covers the room and the music takes the edge off it.' },
+              { title: '🌧️ Softer version', recipe: 'Rain 60% + White noise 15%', desc: 'If pure static sounds harsh, let rain do most of the work.' },
+              { title: '🌙 For the evening', recipe: 'Brown noise 50% + Rain 30%', desc: 'Lower and darker than white noise. Keep the volume down at bedtime.' },
             ].map(item => (
               <div key={item.title} className="rounded-xl border border-white/8 bg-white/4 p-5">
                 <h3 className="mb-1 font-semibold text-white text-sm">{item.title}</h3>
@@ -231,7 +227,7 @@ export default function WhiteNoisePage() {
         <div className="mb-16 rounded-2xl bg-gradient-to-r from-slate-800/60 to-slate-900/40 border border-slate-600/25 p-10 text-center">
           <h2 className="mb-3 text-2xl font-bold text-white">Block out the noise and focus</h2>
           <p className="mb-6 text-white/55">
-            Free ambient mixer — rain, wind, café, and more. No sign-up. Open in 10 seconds.
+            White noise is already on when the workspace opens. Add rain, music or a timer. No sign-up.
           </p>
           <Link
             href={workspaceUrl}

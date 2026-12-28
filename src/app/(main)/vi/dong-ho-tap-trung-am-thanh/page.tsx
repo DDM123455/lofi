@@ -1,13 +1,13 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Đồng Hồ Tập Trung Với Âm Thanh Nền — Pomodoro Kết Hợp Âm Thanh Đa Lớp',
+  title: { absolute: 'Đồng Hồ Tập Trung Có Âm Thanh Nền Cho Công Việc' },
   description:
     'Đồng hồ tập trung xây quanh âm thanh nền — mưa, rừng, quán cà phê, lửa trại, sấm sét — kết hợp cùng chu kỳ Pomodoro. Cho công việc, không chỉ học tập. Miễn phí.',
   keywords: [
@@ -57,7 +57,7 @@ const FAQ = [
 ]
 
 const FEATURES = [
-  { emoji: '🌧️', label: '8 lớp âm thanh nền, chỉnh âm lượng độc lập' },
+  { emoji: '🌧️', label: '10 lớp âm thanh nền, chỉnh âm lượng độc lập' },
   { emoji: '🍅', label: 'Chu kỳ Pomodoro với thời lượng tuỳ chỉnh' },
   { emoji: '🎵', label: 'Nhạc lofi tuỳ chọn — không bắt buộc' },
   { emoji: '🔥', label: 'Streak + bản đồ nhiệt trên Focus Dashboard' },
@@ -180,7 +180,7 @@ export default function DongHoTapTrungAmThanhPage() {
 
         <PomodoroCompare exclude="/ambient-focus-timer" lang="vi" />
 
-        <RelatedPages exclude="/ambient-focus-timer" />
+        <RelatedPagesVi current="/vi/dong-ho-tap-trung-am-thanh" />
       </div>
     </>
   )

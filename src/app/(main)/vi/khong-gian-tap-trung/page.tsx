@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Không Gian Tập Trung Online Miễn Phí — Phòng Tập Trung Cho Deep Work',
+  title: { absolute: 'Không Gian Tập Trung Online Miễn Phí Cho Deep Work' },
   description:
     'Tạo không gian tập trung online miễn phí cho deep work, làm việc sâu. Giảm xao nhãng với nhạc lofi, tiếng mưa và đồng hồ Pomodoro. Dành cho freelancer, người đi làm.',
   keywords: [
@@ -47,7 +47,7 @@ const FAQ = [
   },
   {
     q: 'Vì sao giảm xao nhãng lại quan trọng đến vậy?',
-    a: 'Mỗi lần bị gián đoạn (một thông báo, một tiếng động, một tab mới mở), não bộ cần thời gian để quay lại đúng mạch suy nghĩ trước đó — nghiên cứu cho thấy có thể mất tới hơn 20 phút để lấy lại sự tập trung sâu sau một lần bị ngắt. Vì vậy, việc chủ động tạo ra một không gian ít xao nhãng ngay từ đầu quan trọng hơn nhiều so với việc cố "kéo" sự tập trung quay lại sau khi đã mất.',
+    a: 'Mỗi lần bị gián đoạn (một thông báo, một tiếng động, một tab mới mở), não bộ cần thời gian để quay lại đúng mạch suy nghĩ trước đó, và việc càng khó thì càng lâu. Vì vậy, việc chủ động tạo ra một không gian ít xao nhãng ngay từ đầu quan trọng hơn nhiều so với việc cố "kéo" sự tập trung quay lại sau khi đã mất.',
   },
   {
     q: 'Làm sao để tạo không gian tập trung online?',
@@ -203,7 +203,7 @@ export default function KhongGianTapTrungPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/focus-room" />
+        <RelatedPagesVi current="/vi/khong-gian-tap-trung" />
       </div>
     </>
   )

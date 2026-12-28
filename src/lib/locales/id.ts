@@ -171,6 +171,7 @@ const id: Translations = {
     rain: 'Hujan', wave: 'Ombak', cafe: 'Kafe',
     fire: 'Api unggun', wind: 'Angin', thunder: 'Petir',
     forest: 'Hutan', city: 'Kota',
+    brown: 'Brown noise', white: 'White noise',
   },
 
   dn_labels: {

@@ -171,6 +171,7 @@ const ru: Translations = {
     rain: 'Дождь', wave: 'Морские волны', cafe: 'Кафе',
     fire: 'Костёр', wind: 'Ветер', thunder: 'Гром',
     forest: 'Лес', city: 'Город',
+    brown: 'Коричневый шум', white: 'Белый шум',
   },
 
   dn_labels: {

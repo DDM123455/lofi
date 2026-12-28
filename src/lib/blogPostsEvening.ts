@@ -78,7 +78,7 @@ ${CTA('Want a quiet place to do it?', `Come Home mode has a private brain dump w
   {
     slug: 'how-to-clear-your-mind-before-bed',
     title: 'How to Clear Your Mind Before Bed: Simple Ways to Calm Down for Sleep',
-    seoTitle: 'How to Clear Your Mind Before Bed — Simple Ways to Calm Your Mind',
+    seoTitle: 'How to Clear Your Mind Before Bed: Simple Ways',
     excerpt: 'Lying in bed with a busy mind? Gentle, practical ways to clear your mind before bed and calm your thoughts for sleep — without forcing it.',
     author: 'LofiSpace Team',
     category: 'Evening Reset',
@@ -217,7 +217,7 @@ ${CTA('Prefer to do it on screen?', `In Come Home's "Clear my mind", you write y
   {
     slug: 'how-to-stop-overthinking-at-night',
     title: 'How to Stop Overthinking at Night (Especially About Work)',
-    seoTitle: 'How to Stop Overthinking at Night and Stop Thinking About Work',
+    seoTitle: 'How to Stop Overthinking at Night (and Thinking of Work)',
     excerpt: 'Replaying meetings and rehearsing tomorrow at 1 a.m.? Why overthinking at night happens and gentle, practical ways to stop thinking about work in bed.',
     author: 'LofiSpace Team',
     category: 'Evening Reset',
@@ -283,7 +283,7 @@ ${CTA('Close the day with a brain dump.', `Come Home's "Clear my mind" lets you 
   {
     slug: 'evening-routine-after-work',
     title: 'How to Create a Calm Evening Routine After a Busy Workday',
-    seoTitle: 'Simple Evening Routine After Work: How to Create a Calm Evening',
+    seoTitle: 'A Simple, Calm Evening Routine After Work',
     excerpt: 'A calm evening routine after work does not need to be long or perfect. How to build a simple, flexible evening rhythm that helps you rest, not perform.',
     author: 'LofiSpace Team',
     category: 'Evening Reset',
@@ -359,7 +359,7 @@ ${CTA('Need a bridge between work and home?', `Come Home mode is designed for ex
   {
     slug: 'how-to-unwind-after-a-long-day',
     title: 'How to Unwind After a Long and Stressful Day',
-    seoTitle: 'How to Unwind After a Long Day: 9 Gentle Ideas That Actually Help',
+    seoTitle: 'How to Unwind After a Long Day: 9 Gentle Ideas',
     excerpt: 'Mentally exhausted after a long day? Gentle, realistic ways to unwind — for the evenings when you are too tired to do anything that looks like self-care.',
     author: 'LofiSpace Team',
     category: 'Evening Reset',
@@ -429,7 +429,7 @@ ${CTA('Too tired for a notebook?', `Come Home has a private "Clear my mind" spac
   {
     slug: 'what-to-do-when-your-mind-wont-stop-thinking',
     title: "What to Do When Your Mind Won't Stop Thinking",
-    seoTitle: "What to Do When Your Mind Won't Stop Thinking (Racing Thoughts)",
+    seoTitle: "What to Do When Your Mind Won't Stop Thinking",
     excerpt: 'Racing thoughts, a mind that feels overwhelmed, the same worries on repeat? Practical, gentle things to do when your mind won’t stop thinking.',
     author: 'LofiSpace Team',
     category: 'Evening Reset',
@@ -447,7 +447,7 @@ ${CTA('Too tired for a notebook?', `Come Home has a private "Clear my mind" spac
 <p>The fix, then, isn't to stop thinking. It's to <strong>close some loops</strong> and <strong>lower the volume</strong> on the rest.</p>
 
 <h2>Step 1: Get it out of your head</h2>
-<p>Your working memory is small. Paper is not. Write down everything that's rattling around — one item per line, no order, no judgment. This is called a brain dump, and it's the single most effective first step we know of for a racing mind. (Full guide: <a href="/blog/brain-dump-before-bed">Brain Dump Before Bed</a>.)</p>
+<p>Your working memory is small. Paper is not. Write down everything that's rattling around — one item per line, no order, no judgment. This is called a brain dump, and it is a good first step for a racing mind. (Full guide: <a href="/blog/brain-dump-before-bed">Brain Dump Before Bed</a>.)</p>
 <p>Once it's all on the page, most people notice two things: the list is shorter than it felt, and a lot of it doesn't need anything from them tonight.</p>
 ${CTA('Try it now:', `a two-minute brain dump in Come Home, where your thoughts drift away and nothing is saved.`)}
 
@@ -496,7 +496,7 @@ ${CTA('Try it now:', `a two-minute brain dump in Come Home, where your thoughts 
   {
     slug: '5-minute-relaxation-routine',
     title: 'A Simple 5-Minute Relaxation Routine After Work',
-    seoTitle: 'A Simple 5-Minute Relaxation Routine After Work (Step by Step)',
+    seoTitle: '5-Minute Relaxation Routine After Work, Step by Step',
     excerpt: 'No time for a long evening routine? This five-minute relaxation routine after work helps you switch off, clear your head, and arrive home — step by step.',
     author: 'LofiSpace Team',
     category: 'Evening Reset',
@@ -631,7 +631,7 @@ ${CTA('Two minutes to calm down:', `slow waves, soft light, and four short sente
   {
     slug: 'digital-detox-before-bed',
     title: 'Digital Detox Before Bed: A Simple Nighttime Routine',
-    seoTitle: 'Digital Detox Before Bed: A Simple Nighttime Routine That Sticks',
+    seoTitle: 'Digital Detox Before Bed: A Nighttime Routine That Sticks',
     excerpt: 'Want to stop scrolling in bed without giving up your phone? A realistic digital detox before bed — a gentle nighttime routine that actually sticks.',
     author: 'LofiSpace Team',
     category: 'Evening Reset',

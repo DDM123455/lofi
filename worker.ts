@@ -18,7 +18,7 @@ declare const HTMLRewriter: new () => Rewriter
 // <html lang="en">; the localized pages only corrected it after hydration, so crawlers that
 // read the attribute (Bing, Yandex, Naver, Baidu) and screen readers saw the wrong language.
 // Rewriting it here keeps one root layout and no folder moves.
-const LANGS = new Set(['vi', 'es', 'pt', 'fr', 'de', 'ru', 'ja', 'ko', 'zh', 'id', 'th'])
+const LANGS = new Set(['vi', 'es', 'pt', 'fr', 'de', 'ru', 'ja', 'ko', 'zh', 'id', 'th', 'tr', 'ar', 'fa'])
 
 // /workspace?bgv=<preset clip> → that preset, for the link-preview rewrite above.
 function sharedRoom(url: URL, res: Response) {
@@ -29,8 +29,14 @@ function sharedRoom(url: URL, res: Response) {
 
 export default {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
-    const res: Response = await handler.fetch(req, env, ctx)
     const url = new URL(req.url)
+    // http://www… used to answer 200, a second copy of every page. Only on the real domain, so
+    // other hosts are left alone (local dev: see `dev` in wrangler.jsonc).
+    if (url.protocol === 'http:' && /(^|\.)focusworkspace\.app$/.test(url.hostname)) {
+      url.protocol = 'https:'
+      return Response.redirect(url.toString(), 308)
+    }
+    const res: Response = await handler.fetch(req, env, ctx)
     const lang = url.pathname.split('/')[1]
     const localized = LANGS.has(lang) && (res.headers.get('content-type') ?? '').includes('text/html')
     // The *.workers.dev address serves the same site; keep that copy out of search results.

@@ -1,14 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Nhạc Lập Trình Cho Dev — Synthwave Giữ Flow Cả Buổi',
+  title: { absolute: 'Nhạc Lập Trình Cho Dev: Synthwave Giữ Flow Cả Buổi' },
   description:
-    'Nhạc lập trình miễn phí cho dev. Synthwave, lofi hip-hop, chillhop giúp giữ flow state khi code. Không quảng cáo, không cần đăng ký, chạy trên mọi trình duyệt.',
+    'Nhạc lập trình miễn phí cho dev. Synthwave, lofi hip-hop, chillhop giúp giữ flow state khi code. Miễn phí, không cần đăng ký, chạy trên mọi trình duyệt.',
   keywords: [
     'nhạc lập trình', 'nhạc code', 'nhạc cho dev', 'nhạc synthwave',
     'nhạc lofi lập trình', 'playlist code', 'nhạc giúp flow state',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
     images: ['/opengraph-image'],
     title: 'Nhạc Lập Trình Cho Dev — Synthwave Giữ Flow Cả Buổi | LofiSpace',
-    description: 'Nhạc lập trình miễn phí — synthwave và lofi giúp dev giữ flow state khi code. Không quảng cáo.',
+    description: 'Nhạc lập trình miễn phí — synthwave và lofi giúp dev giữ flow state khi code. Miễn phí.',
     url: 'https://www.focusworkspace.app/vi/nhac-lap-trinh',
     type: 'website',
   },
@@ -47,28 +47,16 @@ const MOODS = [
 ]
 
 const FLOW_SCIENCE = [
-  {
-    title: 'Flow state cần khoảng 23 phút để vào',
-    body: 'Nghiên cứu về gián đoạn nhận thức cho thấy trung bình cần 23 phút để lấy lại hoàn toàn sự tập trung sâu sau khi bị ngắt quãng. Nhạc giữ được không khí ổn định giúp giảm số lần gián đoạn, khiến việc vào và duy trì flow state dễ hơn.',
-  },
-  {
-    title: 'Không lời = không tranh chấp bộ nhớ ngôn ngữ',
-    body: 'Đọc và viết code sử dụng bộ nhớ làm việc ngôn ngữ — cùng hệ thống nhận thức xử lý lời bài hát. Nhạc không lời tránh hoàn toàn xung đột này, để bạn phân tích cú pháp và viết logic mà không bị nhiễu.',
-  },
-  {
-    title: 'BPM ổn định giữ mức hưng phấn phù hợp',
-    body: 'Nhạc trong khoảng 80-100 BPM giữ mức kích hoạt sinh lý ở vùng "tập trung nhưng vẫn bình tĩnh". Quá chậm sẽ buồn ngủ, quá nhanh sẽ căng thẳng. Phần lớn playlist lofi và synthwave tự nhiên rơi vào khoảng này.',
-  },
-  {
-    title: 'Âm thanh môi trường che tiếng gõ phím',
-    body: 'Kết hợp nhạc với tiếng thành phố hoặc quán cà phê giúp che cả tiếng gõ bàn phím của chính bạn — một nguồn xao nhãng bất ngờ khi giải quyết vấn đề phức tạp. Tổng thể tạo ra một môi trường âm thanh sạch sẽ.',
-  },
+  { title: 'Đọc code người khác viết', body: 'Tiếng mưa, tiếng ồn nâu, hoặc tắt hết. Lúc này bạn phải giữ nhiều thứ trong đầu, và nhạc có lời dễ gây cản trở.' },
+  { title: 'Viết tính năng mới', body: 'Synthwave hoặc lofi, mở vừa phải. Nếu hay dừng để chuyển bài, hãy dùng luồng phát liên tục để không còn gì mà chuyển.' },
+  { title: 'Tìm lỗi', body: 'Im lặng hoặc tiếng mưa cho lượt xem đầu tiên. Khi đã bí và mệt, đổi âm thanh là một cách nhanh để bắt đầu lại.' },
+  { title: 'Đổi tên biến, sửa cấu hình, việc lặp lại', body: 'Nhạc gì bạn thích, có lời cũng được. Bạn có thể dán link YouTube để nghe playlist của mình.' },
 ]
 
 const FAQ = [
   {
     q: 'Nhạc nào tốt nhất khi lập trình?',
-    a: 'Nhạc không lời là lựa chọn được khuyên dùng phổ biến nhất cho việc code. Synthwave và lofi hip-hop là hai thể loại được dev ưa chuộng nhất vì: giữ BPM ổn định phù hợp với trạng thái tập trung (80-120 BPM), đủ không khí để che tiếng ồn bên ngoài, và không có nội dung lời bài hát cạnh tranh với việc đọc/viết code.',
+    a: 'Bạn thử nhạc không lời trước: synthwave khi cần đà, lofi khi muốn yên. Lời bài hát chen vào phần chữ trong code, và một nghiên cứu năm 2023 thấy nhạc có lời làm giảm điểm đọc hiểu và ghi nhớ.',
   },
   {
     q: 'Nghe nhạc có giúp code tốt hơn không?',
@@ -76,15 +64,15 @@ const FAQ = [
   },
   {
     q: 'Synthwave có phù hợp để code không?',
-    a: 'Synthwave là một trong những thể loại được dev yêu thích nhất vì thẩm mỹ của nó khớp với tinh thần lập trình: hoài cổ tương lai, tập trung, hơi kịch tính. Nhạc cụ điện tử không có nội dung ngôn ngữ, BPM giữ năng lượng mà không gây xao nhãng, và không khí tạo cảm giác "hacker" nhập tâm mà nhiều dev thấy có động lực.',
+    a: 'Nhiều lập trình viên thích vì nhịp đều, không lời và hợp không khí đêm muộn. Nếu nó làm bạn vội, hãy đổi sang lofi hoặc tiếng mưa.',
   },
   {
     q: 'Nên để âm lượng bao nhiêu khi code?',
-    a: 'Các nghiên cứu và kinh nghiệm thực tế của dev đồng thuận ở mức 50-65 dB là âm lượng tối ưu cho nhạc lập trình — tương đương một cuộc trò chuyện nhỏ. Nhạc quá to (trên 75 dB) làm giảm hiệu suất khi giải quyết việc phức tạp. Mục tiêu là có nhạc làm nền, không phải "chìm" trong nhạc.',
+    a: 'Nhỏ đến mức bạn quên là đang bật. Nếu bạn bắt đầu hát theo thì nhạc quá to hoặc quá cuốn.',
   },
   {
     q: 'Nên dùng tai nghe hay loa khi lập trình?',
-    a: 'Tai nghe được khuyên dùng cho nhạc lập trình, đặc biệt ở văn phòng mở hoặc không gian chung. Tai nghe chụp tai khử ồn giúp cách âm vật lý thêm ngoài lớp nhạc. Kết hợp này — nhạc cộng cách âm vật lý — là thiết lập hiệu quả nhất cho dev làm việc trong môi trường dễ xao nhãng.',
+    a: 'Ở văn phòng mở thì dùng tai nghe, người khác cũng biết là bạn đang bận. Ở nhà thì loa đỡ mệt tai hơn khi làm cả ngày.',
   },
   {
     q: 'Nhạc lập trình trên LofiSpace có miễn phí không?',
@@ -162,7 +150,7 @@ export default function NhacLapTrinhPage() {
 
         {/* Flow science */}
         <section className="mb-16 rounded-2xl border border-cyan-500/15 bg-cyan-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Flow State Của Dev — Khoa Học Nói Gì</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">Việc nào hợp nhạc nào</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             {FLOW_SCIENCE.map(item => (
               <div key={item.title}>
@@ -198,7 +186,7 @@ export default function NhacLapTrinhPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/coding-music" />
+        <RelatedPagesVi current="/vi/nhac-lap-trinh" />
       </div>
     </>
   )

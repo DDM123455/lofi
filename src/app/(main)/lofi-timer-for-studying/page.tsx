@@ -1,13 +1,14 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
-import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
+import { StudyTimer } from '@/components/timer/StudyTimer'
+import { EN_TIMER } from '@/lib/landings/en'
 
 export const metadata: Metadata = {
-  title: 'Lofi Timer for Studying — Free Study Timer with Lofi Music',
+  title: { absolute: 'Lofi Timer for Studying: Free Study Timer with Lofi Music' },
   description:
     'A study timer built for students: lofi music, ambient sounds, Pomodoro cycles and a to-do list that tracks how many sessions each assignment took. Free.',
   keywords: [
@@ -115,7 +116,7 @@ export default function LofiTimerForStudyingPage() {
               View My Progress
             </Link>
           </div>
-          <LandingSoundBar />
+          <div className="mt-8"><StudyTimer t={EN_TIMER} mode="stopwatch" scene="room" roomHref={workspaceUrl} /></div>
         </div>
 
         <section className="mb-16">

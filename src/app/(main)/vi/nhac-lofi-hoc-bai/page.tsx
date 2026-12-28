@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Nhạc Lofi Học Bài Miễn Phí — Nghe Trực Tuyến Giúp Tập Trung',
+  title: { absolute: 'Nhạc Lofi Học Bài Miễn Phí: Nghe Trực Tuyến Giúp Tập Trung' },
   description:
     'Nghe nhạc lofi học bài miễn phí, không quảng cáo. Kết hợp sẵn tiếng mưa, tiếng quán cà phê và đồng hồ Pomodoro để tập trung học tập, làm việc hiệu quả hơn.',
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     // No route-level image here, and a page-level openGraph drops the site default: name it.
     images: ['/opengraph-image'],
     title: 'Nhạc Lofi Học Bài Miễn Phí | LofiSpace',
-    description: 'Nghe nhạc lofi học bài trực tuyến, kết hợp tiếng mưa và đồng hồ Pomodoro. Miễn phí, không quảng cáo.',
+    description: 'Nghe nhạc lofi học bài trực tuyến, kết hợp tiếng mưa và đồng hồ Pomodoro. Miễn phí, không cần đăng ký.',
     url: 'https://www.focusworkspace.app/vi/nhac-lofi-hoc-bai',
     type: 'website',
   },
@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: 'Vì sao nhạc lofi giúp tập trung học bài tốt hơn nhạc có lời?',
-    a: 'Khi nghe nhạc có lời, một phần não bộ của bạn (đặc biệt là vùng xử lý ngôn ngữ) buộc phải xử lý ca từ, điều này cạnh tranh trực tiếp với việc đọc hoặc viết — vốn cũng cần vùng ngôn ngữ đó. Nhạc lofi không lời (hoặc lời rất mờ) tránh được xung đột này, đồng thời tempo chậm và đều giúp nhịp tim, nhịp thở ổn định hơn, hỗ trợ trạng thái tập trung kéo dài.',
+    a: 'Khi nghe nhạc có lời, một phần não bộ của bạn (đặc biệt là vùng xử lý ngôn ngữ) buộc phải xử lý ca từ, điều này cạnh tranh trực tiếp với việc đọc hoặc viết — vốn cũng cần vùng ngôn ngữ đó. Nhạc lofi không lời (hoặc lời rất mờ) tránh được xung đột này. Trong một nghiên cứu năm 2023, nhạc có lời làm giảm điểm ghi nhớ và đọc hiểu, còn lofi không lời gần như không khác gì im lặng.',
   },
   {
     q: 'Khi nào nên nghe nhạc lofi?',
@@ -55,7 +55,7 @@ const FAQ = [
   },
   {
     q: 'Nghe nhạc lofi học bài có mất phí không?',
-    a: 'Không, nhạc lofi trên LofiSpace hoàn toàn miễn phí, phát liên tục không quảng cáo chen ngang, không cần đăng nhập.',
+    a: 'Không, nhạc lofi trên LofiSpace miễn phí và không cần đăng nhập. Luồng lofi phát từ YouTube nên đôi khi có thể có quảng cáo của YouTube; tiếng mưa, quán cà phê và các âm thanh nền khác thì không.',
   },
   {
     q: 'Có nên vừa nghe lofi vừa dùng Pomodoro không?',
@@ -130,8 +130,8 @@ export default function NhacLofiHocBaiPage() {
               Về mặt nhận thức, nhạc có lời khiến não bộ phải xử lý ngôn ngữ song song với việc đọc
               hoặc viết — hai tác vụ này dùng chung một vùng não nên dễ gây xung đột, khiến bạn đọc
               đi đọc lại một câu mà không hiểu. Nhạc lofi vì không lời (hoặc lời quá mờ để nghe rõ)
-              nên tránh được xung đột này, trong khi tempo đều đặn của nó vẫn tạo ra nhịp điệu giúp
-              não bộ duy trì trạng thái tỉnh táo, không bị &ldquo;trôi&rdquo; vào sự tĩnh lặng tuyệt đối dễ gây buồn ngủ.
+              nên tránh được xung đột này. Nó không làm bạn nhớ
+              tốt hơn, nhưng khiến buổi học dễ chịu hơn và che bớt tiếng ồn.
             </p>
           </div>
         </section>
@@ -198,7 +198,7 @@ export default function NhacLofiHocBaiPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/lofi-music" />
+        <RelatedPagesVi current="/vi/nhac-lofi-hoc-bai" />
       </div>
     </>
   )

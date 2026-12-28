@@ -1,11 +1,11 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
 import { RelatedPages } from '@/components/seo/RelatedPages'
 
 export const metadata: Metadata = {
-  title: 'Focus Dashboard — See Your Focus Time, Streak & Habits at a Glance',
+  title: { absolute: 'Focus Dashboard: Your Focus Time, Streak & Habits' },
   description:
     'A free focus dashboard: today\'s focus time, current streak, weekly Pomodoro chart, a 90-day heatmap and your top tasks by focus time. No sign-up.',
   keywords: [

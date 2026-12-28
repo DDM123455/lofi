@@ -1,11 +1,11 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 
 export const metadata: Metadata = {
-  title: 'Bảng Thống Kê Học Tập — Theo Dõi Chuỗi Ngày Tập Trung',
+  title: { absolute: 'Bảng Thống Kê Học Tập: Theo Dõi Chuỗi Ngày Tập Trung' },
   description:
     'Theo dõi thời gian tập trung mỗi ngày, chuỗi ngày Pomodoro, tiến độ theo tuần và bản đồ nhiệt 90 ngày. Hoàn toàn miễn phí, không cần đăng ký, lưu ngay trên thiết bị.',
   keywords: [
@@ -179,7 +179,7 @@ export default function BangThongKeHocTapPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/dashboard" />
+        <RelatedPagesVi current="/vi/bang-thong-ke-hoc-tap" />
       </div>
     </>
   )

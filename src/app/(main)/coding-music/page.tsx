@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -6,7 +6,7 @@ import { RelatedPages } from '@/components/seo/RelatedPages'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Coding Music for Programmers — Focus Beats & Synthwave',
+  title: { absolute: 'Coding Music for Programmers: Focus Beats & Synthwave' },
   description:
     'Free coding music for programmers. Synthwave, lofi hip-hop, and chillhop beats to keep you in flow state while you code. No sign-up, runs in any browser.',
   keywords: [
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'What music is best for coding?',
-    a: 'Instrumental music without lyrics is the universal recommendation for coding. Synthwave and lofi hip-hop are the most popular genres among programmers because they: maintain a consistent BPM that matches focused cognitive states (80-120 BPM), provide enough atmosphere to block external noise, and avoid lyrical content that competes with reading and writing code.',
+    a: 'Start with instrumental music: synthwave for momentum, lofi for calm work. Words in a song compete with the words in your code, and a 2023 study found lyrics hurt reading and memory tasks.',
   },
   {
     q: 'Does music help with coding?',
@@ -47,15 +47,15 @@ const FAQ = [
   },
   {
     q: 'Is synthwave good for coding?',
-    a: 'Synthwave is one of the most beloved coding genres because its aesthetic matches the programming mindset: retro-futuristic, focused, slightly dramatic. The electronic instrumentation has no linguistic content, the BPM keeps energy up without being distracting, and the atmosphere creates an immersive "hacker" environment that many developers find motivating.',
+    a: 'Many programmers like it. It has a steady pulse, no lyrics and a late-night mood. If it makes you rush, drop to lofi or rain.',
   },
   {
     q: 'What volume should I use for coding music?',
-    a: 'Research and anecdotal reports from developers converge on 50-65 dB as the optimal coding music volume — roughly equivalent to a quiet conversation. Loud music (75+ dB) degrades performance on complex tasks. The goal is ambient presence, not immersion.',
+    a: 'Low enough that you forget it is on. If you are humming along, it is too loud or too interesting.',
   },
   {
     q: 'Should I use headphones or speakers for coding?',
-    a: 'Headphones are recommended for coding music, especially in open offices or shared spaces. Over-ear noise-cancelling headphones provide additional noise isolation on top of the music. This combination — music + physical noise isolation — is the most effective setup for programmers in distracting environments.',
+    a: 'In an open office, headphones: they also tell people you are busy. At home, speakers are easier on your ears over a long day.',
   },
   {
     q: 'Is LofiSpace coding music free?',
@@ -68,7 +68,7 @@ const MOODS = [
   { emoji: '🎧', label: 'Lofi hip-hop', desc: 'Mellow, jazzy chill. Best for routine tasks, bug fixing, and long sessions without fatigue.' },
   { emoji: '🌌', label: 'Space ambient', desc: 'Atmospheric, minimal. No BPM, just texture. Ideal for architecture design and complex problem-solving.' },
   { emoji: '⚡', label: 'Chillstep', desc: 'Lofi + electronic hybrid. Steady pulse with ambient texture. Great for debugging and code review.' },
-  { emoji: '🎷', label: 'Jazz fusion', desc: 'Complex, sophisticated. Keeps the brain engaged without demanding attention. Best for senior dev work.' },
+  { emoji: '🎷', label: 'Jazz fusion', desc: 'Complex, sophisticated. Busy and playful. Better for sketching ideas than for close reading.' },
   { emoji: '🔥', label: 'Dark techno', desc: 'For deadline crunches. Driving rhythm keeps you moving when you\'re fighting a production bug at 2am.' },
 ]
 
@@ -142,23 +142,23 @@ export default function CodingMusicPage() {
 
         {/* Dev tips */}
         <section className="mb-16 rounded-2xl border border-cyan-500/15 bg-cyan-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Developer Flow State — What the Science Says</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">What to play for which task</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Flow state takes ~23 minutes to enter</h3>
-              <p>Research on cognitive interruptions shows it takes an average of 23 minutes to fully recover deep focus after a distraction. Music that maintains consistent atmosphere reduces interruptions, making flow state easier to enter and sustain.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Reading code you didn’t write</h3>
+              <p>Rain, brown noise or nothing. You are holding a lot in your head, and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10162369/" target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:text-cyan-200">songs with lyrics lowered reading and memory scores</a> in a 2023 study.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">No lyrics = no WM competition</h3>
-              <p>Reading and writing code uses verbal working memory — the same cognitive system that processes song lyrics. Instrumental music bypasses this conflict entirely, letting you parse syntax and write logic without interference.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Writing something new</h3>
+              <p>Synthwave or lofi, not too loud. If you stop to skip tracks, use a stream so that there is nothing to skip.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Consistent BPM maintains arousal</h3>
-              <p>Music around 80-100 BPM keeps physiological arousal in the focused-but-calm zone. Too slow and you get drowsy; too fast and you get anxious. Most lofi and synthwave playlists hit this range naturally.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Debugging</h3>
+              <p>Silence or rain for the first look. When you are stuck and tired, a change of sound is a cheap way to restart.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Ambient sound masks keyboard noise</h3>
-              <p>Layering music with city or café ambience masks the sound of your own typing — which can be a surprising source of self-distraction during complex problem-solving. The combined soundscape creates a clean acoustic environment.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Renames, config, tests that nearly write themselves</h3>
+              <p>Anything you enjoy, lyrics included. The task leaves room for it, and paste-a-link lets you play your own playlist.</p>
             </div>
           </div>
         </section>

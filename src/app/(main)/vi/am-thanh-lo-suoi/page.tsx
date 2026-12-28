@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Âm Thanh Lò Sưởi Miễn Phí — Ấm Cúng Cho Học Tập & Thư Giãn',
+  title: { absolute: 'Âm Thanh Lò Sưởi Miễn Phí: Ấm Cúng Cho Học Tập & Thư Giãn' },
   description:
     'Nghe âm thanh lò sưởi miễn phí — tiếng lửa nổ lách tách ấm áp cho học tập và thư giãn. Kết hợp nhạc lofi. Không cần đăng ký.',
   keywords: [
@@ -40,23 +40,23 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Vì sao âm thanh lò sưởi lại thư giãn đến vậy?',
-    a: 'Âm thanh lò sưởi đánh thức nhiều giác quan và bản năng tiến hoá sâu xa cùng lúc. Các nhà nhân chủng học tin rằng con người đã quây quần bên đống lửa suốt khoảng 400.000 năm — đây là một trong những nghi thức xã hội cổ xưa nhất của loài người. Tiếng lửa nổ lách tách, kể cả khi chỉ là bản ghi âm, cũng kích hoạt một "phản ứng bên bếp lửa": hạ huyết áp, thư giãn cơ bắp và tăng cảm giác kết nối xã hội. Đây là một trong những âm thanh mang tính xoa dịu phổ quát nhất trong trải nghiệm của con người.',
+    a: 'Tiếng lách tách nhẹ trên nền âm trầm đều, không có lời và không có tiếng bất ngờ. Nhiều người còn gắn nó với hơi ấm và buổi tối ở nhà. Trong một nghiên cứu năm 2014, huyết áp giảm khi người ta xem video lửa có tiếng.',
   },
   {
     q: 'Âm thanh lò sưởi có giúp ích cho việc học tập không?',
-    a: 'Có — đặc biệt hiệu quả cho công việc sáng tạo, đọc sách và viết lách. Tiếng lửa nổ lách tách ấm áp, đều đặn tạo ra lớp che tiếng ồn nhẹ nhàng đồng thời mang lại cảm giác ấm cúng về mặt tâm lý, giúp giảm lo âu. Nhiều học sinh, sinh viên nhận thấy âm thanh lò sưởi khiến việc học trở nên dễ chịu và ít căng thẳng hơn — điều này trực tiếp cải thiện thời lượng học tập và khả năng ghi nhớ.',
+    a: 'Nó che bớt tiếng động nhỏ và làm góc học ấm cúng hơn. Chưa có bằng chứng tốt cho thấy tiếng lửa giúp nhớ bài hay tăng điểm. Nếu nó giúp bạn ngồi lại bàn học thì cứ dùng.',
   },
   {
     q: 'Âm thanh lò sưởi có tốt cho giấc ngủ không?',
-    a: 'Âm thanh lò sưởi rất tốt cho giấc ngủ vì chúng kết hợp tiếng ồn phổ rộng ổn định (che các âm thanh bên ngoài) với những tín hiệu an ủi mang tính bản năng, quen thuộc sâu sắc. Kiểu mẫu lửa nổ lách tách — không đều nhưng vẫn có thể đoán trước — đủ phức tạp để giữ hệ thống thính giác hoạt động, ngăn nó bị cuốn theo các âm thanh khác, nhưng lại đủ an toàn để cho phép thư giãn hoàn toàn.',
+    a: 'Nhiều người thích nghe trước khi ngủ. Bạn để âm lượng nhỏ và tắt nhạc. Nếu im lặng bạn vẫn dễ ngủ thì không cần đến nó.',
   },
   {
     q: 'Tổ hợp âm thanh nào kết hợp tốt nhất với lò sưởi?',
-    a: 'Những tổ hợp phổ biến nhất: Lửa + gió (cabin mùa đông), Lửa + mưa (đêm bão ở nhà), Lửa + nhạc lofi (phiên học ấm cúng), Lửa + tiếng quán cà phê (không khí xã hội ấm áp). Cảnh Cabin Ấm Cúng Mùa Đông trên LofiSpace kết hợp lửa ở mức 65% với gió 30% và nhạc lofi — đây là một trong những cảnh được sử dụng nhiều nhất trên nền tảng.',
+    a: 'Lửa và gió cho không khí nhà gỗ mùa đông, lửa và mưa cho đêm bão, hoặc lửa và nhạc lofi khi học. Cảnh nhà gỗ mùa đông mở sẵn lửa 65% và gió 30%.',
   },
   {
     q: 'Âm thanh lò sưởi có giúp giảm lo âu không?',
-    a: 'Có. Nghiên cứu cho thấy âm thanh lửa cụ thể (không chỉ âm thanh thiên nhiên nói chung) giúp giảm lo âu hiệu quả hơn cả sự im lặng hay tiếng ồn đô thị. Những liên tưởng an ủi nguyên thuỷ, kết hợp với việc che các âm thanh bất ngờ, tạo ra một môi trường tâm lý an toàn. Một số ứng dụng chăm sóc sức khoẻ tinh thần đã đưa âm thanh lò sưởi vào riêng cho mục đích quản lý lo âu.',
+    a: 'Có thể giúp bạn dịu lại một lúc, nhưng không chữa được lo âu. Nếu lo lắng ảnh hưởng đến cuộc sống, bạn nên gặp bác sĩ hoặc chuyên gia tâm lý.',
   },
   {
     q: 'Nghe âm thanh lò sưởi trên LofiSpace có mất phí không?',
@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const VIBES = [
-  { emoji: '🏔️', label: 'Cabin trên núi', desc: 'Lửa nổ lách tách cùng tiếng gió gào bên ngoài. Không khí học tập mùa đông kinh điển — ấm bên trong, hoang dại bên ngoài.' },
-  { emoji: '🌧️', label: 'Buổi tối mưa', desc: 'Lửa cùng tiếng mưa trên cửa sổ. Hai âm thanh ấm áp kinh điển hoà quyện thành một tổ hợp cực kỳ thư giãn.' },
-  { emoji: '📚', label: 'Lò sưởi thư viện', desc: 'Tiếng nổ nhẹ nhàng, âm thanh nền tối thiểu. Phòng đọc sách kiểu cổ điển — tập trung và tinh tế.' },
-  { emoji: '☕', label: 'Lò sưởi quán cà phê', desc: 'Lửa nhẹ nhàng cùng tiếng rì rào quán cà phê xa xa. Ấm áp xã hội mà không gây xao nhãng.' },
-  { emoji: '🎄', label: 'Đêm mùa đông', desc: 'Lửa nổ lách tách cùng tuyết rơi nhẹ bên ngoài. Ấm cúng thuần khiết — đọc sách, viết nhật ký, những buổi tối chậm rãi.' },
-  { emoji: '🌙', label: 'Lửa đêm khuya', desc: 'Nhà yên tĩnh, chỉ còn tiếng lửa. Thiền định và tập trung — hoàn hảo cho công việc sáng tạo lúc khuya.' },
+  { emoji: '🏔️', label: 'Cabin trên núi', desc: 'Lửa trại 60% cùng Gió 35%. Trong nhà ấm, ngoài trời có gió.' },
+  { emoji: '🌧️', label: 'Buổi tối mưa', desc: 'Lửa trại 50% cùng Mưa 50%. Mưa che được nhiều tiếng ồn hơn chỉ có lửa.' },
+  { emoji: '📚', label: 'Lò sưởi thư viện', desc: 'Chỉ bật Lửa trại 30%. Vừa đủ để phòng không im lặng quá.' },
+  { emoji: '☕', label: 'Lò sưởi quán cà phê', desc: 'Lửa trại 35% cùng Quán cà phê 35%. Hợp khi ngồi một mình thấy trống trải.' },
+  { emoji: '🎄', label: 'Đêm mùa đông', desc: 'Lửa trại 50% cùng cảnh nhà gỗ trong tuyết. Hợp đọc sách, viết nhật ký.' },
+  { emoji: '🌙', label: 'Lửa đêm khuya', desc: 'Lửa trại 40% cùng Tiếng ồn nâu 20%. Trầm và đều, hợp làm việc khuya.' },
 ]
 
 export default function AmThanhLoSuoiPage() {
@@ -143,23 +143,23 @@ export default function AmThanhLoSuoiPage() {
 
         {/* Science */}
         <section className="mb-16 rounded-2xl border border-orange-500/15 bg-orange-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Vì Sao Âm Thanh Lò Sưởi Có Sức Mạnh Đặc Biệt</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">Vì sao dễ học bên tiếng lửa</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">400.000 năm tiến hoá cùng lửa</h3>
-              <p>Con người đã quây quần bên đống lửa gần nửa triệu năm. Không có âm thanh nào khác gắn liền một cách nhất quán với sự an toàn, ấm áp và kết nối xã hội như vậy. Âm thanh lửa kích hoạt những phản ứng thoải mái tiền nhận thức sâu sắc mà ít âm thanh nào khác có thể sánh được.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Một nghiên cứu đã đo gì</h3>
+              <p>Một nhà nghiên cứu ở Đại học Alabama <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10429110/" target="_blank" rel="noopener noreferrer" className="text-orange-300 hover:text-orange-200">thử với 226 người lớn</a> xem video lửa. Huyết áp giảm khi video có tiếng, và xem càng lâu càng giảm rõ. Bản không tiếng thì không như vậy.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Hạ huyết áp</h3>
-              <p>Một nghiên cứu của Đại học Alabama phát hiện rằng việc nhìn lửa (hoặc nghe tiếng lửa) giúp hạ huyết áp và thúc đẩy hành vi thân thiện xã hội. Các nhà nghiên cứu xác định &ldquo;sự đắm chìm&rdquo; — trạng thái chú ý thư giãn, không gắng sức — là cơ chế chính, tương tự như thiền nhẹ.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Hai lớp âm thanh</h3>
+              <p>Âm trầm lấp đầy phía sau, tiếng lách tách nhẹ ở trên. Âm trầm che tiếng ồn trong nhà, tiếng lách tách làm nó bớt giống tiếng máy.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Kiểu mẫu không đều giúp tránh nhàm chán</h3>
-              <p>Tiếng lửa nổ lách tách đủ không đều để hệ thống thính giác của bạn không bao giờ hoàn toàn "lờ đi" nó, nhưng lại đủ dễ đoán để không gây xao nhãng. Điều này giữ nhận thức nền vừa đủ hoạt động để tránh cảm giác khó chịu của sự im lặng, mà không cạnh tranh với dòng suy nghĩ tập trung.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Đánh dấu buổi học</h3>
+              <p>Bật lửa lên là bắt đầu, tắt đi là xong. Nhiều người để dành nó cho buổi tối.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Liên tưởng ấm áp cải thiện tâm trạng</h3>
-              <p>Khái niệm &ldquo;ấm áp&rdquo; trong tâm lý học được mượn trực tiếp từ sự ấm áp vật lý. Âm thanh lửa kích hoạt các liên tưởng về sự ấm áp trong não bộ, từ đó kích hoạt các mạng lưới thần kinh xã hội và cảm xúc — tăng cảm giác thuộc về, an toàn và bình yên.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Ghép với một cảnh</h3>
+              <p>Các cảnh nhà gỗ trong tuyết hợp nhất với âm thanh này. Nếu học khuya, bạn giảm sáng hình nền.</p>
             </div>
           </div>
         </section>
@@ -208,7 +208,7 @@ export default function AmThanhLoSuoiPage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/fireplace-sounds" />
+        <RelatedPagesVi current="/vi/am-thanh-lo-suoi" />
       </div>
     </>
   )

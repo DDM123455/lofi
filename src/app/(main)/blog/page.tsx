@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import { BLOG_POSTS, BLOG_CATEGORIES, toBlogCard } from '@/lib/blogPosts'
 import { AdBanner } from '@/components/ads/AdBanner'
 import { BreadcrumbJsonLd, ItemListJsonLd } from '@/components/seo/JsonLd'

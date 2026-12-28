@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { BreadcrumbJsonLd, ItemListJsonLd, FaqJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 const FAQ = [
   { q: 'Are these timers free?', a: 'Yes. Every timer is free, needs no account, and starts with one click.' },
   { q: 'Do the timers keep time in a background tab?', a: 'Yes. Each timer counts against its exact end time and schedules the alarm when you press Start, so it stays accurate and rings on time even when the tab is in the background.' },
+  { q: 'Can I show a timer in fullscreen?', a: 'Yes. Press F or the fullscreen button on any timer. The digits are large enough to read across a classroom, gym or kitchen.' },
   { q: 'What if I need a length that is not listed?', a: 'Open the closest timer and use the +1 min and −1 min buttons. For focus sessions with breaks, use the Pomodoro timer in the focus workspace.' },
 ]
 

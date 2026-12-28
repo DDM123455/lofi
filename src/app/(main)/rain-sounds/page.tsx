@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -38,11 +38,11 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Why do rain sounds help with studying?',
-    a: 'Rain creates a consistent, non-predictive sound pattern. Your brain is hardwired to track unexpected sounds (an evolutionary survival mechanism). Since rain never spikes or contains meaningful information, your attentional system can safely ignore it — leaving full cognitive bandwidth for your work.',
+    a: 'Rain is steady and has no words, so there is nothing in it to follow. It also hides the small, sudden noises that usually make you look up.',
   },
   {
     q: 'Is rain better than white noise for studying?',
-    a: 'Both work, but rain has a warmer, more natural quality that many people find less fatiguing over long sessions. Rain also tends to be more effective at masking mid-frequency office sounds (voices, keyboards) compared to pure white noise.',
+    a: 'That is a matter of taste. Rain sounds softer and more natural; white noise is brighter and covers high-pitched sounds well. Both are in the mixer, so switch between them for a minute each.',
   },
   {
     q: 'What is the best combination of sounds for studying?',
@@ -50,11 +50,11 @@ const FAQ = [
   },
   {
     q: 'Do rain sounds help with ADHD?',
-    a: 'Yes — rain and brown noise are among the most recommended sounds for ADHD focus. The consistent auditory stimulation satisfies the brain\'s need for input, reducing the urge to seek stimulation from distractions. Many users with ADHD report rain sounds as significantly more effective than silence.',
+    a: 'Some people with ADHD say so. Studies have found a small benefit from white and pink noise on tasks, and rain has a similar spread of sound, but rain itself has hardly been tested. Try it for a week and see.',
   },
   {
     q: 'Can I mix rain with other sounds?',
-    a: 'Yes. LofiSpace has an ambient sound mixer where you can layer rain with café sounds, fire crackling, wind, ocean waves, birds, and more — with independent volume controls for each.',
+    a: 'Yes. Layer it with café, fire, wind, waves, thunder, leaves, city, brown noise or white noise. Each has its own volume.',
   },
   {
     q: 'Is it free?',
@@ -72,10 +72,10 @@ const RAIN_TYPES = [
 ]
 
 const SCIENCE = [
-  { title: 'Masks distracting noise', body: 'Rain operates across a broad frequency spectrum, covering the range where human speech sits (1-4 kHz). It is one of the most effective sounds for masking office chatter, traffic, and HVAC noise.' },
-  { title: 'Reduces mental load', body: 'Unpredictable sounds (phones ringing, doors slamming) trigger involuntary attention responses — your brain drops what it was doing and checks the threat. Rain eliminates these spikes entirely.' },
-  { title: 'Activates parasympathetic state', body: 'The sound of rain is evolutionarily associated with shelter and safety — conditions where your ancestors could afford to relax and think rather than scan for danger. This may explain why many people find rain calming.' },
-  { title: '~70 dB sweet spot', body: 'Research in the Journal of Consumer Research found that moderate ambient noise (~70 dB) — the approximate volume of light rain — enhances creative performance and divergent thinking compared to both silence and loud noise.' },
+  { title: 'It covers voices', body: 'Rain spreads across low and high pitches, including the range where speech sits. Turn it up until the conversation next door becomes a blur.' },
+  { title: 'Nothing sudden happens', body: 'A phone or a slammed door makes you look up. Rain stays level, so there is no moment that calls for attention.' },
+  { title: 'It feels like staying in', body: 'Many people connect rain with being warm indoors and having nowhere to go. That mood suits reading and long tasks.' },
+  { title: 'How loud?', body: 'Quieter than you think. Set it just high enough to blur the noise around you. Studies on background noise and creativity used moderate levels, and louder noise made results worse.' },
 ]
 
 export default function RainSoundsPage() {
@@ -148,7 +148,7 @@ export default function RainSoundsPage() {
 
         {/* Science */}
         <section className="mb-16 rounded-2xl border border-blue-500/15 bg-blue-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Why Rain Sounds Work — The Science</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">Why rain is easy to work with</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {SCIENCE.map(s => (
               <div key={s.title}>
@@ -164,7 +164,7 @@ export default function RainSoundsPage() {
           <h2 className="mb-6 text-2xl font-bold text-white text-center">Mix Rain with Other Sounds</h2>
           <p className="text-center text-white/55 text-sm mb-8 max-w-xl mx-auto">
             LofiSpace&apos;s ambient sound mixer lets you layer rain with other sounds and control
-            each volume independently. Here are the most popular combinations:
+            each volume independently. Here are four to start with:
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[

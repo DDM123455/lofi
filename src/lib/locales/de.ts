@@ -171,6 +171,7 @@ const de: Translations = {
     rain: 'Regen', wave: 'Meereswellen', cafe: 'Café',
     fire: 'Lagerfeuer', wind: 'Wind', thunder: 'Donner',
     forest: 'Wald', city: 'Stadt',
+    brown: 'Braunes Rauschen', white: 'Weißes Rauschen',
   },
 
   dn_labels: {

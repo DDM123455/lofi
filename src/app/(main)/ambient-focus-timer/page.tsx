@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
@@ -7,7 +7,7 @@ import { PomodoroCompare } from '@/components/seo/PomodoroCompare'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Ambient Focus Timer — Pomodoro Timer with Layered Ambient Sound',
+  title: { absolute: 'Ambient Focus Timer: Pomodoro with Layered Sounds' },
   description:
     'A focus timer built around ambient sound — rain, forest, café, fire, thunder and more — layered under a Pomodoro cycle. For work, not just study. Free.',
   keywords: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'What ambient sounds are available?',
-    a: 'Rain, ocean waves, café chatter, campfire, wind, thunder, forest and city ambience — each with its own volume slider so you can layer several at once.',
+    a: 'Rain, ocean waves, café chatter, campfire, wind, thunder, forest, city, brown noise and white noise — each with its own volume slider so you can layer several at once.',
   },
   {
     q: 'Is this only for lofi music fans?',
@@ -55,7 +55,7 @@ const FAQ = [
 ]
 
 const FEATURES = [
-  { emoji: '🌧️', label: '8 ambient sound layers, independently mixed' },
+  { emoji: '🌧️', label: '10 ambient sound layers, independently mixed' },
   { emoji: '🍅', label: 'Pomodoro cycle with custom duration' },
   { emoji: '🎵', label: 'Optional lofi music — not required' },
   { emoji: '🔥', label: 'Streak + heatmap on the Focus Dashboard' },

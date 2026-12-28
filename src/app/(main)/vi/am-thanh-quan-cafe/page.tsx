@@ -1,12 +1,12 @@
-import Link from 'next/link'
+import { IntentLink as Link } from '@/components/layout/IntentLink'
 import type { Metadata } from 'next'
 import { JsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { RelatedPages } from '@/components/seo/RelatedPages'
+import { RelatedPagesVi } from '@/components/seo/RelatedPagesVi'
 import { LandingSoundBar } from '@/components/seo/LandingSoundBar'
 
 export const metadata: Metadata = {
-  title: 'Âm Thanh Quán Cà Phê Học Bài Miễn Phí — Tập Trung Như Ở Quán',
+  title: { absolute: 'Âm Thanh Quán Cà Phê Học Bài Miễn Phí: Tập Trung Như Ở Quán' },
   description:
     'Nghe âm thanh quán cà phê miễn phí để học tập, làm việc, tập trung. Tiếng rì rào chân thực kết hợp nhạc lofi. Không cần đăng ký, chạy trên mọi trình duyệt.',
   keywords: [
@@ -40,15 +40,15 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'Vì sao âm thanh quán cà phê lại giúp học tập tốt hơn?',
-    a: 'Tiếng ồn quán cà phê thường ở mức khoảng 65-70 dB — đúng vùng "tiếng ồn vừa phải" mà nhiều nghiên cứu tâm lý học cho thấy giúp kích thích tư duy sáng tạo và khả năng giải quyết vấn đề linh hoạt hơn. Tiếng rì rào không rõ lời của quán cà phê che đi những tiếng động bất ngờ, đồng thời cung cấp vừa đủ kích thích để não bộ không bị "chìm" vào sự đơn điệu. Đây chính là nền tảng của cái gọi là "hiệu ứng quán cà phê".',
+    a: 'Tiếng rì rào che bớt những tiếng động bất ngờ, mà lại không có lời để bạn nghe theo. Một số người cũng thấy đỡ trống trải hơn so với phòng im lặng.',
   },
   {
     q: '"Hiệu ứng quán cà phê" là gì?',
-    a: 'Hiệu ứng quán cà phê nói đến việc tiếng ồn môi trường ở mức vừa phải (khoảng 70 dB) — giống mức âm thanh trong một quán cà phê đông khách — giúp tăng khả năng sáng tạo và tư duy trừu tượng, tốt hơn cả sự im lặng tuyệt đối lẫn tiếng ồn quá lớn. Tiếng rì rào nền ngăn bạn bị phân tâm bởi chính suy nghĩ của mình, nhưng vẫn chưa đủ mạnh để lấn át sự tập trung.',
+    a: 'Tên này bắt nguồn từ một nghiên cứu năm 2012 trên Journal of Consumer Research. Người tham gia làm bài sáng tạo tốt hơn khi tiếng ồn nền khoảng 70 dB so với 50 dB, và kém đi ở 85 dB. Nghiên cứu đo việc nghĩ ý tưởng, không đo việc học thuộc hay ôn thi.',
   },
   {
     q: 'Tiếng ồn quán cà phê có tốt hơn sự im lặng khi học bài không?',
-    a: 'Với đa số mọi người thì có. Sự im lặng tuyệt đối trong những phiên học dài đôi khi lại gây khó chịu — mọi tiếng động nhỏ đều trở nên dễ gây xao nhãng, và tâm trí dễ đi lang thang hơn. Âm thanh nền của quán cà phê tạo ra một lớp âm thanh ổn định giúp "neo" sự tập trung của bạn lại. Đặc biệt hiệu quả với việc đọc hiểu và viết lách.',
+    a: 'Tuỳ người và tuỳ việc. Nó hợp khi xung quanh có tiếng động lặt vặt cần che, hoặc khi phòng im quá làm bạn khó chịu. Khi học thuộc hay đọc phần khó, im lặng thường an toàn hơn.',
   },
   {
     q: 'Có thể kết hợp âm thanh quán cà phê với nhạc không?',
@@ -56,7 +56,7 @@ const FAQ = [
   },
   {
     q: 'Âm thanh quán cà phê có giúp ích cho người dễ mất tập trung (ADHD) không?',
-    a: 'Nhiều người ADHD thấy âm thanh quán cà phê hiệu quả vì nó tạo cảm giác kích thích liên tục nhưng không mang tính đe doạ, đáp ứng nhu cầu "có gì đó đang diễn ra" của não bộ. Không khí xã hội trong nền cũng giúp giảm cảm giác cô lập hoàn toàn khi làm việc một mình. Kết hợp âm thanh quán cà phê với tiếng ồn nâu hoặc mưa ở mức nhẹ để tối ưu hiệu quả tập trung cho ADHD.',
+    a: 'Có người ADHD thấy dễ ngồi học hơn khi có tiếng nền nhẹ. Nghiên cứu mới chỉ xem xét tiếng ồn trắng và hồng, mức lợi cũng nhỏ, nên bạn cứ thử vài buổi rồi tự đánh giá.',
   },
   {
     q: 'Nghe âm thanh quán cà phê trên LofiSpace có mất phí không?',
@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const VIBES = [
-  { emoji: '☕', label: 'Giờ cao điểm buổi sáng', desc: 'Tiếng nói chuyện rộn ràng, hơi nước espresso, tiếng cốc chạm nhau. Tràn năng lượng, phù hợp học buổi sáng.' },
-  { emoji: '🌧️', label: 'Quán cà phê mưa', desc: 'Tiếng rì rào nhẹ hoà cùng tiếng mưa ngoài cửa sổ. Không khí lofi kinh điển — ấm áp và dễ chịu.' },
-  { emoji: '📖', label: 'Góc quán yên tĩnh', desc: 'Tiếng ồn nền xa xa, thỉnh thoảng có tiếng cốc va nhẹ. Ít xao nhãng, tập trung tối đa.' },
-  { emoji: '🎷', label: 'Quán cà phê nhạc jazz', desc: 'Tiếng quán cà phê hoà cùng chút jazz nền. Tinh tế và cổ điển — rất hợp cho công việc sáng tạo.' },
-  { emoji: '🌅', label: 'Quán cà phê buổi chiều', desc: 'Không khí chậm rãi, ít khách hơn. Lý tưởng để đọc sách, ôn bài, làm việc sáng tạo nhẹ nhàng.' },
-  { emoji: '🌙', label: 'Quán cà phê đêm khuya', desc: 'Quán gần như vắng khách, âm thanh nền rất nhẹ. Chế độ tập trung sâu cho những đêm sát deadline.' },
+  { emoji: '☕', label: 'Buổi sáng đông khách', desc: 'Quán cà phê 70%. Tiếng rì rào dày nhất, hợp khi nhà quá vắng.' },
+  { emoji: '🌧️', label: 'Quán cà phê ngày mưa', desc: 'Quán cà phê 50% cùng Mưa 40%. Quen thuộc, và che tiếng người nói tốt hơn.' },
+  { emoji: '📖', label: 'Góc quán yên tĩnh', desc: 'Quán cà phê 25%. Chỉ nghe thấy khi bạn ngừng làm việc.' },
+  { emoji: '🎷', label: 'Quán có nhạc', desc: 'Quán cà phê 40% cùng chillhop 50%. Chọn kênh Chillhop trong bảng Nhạc.' },
+  { emoji: '🔥', label: 'Quán mùa đông', desc: 'Quán cà phê 40% cùng Lửa trại 30%. Dịu hơn, hợp đọc sách buổi chiều.' },
+  { emoji: '🌙', label: 'Quán đêm khuya', desc: 'Quán cà phê 25% cùng Thành phố 30%. Tiếng nền trầm cho những đêm sát deadline.' },
 ]
 
 const MIXES = [
@@ -150,23 +150,23 @@ export default function AmThanhQuanCafePage() {
 
         {/* Coffee shop effect */}
         <section className="mb-16 rounded-2xl border border-amber-500/15 bg-amber-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Hiệu Ứng Quán Cà Phê — Góc Nhìn Khoa Học</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">Hiệu ứng quán cà phê: đã thử nghiệm được gì</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Tiếng ồn vừa phải kích thích sáng tạo</h3>
-              <p>Một nghiên cứu đăng trên Journal of Consumer Research cho thấy tiếng ồn môi trường ở mức khoảng 70 dB — mức âm thanh điển hình của một quán cà phê đông khách — giúp tăng khả năng tư duy sáng tạo và trừu tượng. Sự im lặng thường quá tĩnh; tiếng ồn lớn thì lại gây quá tải. Mức âm thanh quán cà phê nằm đúng ở giữa.</p>
+              <p>Trong <a href="https://academic.oup.com/jcr/article-abstract/39/4/784/1798283" target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:text-amber-200">năm thí nghiệm công bố năm 2012</a>, tiếng ồn nền khoảng 70 dB cho kết quả sáng tạo tốt hơn 50 dB, còn 85 dB thì kém đi. Các thí nghiệm này đo việc nghĩ ý tưởng, không đo việc học thuộc.</p>
             </div>
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Cảm giác ấm áp xã hội giảm cô lập</h3>
-              <p>Làm việc một mình trong im lặng đôi khi gây cảm giác cô lập và tăng lo âu. Âm thanh quán cà phê tạo ra cảm giác có người xung quanh — đủ để cảm thấy kết nối nhưng không đủ để gây xao nhãng bởi những cuộc trò chuyện thực sự.</p>
+              <p>Có người thấy phòng im lặng quá trống trải. Tiếng quán cà phê cho cảm giác có người xung quanh mà không ai làm phiền bạn.</p>
             </div>
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Tiếng nói không rõ lời giúp che xao nhãng</h3>
-              <p>Tiếng rì rào của quán cà phê chỉ rõ vừa đủ để không gây cảm giác đe doạ, nhưng lại không đủ rõ để có thể theo dõi được nội dung. Não bộ xếp nó vào loại &ldquo;âm thanh nền an toàn&rdquo; và ngừng theo dõi nó — nhờ vậy giải phóng sự chú ý cho công việc của bạn.</p>
+              <p>Một giọng nói rõ lời rất dễ kéo bạn nghe theo. Tiếng rì rào làm nhoè giọng nói đó, nên bạn ít bị phân tâm hơn.</p>
             </div>
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Môi trường quen thuộc tạo thói quen</h3>
-              <p>Việc sử dụng lặp lại cùng một không gian âm thanh có thể tạo ra một trạng thái tập trung có điều kiện. Sau vài lần sử dụng, chỉ cần nghe âm thanh quán cà phê là não bộ đã tự động chuyển sang chế độ học tập nhờ cơ chế phản xạ có điều kiện.</p>
+              <p>Dùng một âm thanh cố định cho việc học có thể thành tín hiệu bắt đầu. Bạn cũng đỡ mất thời gian chọn nhạc mỗi ngày.</p>
             </div>
           </div>
         </section>
@@ -212,7 +212,7 @@ export default function AmThanhQuanCafePage() {
           </Link>
         </div>
 
-        <RelatedPages exclude="/coffee-shop-sounds" />
+        <RelatedPagesVi current="/vi/am-thanh-quan-cafe" />
       </div>
     </>
   )

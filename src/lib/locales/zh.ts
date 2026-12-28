@@ -171,6 +171,7 @@ const zh: Translations = {
     rain: '雨声', wave: '海浪', cafe: '咖啡馆',
     fire: '篝火', wind: '风声', thunder: '雷声',
     forest: '森林', city: '城市',
+    brown: '棕噪音', white: '白噪音',
   },
 
   dn_labels: {

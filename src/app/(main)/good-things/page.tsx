@@ -5,7 +5,7 @@ const URL = 'https://www.focusworkspace.app/good-things'
 const VI_URL = 'https://www.focusworkspace.app/vi/dieu-tot-van-den'
 
 export const metadata: Metadata = {
-  title: 'Good Things Happen — A Gentle Three Good Things Journal',
+  title: { absolute: 'Good Things Happen: A Gentle Three Good Things Journal' },
   description:
     'Notice one small good thing from today, or just be shown one. A quiet, private take on the Three Good Things exercise. No streaks, no account, nothing leaves your browser.',
   keywords: ['three good things', 'three good things exercise', 'good things happen', 'gratitude journal online', 'something good today', 'what to do on a bad day'],

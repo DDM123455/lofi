@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'What ambient sounds are available?',
-    a: 'Rain, ocean waves, café chatter, campfire, wind, thunder, forest and city ambience — each with its own volume slider so you can layer several at once.',
+    a: 'Rain, ocean waves, café chatter, campfire, wind, thunder, forest, city, brown noise and white noise — each with its own volume slider so you can layer several at once.',
   },
   {
     q: 'Is this only for lofi music fans?',

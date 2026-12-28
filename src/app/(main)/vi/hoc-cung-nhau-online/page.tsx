@@ -43,15 +43,15 @@ const FAQ = [
   },
   {
     q: 'Body doubling (học có "người đồng hành") là gì?',
-    a: 'Body doubling là kỹ thuật làm việc/học tập với sự hiện diện của một người khác bên cạnh để tăng khả năng tập trung. Ban đầu đây là kỹ thuật dành cho người ADHD, nhưng nhiều người khác cũng thấy có ích. Sự hiện diện của người khác — kể cả ảo — kích hoạt một dạng nhận thức xã hội nhẹ giúp giảm trì hoãn.',
+    a: 'Body doubling là ngồi làm việc khi có người khác ở gần, trực tiếp hoặc qua màn hình. Cách gọi này đến từ cộng đồng ADHD, và nhiều người không bị ADHD cũng thấy dễ bắt đầu hơn khi làm vậy.',
   },
   {
     q: 'LofiSpace thay thế "bạn học" như thế nào nếu không có ai online cùng?',
-    a: 'LofiSpace tạo ra các điều kiện môi trường của một phiên "học cùng nhau": âm thanh nền mô phỏng một không gian chung, đồng hồ Pomodoro tạo cấu trúc phiên học chung, và hệ thống XP theo dõi tiến độ của bạn giống như một người bạn đồng hành thực sự sẽ làm. Nhiều người dùng thấy cách này hiệu quả không kém gì học cùng người thật.',
+    a: 'LofiSpace cho bạn căn phòng, đồng hồ và âm thanh, còn nhật ký cho thấy hôm nay đã học được gì. Không có ai ngồi học trực tiếp cùng bạn trong phòng. Nếu cần người nhắc, hãy gửi link phòng cho một người bạn và hẹn giờ bắt đầu.',
   },
   {
     q: 'Có thể học cùng bạn bè thật bằng LofiSpace không?',
-    a: 'Có. Gửi link workspace của bạn cho một người bạn, cả hai có thể mở cùng một khung cảnh, âm thanh và cài đặt — tạo ra một không gian học ảo đồng bộ. Kết hợp thêm cuộc gọi video song song với LofiSpace để có trải nghiệm "học cùng nhau" trọn vẹn.',
+    a: 'Có. Gửi link để bạn mình mở đúng khung cảnh và âm thanh như bạn. Mỗi người tự chạy đồng hồ của mình, nên hãy hẹn giờ bắt đầu hoặc gọi video song song.',
   },
   {
     q: 'Có miễn phí không?',
@@ -66,12 +66,12 @@ const FAQ = [
 const BENEFITS = [
   {
     emoji: '🎯',
-    title: 'Trách nhiệm mang tính xã hội',
-    desc: '"Sự hiện diện" của một không gian học — dù chỉ là ảo — cũng kích hoạt nhận thức xã hội tương tự như khi học cùng một người bạn thật ngoài đời.',
+    title: 'Rủ bạn học cùng',
+    desc: 'Gửi link phòng cho một người bạn, hẹn giờ bắt đầu và nói cho nhau biết hôm nay định học xong phần nào.',
   },
   {
     emoji: '⏱️',
-    title: 'Cấu trúc phiên học chung',
+    title: 'Phiên học rõ ràng',
     desc: 'Đồng hồ Pomodoro tạo ra các khối làm việc 25 phút rõ ràng, giống như một phiên study with me có cấu trúc trên YouTube — chỉ khác là bạn tự kiểm soát toàn bộ không gian của mình.',
   },
   {
@@ -172,20 +172,17 @@ export default function HocCungNhauOnlinePage() {
             <p>
               Body doubling là một kỹ thuật giúp tăng năng suất bằng cách làm việc trong sự hiện
               diện của một người khác — không nhất thiết phải cùng làm chung một việc, chỉ cần
-              cùng ở trong một không gian. Kỹ thuật này ban đầu được phát triển cho người ADHD,
-              nhưng nghiên cứu cho thấy nó có lợi cho gần như tất cả mọi người.
+              cùng ở trong một không gian. Cách gọi này đến từ cộng đồng ADHD, và nhiều người không
+              bị ADHD cũng thích làm việc như vậy.
             </p>
             <p>
-              Cơ chế hoạt động: con người vốn là sinh vật xã hội. Khi có người khác hiện diện,
-              chúng ta kích hoạt một dạng nhận thức xã hội ở mức thấp khiến bản thân luôn &ldquo;ở
-              trạng thái sẵn sàng&rdquo; và hạn chế xu hướng trôi dạt sang xao nhãng. Cảm giác được
-              quan sát — dù người đó không thực sự nhìn bạn — cũng giúp giảm sự trì hoãn.
+              Chưa ai giải thích trọn vẹn vì sao nó có ích. Cách hiểu đơn giản là khi có người đang học
+              bên cạnh, bạn khó bỏ đi làm việc khác hơn, và đã hẹn rồi thì dễ bắt đầu hơn.
             </p>
             <p>
-              Body doubling ảo cũng hoạt động theo nguyên lý tương tự. Hàng triệu người xem video
-              &ldquo;study with me&rdquo; trên YouTube không phải vì nội dung, mà vì cảm giác có sự
-              hiện diện xung quanh mà chúng tạo ra. LofiSpace xây dựng trực tiếp không gian đó, mà
-              không cần tìm hay hẹn lịch với một bạn học cụ thể nào.
+              Video &ldquo;study with me&rdquo; là phiên bản nhẹ hơn: có người bên cạnh mà không cần nói chuyện.
+              LofiSpace cho bạn căn phòng, đồng hồ và âm thanh, nhưng không có người học trực tiếp. Nếu cần
+              người để giữ lời hứa, hãy rủ một người bạn.
             </p>
           </div>
         </section>

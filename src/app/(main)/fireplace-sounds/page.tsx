@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const VIBES = [
-  { emoji: '🏔️', label: 'Mountain cabin', desc: 'Crackling fire with howling wind outside. The definitive winter study atmosphere — warm inside, wild outside.' },
-  { emoji: '🌧️', label: 'Rainy evening', desc: 'Fire with rain on the windows. Two classic comfort sounds combined into one deeply relaxing mix.' },
-  { emoji: '📚', label: 'Library fireplace', desc: 'Soft crackling, minimal ambience. The old-world reading room — focused and refined.' },
-  { emoji: '☕', label: 'Café fireplace', desc: 'Gentle fire with distant café murmur. Social warmth without distraction.' },
-  { emoji: '🎄', label: 'Winter night', desc: 'Crackling fire with soft snow outside. Pure cosy — reading, journaling, slow evenings.' },
-  { emoji: '🌙', label: 'Late night fire', desc: 'Quiet house, just the fire. Meditative and focused — perfect for late-night creative work.' },
+  { emoji: '🏔️', label: 'Mountain cabin', desc: 'Campfire 60% with Wind 35%. Warm inside, wind outside.' },
+  { emoji: '🌧️', label: 'Rainy evening', desc: 'Campfire 50% with Rain 50%. The rain covers more noise than the fire alone.' },
+  { emoji: '📚', label: 'Library fireplace', desc: 'Campfire at 30% and nothing else. Just enough so the room isn’t silent.' },
+  { emoji: '☕', label: 'Café fireplace', desc: 'Campfire 35% with Café 35%. For when working alone feels too quiet.' },
+  { emoji: '🎄', label: 'Winter night', desc: 'Campfire 50% over the snowy cabin scene. Good for reading and journaling.' },
+  { emoji: '🌙', label: 'Late night fire', desc: 'Campfire 40% with Brown noise 20%. Low and even, for working late.' },
 ]
 
 export default function FireplaceSoundsPage() {

@@ -122,17 +122,16 @@ export default function TiengMuaHocBaiPage() {
           <h2 className="mb-4 text-xl font-bold text-white">Vì sao tiếng mưa giúp tập trung và thư giãn?</h2>
           <div className="space-y-3 text-white/60 text-sm leading-relaxed">
             <p>
-              Não bộ con người phản ứng rất nhạy với những âm thanh bất ngờ — đó là bản năng cảnh
-              giác còn sót lại từ tổ tiên. Mỗi lần có tiếng động lạ (cửa đóng, chuông điện thoại,
-              tiếng người nói lớn), một phần sự chú ý của bạn bị &ldquo;kéo&rdquo; ra khỏi việc đang làm để kiểm
-              tra xem có nguy hiểm gì không, dù chỉ trong tích tắc.
+              Những âm thanh bất ngờ rất dễ làm ta ngẩng lên. Mỗi lần có tiếng động lạ (cửa đóng, chuông điện thoại,
+              tiếng người nói lớn), một phần sự chú ý của bạn bị &ldquo;kéo&rdquo; ra khỏi việc đang làm, dù chỉ
+              trong tích tắc.
             </p>
             <p>
               Tiếng mưa có phổ âm thanh đều và liên tục, tương tự tiếng ồn trắng, nên nó tạo ra một
               lớp &ldquo;nền&rdquo; ổn định giúp che lấp những tiếng động bất ngờ đó. Khi tiếng ồn đột ngột bị
               làm mờ đi trong lớp tiếng mưa, não bộ ít bị giật mình hơn, nhờ vậy duy trì được trạng
               thái tập trung lâu hơn. Ngoài ra, tiếng mưa còn gắn với cảm giác an toàn, ấm cúng quen
-              thuộc, nên nó vừa giúp tập trung vừa giúp thư giãn — một sự kết hợp khá hiếm ở các loại âm thanh nền khác.
+              thuộc, nên nhiều người cũng bật nó khi nghỉ ngơi.
             </p>
           </div>
         </section>
@@ -145,7 +144,7 @@ export default function TiengMuaHocBaiPage() {
               { title: '🏠 Học ở nhà đông người', desc: 'Tiếng mưa che tiếng TV, tiếng nói chuyện của người thân, giúp bạn tập trung dù không ở một mình.' },
               { title: '📚 Đọc sách cần sự yên tĩnh', desc: 'Mưa nhẹ tạo không gian tĩnh lặng có kiểm soát, dễ chịu hơn sự im lặng tuyệt đối dễ gây buồn ngủ.' },
               { title: '🌆 Ở gần đường lớn, công trình xây dựng', desc: 'Kết hợp mưa với tiếng ồn trắng để che hiệu quả các âm thanh lớn, không đều từ bên ngoài.' },
-              { title: '😴 Thư giãn, chuẩn bị ngủ', desc: 'Sau một buổi học căng thẳng, tiếng mưa nhẹ giúp hạ nhịp tim và tinh thần dễ chịu hơn trước khi nghỉ ngơi.' },
+              { title: '😴 Thư giãn, chuẩn bị ngủ', desc: 'Sau một buổi học căng thẳng, tiếng mưa nhẹ giúp buổi tối dịu lại trước khi nghỉ.' },
             ].map(item => (
               <div key={item.title} className="rounded-xl border border-white/8 bg-white/4 p-5">
                 <h3 className="mb-1 font-semibold text-white text-sm">{item.title}</h3>
@@ -160,7 +159,7 @@ export default function TiengMuaHocBaiPage() {
           <h2 className="mb-6 text-2xl font-bold text-white text-center">Gợi ý setup mưa + lofi + Pomodoro</h2>
           <div className="space-y-3 text-white/60 text-sm leading-relaxed max-w-2xl mx-auto">
             <p>
-              Một trong những combo được dùng nhiều nhất trong workspace của LofiSpace là: tiếng mưa
+              Một cách phối dễ bắt đầu: tiếng mưa
               ở mức 60-70%, <Link href="/vi/nhac-lofi-hoc-bai" className="text-teal-300 hover:text-teal-200">nhạc lofi</Link> khoảng
               40-50%, sau đó bật <Link href="/vi/dong-ho-pomodoro" className="text-teal-300 hover:text-teal-200">đồng hồ Pomodoro</Link> theo
               chu kỳ 25/5. Mưa lo phần che tiếng ồn, lofi tạo giai điệu nhẹ nhàng, còn Pomodoro giữ

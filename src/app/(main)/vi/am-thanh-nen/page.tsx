@@ -71,7 +71,7 @@ const FAQ = [
   },
   {
     q: 'Bộ trộn âm thanh nền trên LofiSpace có mất phí không?',
-    a: 'Không. Hoàn toàn miễn phí, không cần tài khoản, không giới hạn thời gian sử dụng. Toàn bộ 8 loại âm thanh nền cùng nhạc lofi đều mở cho mọi người sử dụng.',
+    a: 'Không. Hoàn toàn miễn phí, không cần tài khoản, không giới hạn thời gian sử dụng. Toàn bộ 10 loại âm thanh nền cùng nhạc lofi đều mở cho mọi người sử dụng.',
   },
 ]
 

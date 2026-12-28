@@ -57,8 +57,8 @@ const FAQ = [
 ]
 
 const BENEFITS = [
-  { emoji: '🧠', title: 'Enter Flow State Faster', desc: 'Consistent ambient sound creates a conditioned trigger for focus.' },
-  { emoji: '⏱️', title: 'Structured Sessions', desc: 'Pomodoro intervals prevent mental fatigue and sustain high output.' },
+  { emoji: '🧠', title: 'Easier to Start', desc: 'The same scene and sound each time, so there is nothing to set up or choose.' },
+  { emoji: '⏱️', title: 'Structured Sessions', desc: 'Pomodoro rounds give you a clear end and a break before you are worn out.' },
   { emoji: '📈', title: 'Track Progress', desc: 'XP, streaks and daily logs make your effort visible and motivating.' },
   { emoji: '🔇', title: 'Minimal Distractions', desc: 'Clean UI, no notifications, no social features — just work.' },
 ]
@@ -125,7 +125,7 @@ export default function FocusRoomPage() {
 
         {/* Benefits */}
         <section className="mb-16">
-          <h2 className="mb-8 text-center text-2xl font-bold text-white">Why It Works</h2>
+          <h2 className="mb-8 text-center text-2xl font-bold text-white">What You Get</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {BENEFITS.map(b => (
               <div key={b.title} className="flex gap-4 rounded-2xl border border-white/8 bg-white/4 p-5">

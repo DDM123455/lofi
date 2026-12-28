@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const SCENES = [
-  { emoji: '🌅', label: 'Rừng buổi sớm', desc: 'Dàn hợp xướng bình minh, lá còn ướt sương, tiếng chim hót nhẹ nhàng. Tràn năng lượng — hoàn hảo cho buổi học sáng sớm.' },
-  { emoji: '🌿', label: 'Rừng sâu rậm rạp', desc: 'Tán lá dày, tiếng chim xa, gió nhẹ. Cảm giác chiều sâu và đắm chìm. Rất hợp cho những phiên đọc dài.' },
-  { emoji: '🏞️', label: 'Suối trong rừng', desc: 'Tiếng suối róc rách hoà cùng âm thanh rừng. Nước thêm khả năng che tiếng ồn và tạo kết cấu nhịp nhàng.' },
-  { emoji: '🌧️', label: 'Mưa trong rừng', desc: 'Mưa rơi trên lá — một kết cấu độc đáo khi mưa được tán lá làm dịu bớt. Cực kỳ êm dịu.' },
-  { emoji: '🦅', label: 'Rừng núi cao', desc: 'Gió luồn qua rừng thông, thỉnh thoảng có tiếng chim gọi. Thưa và thoáng — gợi cảm giác hoang dã vùng núi cao.' },
-  { emoji: '🌙', label: 'Rừng đêm', desc: 'Tiếng dế, gió nhẹ, thỉnh thoảng có tiếng cú. Năng lượng đối lập với buổi sáng — dịu dàng và thiền định.' },
+  { emoji: '🌿', label: 'Chỉ tiếng lá', desc: 'Bật Rừng 60%, không thêm gì. Nhẹ và thoáng, hợp để đọc sách trong phòng vốn đã khá yên.' },
+  { emoji: '🍃', label: 'Đồi lộng gió', desc: 'Rừng 50% cùng Gió 40%. Dày và trầm hơn, như đứng giữa hàng cây cao.' },
+  { emoji: '🌧️', label: 'Mưa trên tán lá', desc: 'Rừng 45% cùng Mưa 50%. Nên chọn khi bạn cần che tiếng người nói.' },
+  { emoji: '🔥', label: 'Lửa trại', desc: 'Rừng 45% cùng Lửa trại 35%. Ấm và nhỏ, hợp đọc sách buổi tối.' },
+  { emoji: '⛈️', label: 'Giông ở xa', desc: 'Rừng 40%, Mưa 40% và Sấm 25%. Trầm hơn, hợp những buổi viết dài.' },
+  { emoji: '🎧', label: 'Tiếng lá và lofi', desc: 'Rừng 40% dưới nhạc lofi 50%. Dễ nghe, nên thử đầu tiên.' },
 ]
 
 export default function AmThanhRungPage() {
@@ -129,7 +129,7 @@ export default function AmThanhRungPage() {
 
         {/* Scene types */}
         <section className="mb-16">
-          <h2 className="mb-6 text-center text-2xl font-bold text-white">Không Gian Rừng — Chọn Môi Trường Của Bạn</h2>
+          <h2 className="mb-6 text-center text-2xl font-bold text-white">Sáu Tổ Hợp Tiếng Rừng Nên Thử</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SCENES.map(s => (
               <div key={s.label} className="rounded-xl border border-white/8 bg-white/4 p-5">

@@ -447,7 +447,7 @@ ${CTA('Too tired for a notebook?', `Come Home has a private "Clear my mind" spac
 <p>The fix, then, isn't to stop thinking. It's to <strong>close some loops</strong> and <strong>lower the volume</strong> on the rest.</p>
 
 <h2>Step 1: Get it out of your head</h2>
-<p>Your working memory is small. Paper is not. Write down everything that's rattling around — one item per line, no order, no judgment. This is called a brain dump, and it's the single most effective first step we know of for a racing mind. (Full guide: <a href="/blog/brain-dump-before-bed">Brain Dump Before Bed</a>.)</p>
+<p>Your working memory is small. Paper is not. Write down everything that's rattling around — one item per line, no order, no judgment. This is called a brain dump, and it is a good first step for a racing mind. (Full guide: <a href="/blog/brain-dump-before-bed">Brain Dump Before Bed</a>.)</p>
 <p>Once it's all on the page, most people notice two things: the list is shorter than it felt, and a lot of it doesn't need anything from them tonight.</p>
 ${CTA('Try it now:', `a two-minute brain dump in Come Home, where your thoughts drift away and nothing is saved.`)}
 

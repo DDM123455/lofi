@@ -156,7 +156,7 @@ export default function OnlineStudyRoomPage() {
             This one is the third kind: a <strong className="text-white">quiet room of your own</strong>, with a timer, a
             task list and sounds you can adjust. Choose it if a camera makes you tense, if you share a room and
             can’t talk, or if you just want to start within ten seconds. We compare the options, including the
-            ones we didn’t build, in <Link href="/blog/best-free-online-study-rooms-2026" className="text-violet-300 hover:text-violet-200">15 free online study rooms</Link>.
+            ones we didn’t build, in <Link href="/blog/best-free-online-study-rooms-2026" className="text-violet-300 hover:text-violet-200">10 free online study rooms</Link>.
           </p>
           <p>
             Want a stronger theme? There is an <Link href="/anime-study-room" className="text-violet-300 hover:text-violet-200">anime study room</Link>, and

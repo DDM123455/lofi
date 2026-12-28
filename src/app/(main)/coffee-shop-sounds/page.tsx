@@ -64,12 +64,12 @@ const FAQ = [
 ]
 
 const VIBES = [
-  { emoji: '☕', label: 'Morning rush', desc: 'Lively chatter, espresso steam, cups clinking. Energising and motivating for morning study sessions.' },
-  { emoji: '🌧️', label: 'Rainy café', desc: 'Soft murmur with rain against the windows. The classic lofi study vibe — warm and cosy.' },
-  { emoji: '📖', label: 'Quiet corner', desc: 'Distant background hum, occasional cup sounds. Minimal distraction, maximum focus.' },
-  { emoji: '🎷', label: 'Jazz café', desc: 'Background café noise with jazz undertones. Elegant and timeless — great for creative work.' },
-  { emoji: '🌅', label: 'Afternoon café', desc: 'Mellower crowd, slower pace. Ideal for reading, reviewing notes, and gentle creative work.' },
-  { emoji: '🌙', label: 'Late-night café', desc: 'Near-empty café, very soft background. Deep concentration mode for deadline-night sessions.' },
+  { emoji: '☕', label: 'Busy morning', desc: 'Café at 70%. The fullest murmur, for a quiet house that needs some life.' },
+  { emoji: '🌧️', label: 'Rainy café', desc: 'Café 50% with Rain 40%. The usual favourite, and better at covering voices.' },
+  { emoji: '📖', label: 'Quiet corner', desc: 'Café at 25%. You notice it only when you stop working.' },
+  { emoji: '🎷', label: 'Café with music', desc: 'Café 40% with chillhop at 50%. Pick the Chillhop station in the Music panel.' },
+  { emoji: '🔥', label: 'Winter café', desc: 'Café 40% with Campfire 30%. Softer, for afternoon reading.' },
+  { emoji: '🌙', label: 'Late-night café', desc: 'Café 25% with City 30%. A low hum for the end of a deadline.' },
 ]
 
 const MIXES = [

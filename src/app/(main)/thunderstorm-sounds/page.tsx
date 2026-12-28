@@ -44,7 +44,7 @@ const FAQ = [
   },
   {
     q: 'Are thunderstorm sounds good for focus and studying?',
-    a: 'Yes — particularly for deep work and deadline-pressure tasks. The dramatic intensity of a thunderstorm creates urgency and masks distractions simultaneously. Heavy rain provides near-white-noise coverage, while distant thunder adds low-frequency grounding that many people find conducive to sustained focus. The "Thunderstorm Focus" scene on LofiSpace is built exactly for this.',
+    a: 'They can be. The rain does most of the work by covering voices and traffic, and the thunder adds a low rumble underneath. If a roll of thunder makes you look up, turn it down or leave it out. For reading, plain rain is usually easier.',
   },
   {
     q: 'Do thunderstorm sounds help with ADHD?',
@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const TYPES = [
-  { emoji: '⛈️', label: 'Heavy thunderstorm', desc: 'Intense rain with frequent, close thunder. Maximum noise masking — best for deadline work and very noisy environments.' },
-  { emoji: '🌩️', label: 'Distant thunder', desc: 'Light rain with rumbling thunder far away. Dramatic atmosphere without intensity — great for creative work.' },
-  { emoji: '🌧️', label: 'Rain + occasional thunder', desc: 'Mostly rain with intermittent thunder rolls. Balanced — works well for both sleep and studying.' },
-  { emoji: '🏠', label: 'Indoor storm', desc: 'Storm heard from inside — muffled by walls and windows. Safe, cosy, warm. Classic sleep sound.' },
-  { emoji: '🌲', label: 'Forest thunderstorm', desc: 'Storm in the woods — rain on leaves, distant thunder, wind through trees. Deeply immersive nature sound.' },
-  { emoji: '🎧', label: 'Storm + lofi', desc: 'Thunderstorm layered with lofi hip-hop. The dramatic contrast creates an intense focus environment.' },
+  { emoji: '⛈️', label: 'Heavy storm', desc: 'Rain 80% with Thunder 60%. The fullest mix, for noisy places.' },
+  { emoji: '🌩️', label: 'Distant thunder', desc: 'Rain 50% with Thunder 25%. You hear a low roll now and then, and mostly rain.' },
+  { emoji: '🌧️', label: 'Mostly rain', desc: 'Rain 65% with Thunder 15%. A good start if you are not sure you like thunder.' },
+  { emoji: '🔥', label: 'Storm outside, fire inside', desc: 'Rain 50%, Thunder 30% and Campfire 40%. For slow evenings.' },
+  { emoji: '🌲', label: 'Storm in the woods', desc: 'Rain 45%, Thunder 30% and Forest 35%. Leaves on top, rumble underneath.' },
+  { emoji: '🎧', label: 'Storm and lofi', desc: 'Rain 60% and Thunder 35% with a lofi stream at 40%. For working rather than sleeping.' },
 ]
 
 export default function ThunderstormSoundsPage() {
@@ -129,7 +129,7 @@ export default function ThunderstormSoundsPage() {
 
         {/* Types */}
         <section className="mb-16">
-          <h2 className="mb-6 text-center text-2xl font-bold text-white">Types of Thunderstorm Sounds</h2>
+          <h2 className="mb-6 text-center text-2xl font-bold text-white">Six Storm Mixes to Start From</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TYPES.map(t => (
               <div key={t.label} className="rounded-xl border border-white/8 bg-white/4 p-5">
@@ -143,23 +143,23 @@ export default function ThunderstormSoundsPage() {
 
         {/* Science */}
         <section className="mb-16 rounded-2xl border border-indigo-500/15 bg-indigo-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Why Thunderstorms Are Powerful for Sleep & Focus</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">What a storm sound does</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Broadband masking from rain</h3>
-              <p>Heavy rain covers the full frequency spectrum — from the low rumble of distant traffic to the high-pitched ring of a phone notification. It is one of the most powerful natural masking sounds available, comparable to dedicated noise machines.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Rain covers other noise</h3>
+              <p>Rain is spread over many pitches, so it hides a wide range of small sounds: a fan, a television, people in the next room. It won&apos;t hide everything, and a loud ringtone still gets through.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Low-frequency grounding from thunder</h3>
-              <p>Thunder&apos;s infrasonic and low-frequency components have a measurable physiological calming effect, similar to brown noise. The low rumble is processed by the body as vibration, not just sound — which may explain its unique relaxing quality.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Thunder adds the low end</h3>
+              <p>Our thunder is a deep rumble that swells and fades, with no sudden crack. It fills in the low range where traffic and machines sit.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Safety signal from shelter</h3>
-              <p>Evolutionarily, being inside during a storm meant you were safe and could afford to relax. The sound of a storm from inside triggers this "shelter response" — a deep, pre-rational sense of safety that lowers arousal and prepares the body for rest.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">Being indoors is part of it</h3>
+              <p>Many people like a storm because they are warm and dry while it happens. If storms make you nervous, this isn&apos;t the sound for you, and that is fine.</p>
             </div>
             <div>
-              <h3 className="mb-1 font-semibold text-white text-sm">Urgency for deep work</h3>
-              <p>The dramatic intensity of a thunderstorm creates a psychological urgency that many people find useful for deadline-driven work. The environment matches the emotional state of focused, high-stakes concentration — creating a self-reinforcing focus loop.</p>
+              <h3 className="mb-1 font-semibold text-white text-sm">For sleep, keep it low</h3>
+              <p>Set it just loud enough to cover the room, and use the volume of your device as the last step. Lower the thunder first if it wakes you.</p>
             </div>
           </div>
         </section>
@@ -169,10 +169,10 @@ export default function ThunderstormSoundsPage() {
           <h2 className="mb-6 text-2xl font-bold text-white text-center">Best Thunderstorm Sound Mixes</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              { label: '😴 Sleep mix', combo: 'Heavy Rain 75% + Thunder 60%', best: 'Falling asleep, insomnia, noisy environments' },
+              { label: '😴 Sleep mix', combo: 'Heavy Rain 75% + Thunder 60%', best: 'Falling asleep in a noisy place' },
               { label: '⚡ Deep focus mix', combo: 'Thunder 60% + Rain 75% + Lofi 45%', best: 'Deadlines, hard problems, intense study' },
-              { label: '✍️ Creative writing mix', combo: 'Distant Thunder 45% + Rain 65% + Lofi 60%', best: 'Writing, journaling, creative work' },
-              { label: '🧘 Relaxation mix', combo: 'Indoor Storm 55% + Rain 50%', best: 'Unwinding, meditation, anxiety relief' },
+              { label: '✍️ Creative writing mix', combo: 'Thunder 45% + Rain 65% + Lofi 60%', best: 'Writing, journaling, creative work' },
+              { label: '🧘 Relaxation mix', combo: 'Thunder 30% + Rain 50%', best: 'Unwinding at the end of the day' },
             ].map(item => (
               <div key={item.label} className="rounded-xl border border-white/8 bg-white/4 p-5">
                 <p className="font-semibold text-white text-sm mb-1">{item.label}</p>

@@ -180,23 +180,18 @@ export default function LofiMusicPage() {
           <h2 className="mb-4 text-xl font-bold text-white">Why Lofi Music Works for Studying</h2>
           <div className="space-y-4 text-white/60 text-sm leading-relaxed">
             <p>
-              The relationship between music and cognitive performance is well-studied.
-              The key finding: music with lyrics impairs verbal processing tasks. Music
-              with too much variation demands attention and pulls you out of flow. Music
-              with too little stimulation provides no benefit over silence.
+              The clearest finding is about words. In{' '}
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10162369/" target="_blank" rel="noopener noreferrer" className="text-violet-300 hover:text-violet-200">a 2023 study</a>,
+              songs with lyrics made students worse at memory and reading tasks. Instrumental lofi made
+              no clear difference compared with silence.
             </p>
             <p>
-              Lofi music occupies the optimal position in this space. Its tempo (65-90 BPM)
-              matches resting heart rate and provides mild rhythmic entrainment — your brain
-              syncs to the rhythm, which moderates arousal and sustains attention.
-              Its absence of lyrics and repetitive, predictable structure means your language
-              and novelty-detection systems can fully ignore it.
+              So lofi won&apos;t raise your marks by itself. What it can do is make a long evening of
+              study more pleasant and cover some of the noise around you, without words to pull you away.
             </p>
             <p>
-              The lo-fi aesthetic — vinyl crackle, soft distortion — adds warmth that many
-              people associate with comfort and nostalgia. This emotional association may
-              prime a relaxed-but-alert state that supports sustained focus better than
-              a neutral or harsh acoustic environment.
+              The tempo is slow and the loops change little, which makes it easy to forget. If you
+              notice yourself listening, turn it down or pick a plainer station.
             </p>
           </div>
         </section>

@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const SCENES = [
-  { emoji: '🌅', label: 'Forest morning', desc: 'Dawn chorus, dew-wet leaves, gentle birdsong. Energising and fresh — perfect for early-morning study sessions.' },
-  { emoji: '🌿', label: 'Deep woodland', desc: 'Dense canopy, distant birds, soft wind. A sense of depth and immersion. Great for long reading sessions.' },
-  { emoji: '🏞️', label: 'Forest stream', desc: 'Babbling brook with forest ambient. Water sounds enhance the masking power and add rhythmic texture.' },
-  { emoji: '🌧️', label: 'Forest rain', desc: 'Rain on leaves — a unique texture where rain is softened by the canopy. Deeply calming.' },
-  { emoji: '🦅', label: 'Mountain forest', desc: 'Wind through pines, occasional bird calls. Sparse and open — reminiscent of high-altitude wilderness.' },
-  { emoji: '🌙', label: 'Night forest', desc: 'Crickets, gentle wind, occasional owl. The opposite energy to morning — calming and meditative.' },
+  { emoji: '🌿', label: 'Leaves only', desc: 'Forest at 60%, nothing else. Airy and light, for reading in a room that is already fairly quiet.' },
+  { emoji: '🍃', label: 'Windy ridge', desc: 'Forest 50% with Wind 40%. Fuller and lower, closer to standing among tall trees.' },
+  { emoji: '🌧️', label: 'Rain on the canopy', desc: 'Forest 45% with Rain 50%. The better choice when you need to cover voices.' },
+  { emoji: '🔥', label: 'Campfire', desc: 'Forest 45% with Campfire 35%. Warm and small, for evening reading.' },
+  { emoji: '⛈️', label: 'Storm in the distance', desc: 'Forest 40%, Rain 40% and Thunder 25%. Darker, for long writing sessions.' },
+  { emoji: '🎧', label: 'Leaves and lofi', desc: 'Forest 40% under a lofi stream at 50%. An easy one to start with.' },
 ]
 
 export default function ForestSoundsPage() {
@@ -129,7 +129,7 @@ export default function ForestSoundsPage() {
 
         {/* Scene types */}
         <section className="mb-16">
-          <h2 className="mb-6 text-center text-2xl font-bold text-white">Forest Soundscapes — Choose Your Environment</h2>
+          <h2 className="mb-6 text-center text-2xl font-bold text-white">Six Forest Mixes to Start From</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SCENES.map(s => (
               <div key={s.label} className="rounded-xl border border-white/8 bg-white/4 p-5">

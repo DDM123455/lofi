@@ -50,7 +50,7 @@ const FAQ = [
   },
   {
     q: 'Can I use the Pomodoro timer with music?',
-    a: 'Yes — and that is the core advantage of LofiSpace. While the timer runs, lofi music plays and ambient sounds layer in the background. The combination creates a consistent auditory environment that trains your brain to focus on command.',
+    a: 'Yes. Turn on lofi, rain, café or fire under the timer. The full workspace has ten sounds with a slider for each, and you can paste your own YouTube link.',
   },
   {
     q: 'What happens when a Pomodoro session completes?',
@@ -72,15 +72,15 @@ const FAQ = [
 
 const HOW_IT_WORKS = [
   { step: '1', title: 'Choose your room', desc: 'Pick a study scene — anime room, coding room, rainy library — or open the custom workspace.' },
-  { step: '2', title: 'Start the timer', desc: 'Hit Start on the Pomodoro timer. 25 minutes of focused work begins. Music and sounds play automatically.' },
+  { step: '2', title: 'Start the timer', desc: 'Hit Start on the Pomodoro timer. 25 minutes of focused work begins. Add music or rain if you want it.' },
   { step: '3', title: 'Work without distraction', desc: 'The timer counts down visibly on screen. Your only job is to stay on task until the bell rings.' },
   { step: '4', title: 'Earn XP and take a break', desc: 'Session complete — you earn 25 XP and your streak grows. Take 5 minutes, then repeat.' },
 ]
 
 const SCIENCE_POINTS = [
   { emoji: '🧠', title: 'Prevents cognitive fatigue', desc: 'Regular breaks give you a chance to rest before you are worn out, so the third hour goes better than it would after two hours without stopping.' },
-  { emoji: '⚡', title: 'Creates urgency', desc: 'A visible countdown activates mild time pressure — enough to override procrastination without triggering anxiety.' },
-  { emoji: '🎯', title: 'Defeats perfectionism', desc: 'Each session is just 25 minutes. You cannot perfect anything in 25 minutes, so your brain stops trying and just does the work.' },
+  { emoji: '⚡', title: 'Creates urgency', desc: 'A visible countdown adds a little time pressure, which is often enough to get you past putting it off.' },
+  { emoji: '🎯', title: 'Defeats perfectionism', desc: 'Each session is just 25 minutes. Nobody expects a perfect result in 25 minutes, so it is easier to write the rough version.' },
   { emoji: '📈', title: 'Makes progress visible', desc: 'Counting Pomodoros is more motivating than counting hours. "I did 8 Pomodoros today" feels concrete and achievable.' },
 ]
 
@@ -164,10 +164,8 @@ export default function PomodoroTimerPage() {
               mask distractions, and the XP system gives you a reason to keep going.
             </p>
             <p>
-              The combination matters. Pavlovian conditioning — yes, the same principle as
-              Pavlov&apos;s dogs — means that if you always start your Pomodoro sessions with the
-              same sounds and the same visual environment, your brain begins to associate that
-              environment with focused work. A familiar setup can give you a simple cue to start.
+              Having it all in one tab also means less to set up. Open the same room with the same sound
+              each time and you can start without choosing anything.
             </p>
             <p>
               You also get <strong className="text-white">25 XP per completed Pomodoro</strong>,

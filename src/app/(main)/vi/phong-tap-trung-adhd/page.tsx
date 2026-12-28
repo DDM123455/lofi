@@ -102,7 +102,7 @@ const ADHD_TIPS = [
 ]
 
 export default function PhongTapTrungAdhdPage() {
-  const workspaceUrl = '/workspace?at=rain:75,cafe:15&pom=1&clk=1&note=1&ls=lofi1'
+  const workspaceUrl = '/workspace?at=brown:50,rain:25&pom=1&pw=15&clk=1&note=1&ls=lofi1'
 
   return (
     <>
@@ -229,7 +229,7 @@ export default function PhongTapTrungAdhdPage() {
         <div className="mb-16 rounded-2xl bg-gradient-to-r from-amber-900/40 to-orange-900/20 border border-amber-500/25 p-10 text-center">
           <h2 className="mb-3 text-2xl font-bold text-white">Mở Phòng Tập Trung ADHD</h2>
           <p className="mb-6 text-white/55">
-            Mưa lớn đã bật sẵn. Đồng hồ Pomodoro đã sẵn sàng. Không cần đăng ký. Bắt đầu trong 5 giây.
+            Mở ra đã có tiếng ồn nâu, mưa nhẹ và đồng hồ 15 phút. Đổi gì cũng được, không cần đăng ký.
           </p>
           <Link
             href={workspaceUrl}

@@ -115,7 +115,7 @@ const FEATURES = [
 const FAQ = [
   {
     q: 'Phòng học ảo là gì?',
-    a: 'Phòng học ảo là một môi trường trực tuyến được thiết kế để mô phỏng không khí và lợi ích tập trung của một không gian học tập thực tế — có nhạc lofi, âm thanh nền và một bối cảnh hình ảnh đẹp mắt. Nó mang lại cho người học từ xa những tín hiệu môi trường kích hoạt sự tập trung giống như ở thư viện hay quán cà phê, mà không cần rời khỏi nhà.',
+    a: 'Phòng học ảo là một môi trường trực tuyến được thiết kế để mô phỏng không khí và lợi ích tập trung của một không gian học tập thực tế — có nhạc lofi, âm thanh nền và một bối cảnh hình ảnh đẹp mắt. Nó hợp với những ai học dễ hơn khi có không khí xung quanh nhưng không tiện ra thư viện hay quán cà phê.',
   },
   {
     q: 'LofiSpace khác gì so với video "study with me" trên YouTube?',
@@ -139,7 +139,7 @@ const FAQ = [
   },
   {
     q: 'Người bị ADHD có dùng phòng học ảo được không?',
-    a: 'Rất nhiều người ADHD thấy LofiSpace hiệu quả. Âm thanh nền (đặc biệt là tiếng mưa và brown noise) cung cấp đúng loại kích thích giác quan mà não bộ ADHD thường tìm kiếm, giúp giảm nhu cầu tìm xao nhãng ở nơi khác. Cấu trúc của đồng hồ Pomodoro cũng hỗ trợ việc khởi động nhiệm vụ và cảm nhận thời gian — hai khó khăn phổ biến ở người ADHD.',
+    a: 'Được. Đồng hồ đếm ngược nhìn thấy được và một dòng ghi việc cần làm giúp nhiều người dễ bắt đầu hơn; bạn có thể thêm tiếng mưa hoặc tiếng ồn nâu. Đây là công cụ học tập, không phải cách điều trị.',
   },
 ]
 

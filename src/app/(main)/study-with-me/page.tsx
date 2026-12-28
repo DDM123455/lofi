@@ -66,29 +66,29 @@ const FAQ = [
 const BENEFITS = [
   {
     emoji: '🎯',
-    title: 'Social accountability',
-    desc: 'The ambient "presence" of a study space — even a virtual one — activates the same social awareness that makes studying with a friend so effective.',
+    title: 'Study with a friend',
+    desc: 'Send a friend your room link, agree on a start time and tell each other what you will finish. That promise does more than any feature.',
   },
   {
     emoji: '⏱️',
-    title: 'Shared session structure',
+    title: 'Clear sessions',
     desc: 'The Pomodoro timer creates defined 25-minute work blocks, just like a structured "study with me" session on YouTube — except you control the environment.',
   },
   {
     emoji: '🔥',
     title: 'Streak motivation',
-    desc: 'The daily streak counter and XP system replace the external motivation that normally comes from a study partner. Missing a day breaks the chain.',
+    desc: 'The daily streak and XP show that you turned up. They are a small nudge for days when nobody is waiting for you.',
   },
   {
     emoji: '🌸',
     title: 'Aesthetic environment',
-    desc: 'The same reason millions watch "study with me" videos: the visual and auditory atmosphere of a beautiful study space puts your brain in study mode.',
+    desc: 'A desk, a lamp and some rain on the window: the part of "study with me" videos that people like to have on beside them.',
   },
 ]
 
 const ROOMS = [
   { href: '/online-study-room', emoji: '📚', label: 'Online Study Room', color: 'violet', desc: 'The classic study with me environment. Lofi music, rain sounds, Pomodoro timer.' },
-  { href: '/anime-study-room', emoji: '🌸', label: 'Anime Study Room', color: 'pink', desc: 'Japanese aesthetic study space — the closest thing to a Studio Ghibli study session.' },
+  { href: '/anime-study-room', emoji: '🌸', label: 'Anime Study Room', color: 'pink', desc: 'Japanese aesthetic study space — a quiet bedroom with a sleeping cat, or a bench at sunset.' },
   { href: '/coding-room', emoji: '💻', label: 'Coding Room', color: 'cyan', desc: 'Study with me for developers. Synthwave music and city rain.' },
   { href: '/focus-room', emoji: '🎯', label: 'Focus Room', color: 'indigo', desc: 'Minimal, distraction-free. For study sessions that demand complete concentration.' },
 ]
@@ -201,16 +201,13 @@ export default function StudyWithMePage() {
               working this way too.
             </p>
             <p>
-              The mechanism: humans are social creatures. When another person is present, we
-              activate a low-level social awareness that keeps us &quot;on&quot; and inhibits
-              the drift toward distraction. The feeling of being observed — even by someone who
-              isn&apos;t watching you — reduces procrastination.
+              Why it helps isn&apos;t fully understood. The simple explanation is that it is harder to
+              wander off when someone nearby is working, and easier to begin when you said you would.
             </p>
             <p>
-              Virtual body doubling works on the same principle. Millions of people watch
-              &quot;study with me&quot; YouTube videos not for the content but for the
-              ambient presence they create. LofiSpace builds this environment directly,
-              without needing to find or schedule a study partner.
+              Study-with-me videos offer a lighter version: company without conversation. LofiSpace
+              gives you the room, the timer and the sound. There is no live person in it, so if you need
+              someone to answer to, bring a friend or use a video co-working site.
             </p>
           </div>
         </section>

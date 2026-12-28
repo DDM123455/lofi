@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: 'Tiếng ồn quán cà phê có tốt hơn sự im lặng khi học bài không?',
-    a: 'Với đa số mọi người thì có. Sự im lặng tuyệt đối trong những phiên học dài đôi khi lại gây khó chịu — mọi tiếng động nhỏ đều trở nên dễ gây xao nhãng, và tâm trí dễ đi lang thang hơn. Âm thanh nền của quán cà phê tạo ra một lớp âm thanh ổn định giúp "neo" sự tập trung của bạn lại. Đặc biệt hiệu quả với việc đọc hiểu và viết lách.',
+    a: 'Tuỳ người và tuỳ việc. Nó hợp khi xung quanh có tiếng động lặt vặt cần che, hoặc khi phòng im quá làm bạn khó chịu. Khi học thuộc hay đọc phần khó, im lặng thường an toàn hơn.',
   },
   {
     q: 'Có thể kết hợp âm thanh quán cà phê với nhạc không?',
@@ -56,7 +56,7 @@ const FAQ = [
   },
   {
     q: 'Âm thanh quán cà phê có giúp ích cho người dễ mất tập trung (ADHD) không?',
-    a: 'Nhiều người ADHD thấy âm thanh quán cà phê hiệu quả vì nó tạo cảm giác kích thích liên tục nhưng không mang tính đe doạ, đáp ứng nhu cầu "có gì đó đang diễn ra" của não bộ. Không khí xã hội trong nền cũng giúp giảm cảm giác cô lập hoàn toàn khi làm việc một mình. Kết hợp âm thanh quán cà phê với tiếng ồn nâu hoặc mưa ở mức nhẹ để tối ưu hiệu quả tập trung cho ADHD.',
+    a: 'Có người ADHD thấy dễ ngồi học hơn khi có tiếng nền nhẹ. Nghiên cứu mới chỉ xem xét tiếng ồn trắng và hồng, mức lợi cũng nhỏ, nên bạn cứ thử vài buổi rồi tự đánh giá.',
   },
   {
     q: 'Nghe âm thanh quán cà phê trên LofiSpace có mất phí không?',
@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const VIBES = [
-  { emoji: '☕', label: 'Giờ cao điểm buổi sáng', desc: 'Tiếng nói chuyện rộn ràng, hơi nước espresso, tiếng cốc chạm nhau. Tràn năng lượng, phù hợp học buổi sáng.' },
-  { emoji: '🌧️', label: 'Quán cà phê mưa', desc: 'Tiếng rì rào nhẹ hoà cùng tiếng mưa ngoài cửa sổ. Không khí lofi kinh điển — ấm áp và dễ chịu.' },
-  { emoji: '📖', label: 'Góc quán yên tĩnh', desc: 'Tiếng ồn nền xa xa, thỉnh thoảng có tiếng cốc va nhẹ. Ít xao nhãng, tập trung tối đa.' },
-  { emoji: '🎷', label: 'Quán cà phê nhạc jazz', desc: 'Tiếng quán cà phê hoà cùng chút jazz nền. Tinh tế và cổ điển — rất hợp cho công việc sáng tạo.' },
-  { emoji: '🌅', label: 'Quán cà phê buổi chiều', desc: 'Không khí chậm rãi, ít khách hơn. Lý tưởng để đọc sách, ôn bài, làm việc sáng tạo nhẹ nhàng.' },
-  { emoji: '🌙', label: 'Quán cà phê đêm khuya', desc: 'Quán gần như vắng khách, âm thanh nền rất nhẹ. Chế độ tập trung sâu cho những đêm sát deadline.' },
+  { emoji: '☕', label: 'Buổi sáng đông khách', desc: 'Quán cà phê 70%. Tiếng rì rào dày nhất, hợp khi nhà quá vắng.' },
+  { emoji: '🌧️', label: 'Quán cà phê ngày mưa', desc: 'Quán cà phê 50% cùng Mưa 40%. Quen thuộc, và che tiếng người nói tốt hơn.' },
+  { emoji: '📖', label: 'Góc quán yên tĩnh', desc: 'Quán cà phê 25%. Chỉ nghe thấy khi bạn ngừng làm việc.' },
+  { emoji: '🎷', label: 'Quán có nhạc', desc: 'Quán cà phê 40% cùng chillhop 50%. Chọn kênh Chillhop trong bảng Nhạc.' },
+  { emoji: '🔥', label: 'Quán mùa đông', desc: 'Quán cà phê 40% cùng Lửa trại 30%. Dịu hơn, hợp đọc sách buổi chiều.' },
+  { emoji: '🌙', label: 'Quán đêm khuya', desc: 'Quán cà phê 25% cùng Thành phố 30%. Tiếng nền trầm cho những đêm sát deadline.' },
 ]
 
 const MIXES = [
@@ -150,7 +150,7 @@ export default function AmThanhQuanCafePage() {
 
         {/* Coffee shop effect */}
         <section className="mb-16 rounded-2xl border border-amber-500/15 bg-amber-950/10 p-8">
-          <h2 className="mb-6 text-xl font-bold text-white">Hiệu Ứng Quán Cà Phê — Góc Nhìn Khoa Học</h2>
+          <h2 className="mb-6 text-xl font-bold text-white">Hiệu ứng quán cà phê: đã thử nghiệm được gì</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm text-white/55 leading-relaxed">
             <div>
               <h3 className="mb-1 font-semibold text-white text-sm">Tiếng ồn vừa phải kích thích sáng tạo</h3>

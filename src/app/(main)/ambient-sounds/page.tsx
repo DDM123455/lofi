@@ -100,7 +100,7 @@ export default function AmbientSoundsPage() {
         {/* Hero */}
         <div className="mb-16 text-center">
           <span className="mb-4 inline-block rounded-full bg-teal-900/30 px-4 py-1 text-sm text-teal-300 ring-1 ring-teal-500/20">
-            🎚️ 8+ ambient sounds · Mix freely · Free
+            🎚️ 10 ambient sounds · Mix freely · Free
           </span>
           <h1 className="mb-5 text-4xl font-bold text-white sm:text-5xl leading-tight">
             Free <span className="text-teal-400">Ambient Sounds</span> Mixer
@@ -200,7 +200,7 @@ export default function AmbientSoundsPage() {
         {/* CTA */}
         <div className="mb-16 rounded-2xl bg-gradient-to-r from-teal-900/40 to-blue-900/20 border border-teal-500/25 p-10 text-center">
           <h2 className="mb-3 text-2xl font-bold text-white">Build your perfect soundscape</h2>
-          <p className="mb-6 text-white/55">Free forever. 8+ sounds. Independent volume control. Open in any browser.</p>
+          <p className="mb-6 text-white/55">Free forever. 10 sounds. Independent volume control. Open in any browser.</p>
           <Link
             href={workspaceUrl}
             className="inline-block rounded-full bg-teal-600 px-10 py-3 font-semibold text-white hover:bg-teal-500 transition-colors shadow-lg shadow-teal-900/30"

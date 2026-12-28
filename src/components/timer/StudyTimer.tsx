@@ -84,6 +84,7 @@ export function StudyTimer({ t, mode: firstMode = 'pomodoro', scene: firstScene 
   const ringingRef = useRef(false)
   const busRef = useRef<GainNode | null>(null)
   const nodesRef = useRef<Partial<Record<Sound, SynthNode>>>({})
+  const loadingRef = useRef(new Set<Sound>())
   const workerRef = useRef<Worker | null>(null)
   const cardRef = useRef<HTMLDivElement>(null)
   const pageTitle = useRef('')
@@ -196,8 +197,10 @@ export function StudyTimer({ t, mode: firstMode = 'pomodoro', scene: firstScene 
       setOn(a => a.filter(x => x !== id))
       return
     }
+    if (loadingRef.current.has(id)) return // a second tap while the synth loads would start it twice
+    loadingRef.current.add(id)
     setOn(a => [...a, id])
-    const { buildSynthGraph } = await import('@/lib/ambientSynth')
+    const { buildSynthGraph } = await import('@/lib/ambientSynth').finally(() => loadingRef.current.delete(id))
     if (ctx.state === 'closed') return // left the page while the module loaded
     if (!busRef.current) { busRef.current = ctx.createGain(); busRef.current.gain.value = vol; busRef.current.connect(ctx.destination) }
     const node = buildSynthGraph(ctx, id, busRef.current)

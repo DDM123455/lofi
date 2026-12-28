@@ -58,7 +58,7 @@ const FAQ = [
   },
   {
     q: 'How long should an ADHD study session be?',
-    a: 'For most people with ADHD, 25-minute Pomodoro blocks are a good starting point. Some find shorter blocks (15-20 minutes) more sustainable. Others enter hyperfocus and can extend to 45-50 minutes. The key is having a defined endpoint — open-ended study sessions are much harder for ADHD brains to sustain.',
+    a: 'Start with 10 or 15 minutes; this room opens with 15. If you are still going when the bell rings, move up to 25. What helps most is knowing when it ends.',
   },
   {
     q: 'Is LofiSpace free for ADHD students?',
@@ -100,7 +100,7 @@ const ADHD_TIPS = [
 ]
 
 export default function AdhdFocusRoomPage() {
-  const workspaceUrl = '/workspace?at=rain:75,cafe:15&pom=1&clk=1&note=1&ls=lofi1'
+  const workspaceUrl = '/workspace?at=brown:50,rain:25&pom=1&pw=15&clk=1&note=1&ls=lofi1'
 
   return (
     <>
@@ -196,10 +196,10 @@ export default function AdhdFocusRoomPage() {
           <h2 className="mb-6 text-center text-2xl font-bold text-white">Best Sound Combinations for ADHD</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              { title: '🌧️ Heavy Rain Focus', recipe: 'Heavy Rain 80% + Lofi music 50%', desc: 'Maximum distraction masking. Start here if you\'re in a noisy environment or have had a high-distraction day.' },
-              { title: '🔉 Brown Noise Deep Work', recipe: 'Brown Noise 70% + Rain 30%', desc: 'Low-frequency grounding without melodic content. Best for tasks requiring heavy verbal processing.' },
-              { title: '⛈️ Storm Deadline Mode', recipe: 'Thunderstorm 75% + Rain 55% + Lofi 40%', desc: 'High stimulation. Useful for tasks requiring urgency or when hyperfocus needs triggering.' },
-              { title: '☕ Calm Café Focus', recipe: 'Rain 50% + Café 30% + Lofi 60%', desc: 'Moderate stimulation with social warmth. Good for light to medium cognitive tasks.' },
+              { title: '🌧️ Heavy Rain Focus', recipe: 'Heavy Rain 80% + Lofi music 50%', desc: 'The one to use when there is noise around you.' },
+              { title: '🔉 Brown Noise Deep Work', recipe: 'Brown Noise 70% + Rain 30%', desc: 'No music and no words, for reading and writing.' },
+              { title: '⛈️ Storm Deadline Mode', recipe: 'Thunderstorm 75% + Rain 55% + Lofi 40%', desc: 'Loud and full, for dull tasks when silence makes you restless.' },
+              { title: '☕ Calm Café Focus', recipe: 'Rain 50% + Café 30% + Lofi 60%', desc: 'A bit of life in the background, for lighter tasks.' },
             ].map(item => (
               <div key={item.title} className="rounded-xl border border-white/8 bg-white/4 p-5">
                 <h3 className="mb-1 font-semibold text-white text-sm">{item.title}</h3>
@@ -227,7 +227,7 @@ export default function AdhdFocusRoomPage() {
         <div className="mb-16 rounded-2xl bg-gradient-to-r from-amber-900/40 to-orange-900/20 border border-amber-500/25 p-10 text-center">
           <h2 className="mb-3 text-2xl font-bold text-white">Open the ADHD Focus Room</h2>
           <p className="mb-6 text-white/55">
-            Heavy rain pre-loaded. Pomodoro timer ready. No sign-up. Start in 5 seconds.
+            Opens with brown noise, light rain and a 15-minute timer. Change any of it. No sign-up.
           </p>
           <Link
             href={workspaceUrl}

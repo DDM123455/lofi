@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: 'Vì sao nhạc lofi giúp tập trung học bài tốt hơn nhạc có lời?',
-    a: 'Khi nghe nhạc có lời, một phần não bộ của bạn (đặc biệt là vùng xử lý ngôn ngữ) buộc phải xử lý ca từ, điều này cạnh tranh trực tiếp với việc đọc hoặc viết — vốn cũng cần vùng ngôn ngữ đó. Nhạc lofi không lời (hoặc lời rất mờ) tránh được xung đột này, đồng thời tempo chậm và đều giúp nhịp tim, nhịp thở ổn định hơn, hỗ trợ trạng thái tập trung kéo dài.',
+    a: 'Khi nghe nhạc có lời, một phần não bộ của bạn (đặc biệt là vùng xử lý ngôn ngữ) buộc phải xử lý ca từ, điều này cạnh tranh trực tiếp với việc đọc hoặc viết — vốn cũng cần vùng ngôn ngữ đó. Nhạc lofi không lời (hoặc lời rất mờ) tránh được xung đột này. Trong một nghiên cứu năm 2023, nhạc có lời làm giảm điểm ghi nhớ và đọc hiểu, còn lofi không lời gần như không khác gì im lặng.',
   },
   {
     q: 'Khi nào nên nghe nhạc lofi?',
@@ -130,8 +130,8 @@ export default function NhacLofiHocBaiPage() {
               Về mặt nhận thức, nhạc có lời khiến não bộ phải xử lý ngôn ngữ song song với việc đọc
               hoặc viết — hai tác vụ này dùng chung một vùng não nên dễ gây xung đột, khiến bạn đọc
               đi đọc lại một câu mà không hiểu. Nhạc lofi vì không lời (hoặc lời quá mờ để nghe rõ)
-              nên tránh được xung đột này, trong khi tempo đều đặn của nó vẫn tạo ra nhịp điệu giúp
-              não bộ duy trì trạng thái tỉnh táo, không bị &ldquo;trôi&rdquo; vào sự tĩnh lặng tuyệt đối dễ gây buồn ngủ.
+              nên tránh được xung đột này. Nó không làm bạn nhớ
+              tốt hơn, nhưng khiến buổi học dễ chịu hơn và che bớt tiếng ồn.
             </p>
           </div>
         </section>

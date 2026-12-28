@@ -119,7 +119,7 @@ const FEATURES = [
 const FAQ = [
   {
     q: 'What is a virtual study room?',
-    a: 'A virtual study room is an online environment designed to simulate the atmosphere and productivity benefits of a physical study space — lofi music, ambient sounds, and a beautiful aesthetic backdrop. It gives remote students the focus-triggering environmental cues of a library or coffee shop without leaving home.',
+    a: 'A virtual study room is an online environment designed to simulate the atmosphere and productivity benefits of a physical study space — lofi music, ambient sounds, and a beautiful aesthetic backdrop. It is for people who study better with some atmosphere but can’t get to a library or café.',
   },
   {
     q: 'How is LofiSpace different from a YouTube "study with me" video?',

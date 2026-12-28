@@ -43,11 +43,11 @@ const FAQ = [
   },
   {
     q: 'How does ambient sound help with deep work?',
-    a: 'Steady ambient sound — particularly rain — masks unpredictable background noise. Unpredictable noise is the biggest enemy of concentration because it triggers an involuntary attention reflex. Rain provides consistent, non-distracting coverage.',
+    a: 'A steady sound such as rain covers small noises that would otherwise make you look up. It does not make you smarter; it only removes some interruptions.',
   },
   {
     q: 'What is the difference between focus room and deep work room?',
-    a: 'The focus room uses a thunderstorm preset ideal for medium-intensity tasks. The deep work room uses a heavier rain preset with a darker, more minimal aesthetic — tuned for sustained, high-intensity cognitive effort over 2-4 hour blocks.',
+    a: 'The focus room opens with a stormier sound and suits ordinary Pomodoro sessions. The deep work room is plainer, with rain and a dark library, for one long block on one hard task.',
   },
   {
     q: 'How do I track my deep work hours?',
@@ -56,7 +56,7 @@ const FAQ = [
 ]
 
 const PRINCIPLES = [
-  { num: '01', title: 'Ritual', desc: 'Same sounds. Same setup. Every time. Train your brain to associate the environment with deep focus.' },
+  { num: '01', title: 'Ritual', desc: 'Same sounds, same setup, every time, so there is nothing to decide before you begin.' },
   { num: '02', title: 'Isolation', desc: 'One browser tab. One task. The workspace shows nothing except what you need.' },
   { num: '03', title: 'Time-boxing', desc: 'Pomodoro sessions give your deep work sessions a defined structure. Intensity over duration.' },
   { num: '04', title: 'Measurement', desc: 'XP, streaks, and session logs make your output visible. What gets measured, gets done.' },
@@ -190,15 +190,15 @@ export default function DeepWorkRoomPage() {
               },
               {
                 title: '2. Design your shutdown ritual',
-                body: 'Your brain needs a clear signal that the work day has ended. Write tomorrow\'s top three tasks before you close the laptop. Say "shutdown complete" out loud if you like — it sounds odd but trains your brain to stop ruminating after hours.',
+                body: 'Give the work day a clear end. Write tomorrow\'s top three tasks before you close the laptop. Say "shutdown complete" out loud if you like — it sounds odd, but it marks the end.',
               },
               {
                 title: '3. Embrace boredom',
-                body: 'Attention is a muscle. If you reach for your phone every time you feel bored, you are training your brain to crave constant stimulation — which makes deep work nearly impossible. Practice sitting with boredom for five minutes a day.',
+                body: 'Newport’s point is that reaching for your phone at every dull moment becomes a habit, and the habit follows you into your work. Practice sitting with boredom for five minutes a day.',
               },
               {
                 title: '4. Quit social media (or batch it)',
-                body: 'You don\'t have to delete everything. But checking Twitter/X or Reddit between tasks destroys your ability to focus. Batch social media to one 20-minute window per day, outside of work hours.',
+                body: 'You don\'t have to delete everything. But checking feeds between tasks makes it harder to get back in. Batch social media to one 20-minute window per day, outside of work hours.',
               },
               {
                 title: '5. Set a hard cutoff time',
@@ -212,19 +212,16 @@ export default function DeepWorkRoomPage() {
             ))}
           </div>
 
-          <h2 className="text-2xl font-bold text-white pt-4">The Science Behind Rain Sounds and Concentration</h2>
+          <h2 className="text-2xl font-bold text-white pt-4">Why the room opens with rain</h2>
           <p className="text-white/60 text-sm leading-relaxed">
-            Rain is the most studied ambient sound for cognitive performance. A 2012 study published
-            in the <em>Journal of Consumer Research</em> found that moderate ambient noise (~70 dB)
-            — like the sound of a coffee shop or light rain — enhances creative performance compared
-            to silence or loud noise. The LofiSpace Deep Work Room uses a heavy rain preset calibrated
-            to this range.
+            Rain has no words and no tune, so there is nothing in it to follow. It covers the small
+            noises of a house or an office, and after a few minutes most people stop hearing it.
           </p>
           <p className="text-white/60 text-sm leading-relaxed">
-            Rain works specifically because it is <strong className="text-white">consistent and non-predictive</strong>.
-            Your brain is wired to track unexpected sounds (evolutionary survival mechanism). Rain never
-            spikes, never speaks, and never contains meaningful information — so your attentional system
-            can safely ignore it, leaving full cognitive bandwidth for your work.
+            You may have read that background noise boosts creativity. That comes from{' '}
+            <a href="https://academic.oup.com/jcr/article-abstract/39/4/784/1798283" target="_blank" rel="noopener noreferrer" className="text-violet-300 hover:text-violet-200">a 2012 set of experiments</a>{' '}
+            on coming up with ideas, using a mix of café, traffic and building noise. It did not test rain or
+            long concentration. If silence works better for you, turn the rain off.
           </p>
 
           <h2 className="text-2xl font-bold text-white pt-4">Who Should Use the Deep Work Room?</h2>

@@ -135,9 +135,9 @@ export default function LofiPomodoroPage() {
           <h2 className="mb-4 text-xl font-bold text-white">Why Lofi and Pomodoro Belong Together</h2>
           <div className="space-y-3 text-white/60 text-sm leading-relaxed">
             <p>
-              The Pomodoro Technique structures your time; lofi music structures your attention.
-              Its steady BPM and lack of lyrics give your brain a consistent backdrop instead of
-              silence — which most people find harder to sustain focus in than gentle noise.
+              The timer tells you when to stop, and the music makes the 25 minutes more pleasant.
+              Lofi suits this because it has no lyrics to compete with what you are reading, and it
+              changes so little that you can forget it is on.
             </p>
             <p>
               Splitting the two across separate apps means one more thing to set up before you can

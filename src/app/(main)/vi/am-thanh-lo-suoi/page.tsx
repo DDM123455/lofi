@@ -65,12 +65,12 @@ const FAQ = [
 ]
 
 const VIBES = [
-  { emoji: '🏔️', label: 'Cabin trên núi', desc: 'Lửa nổ lách tách cùng tiếng gió gào bên ngoài. Không khí học tập mùa đông kinh điển — ấm bên trong, hoang dại bên ngoài.' },
-  { emoji: '🌧️', label: 'Buổi tối mưa', desc: 'Lửa cùng tiếng mưa trên cửa sổ. Hai âm thanh ấm áp kinh điển hoà quyện thành một tổ hợp cực kỳ thư giãn.' },
-  { emoji: '📚', label: 'Lò sưởi thư viện', desc: 'Tiếng nổ nhẹ nhàng, âm thanh nền tối thiểu. Phòng đọc sách kiểu cổ điển — tập trung và tinh tế.' },
-  { emoji: '☕', label: 'Lò sưởi quán cà phê', desc: 'Lửa nhẹ nhàng cùng tiếng rì rào quán cà phê xa xa. Ấm áp xã hội mà không gây xao nhãng.' },
-  { emoji: '🎄', label: 'Đêm mùa đông', desc: 'Lửa nổ lách tách cùng tuyết rơi nhẹ bên ngoài. Ấm cúng thuần khiết — đọc sách, viết nhật ký, những buổi tối chậm rãi.' },
-  { emoji: '🌙', label: 'Lửa đêm khuya', desc: 'Nhà yên tĩnh, chỉ còn tiếng lửa. Thiền định và tập trung — hoàn hảo cho công việc sáng tạo lúc khuya.' },
+  { emoji: '🏔️', label: 'Cabin trên núi', desc: 'Lửa trại 60% cùng Gió 35%. Trong nhà ấm, ngoài trời có gió.' },
+  { emoji: '🌧️', label: 'Buổi tối mưa', desc: 'Lửa trại 50% cùng Mưa 50%. Mưa che được nhiều tiếng ồn hơn chỉ có lửa.' },
+  { emoji: '📚', label: 'Lò sưởi thư viện', desc: 'Chỉ bật Lửa trại 30%. Vừa đủ để phòng không im lặng quá.' },
+  { emoji: '☕', label: 'Lò sưởi quán cà phê', desc: 'Lửa trại 35% cùng Quán cà phê 35%. Hợp khi ngồi một mình thấy trống trải.' },
+  { emoji: '🎄', label: 'Đêm mùa đông', desc: 'Lửa trại 50% cùng cảnh nhà gỗ trong tuyết. Hợp đọc sách, viết nhật ký.' },
+  { emoji: '🌙', label: 'Lửa đêm khuya', desc: 'Lửa trại 40% cùng Tiếng ồn nâu 20%. Trầm và đều, hợp làm việc khuya.' },
 ]
 
 export default function AmThanhLoSuoiPage() {
